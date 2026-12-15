@@ -1,0 +1,18 @@
+{
+ "input": "ct.nii.gz",
+ "voxel_label_agreement": 0.9987763723813097,
+ "network_input_shapes": {
+  "297:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres": [
+   104,
+   86,
+   106
+  ]
+ },
+ "profile": "fast",
+ "mean_dice_tt": 0.7870864671622703,
+ "mean_dice_fp32": 0.7867366232482826,
+ "mean_dice_abs_delta": 0.00034984391398762416,
+ "split": "heldout",
+ "subject": "s0829",
+ "pass": {}
+}

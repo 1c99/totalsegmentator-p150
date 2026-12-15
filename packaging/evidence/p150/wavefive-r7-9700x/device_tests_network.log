@@ -1,0 +1,158 @@
+........                                                                 [100%]
+==================================== PASSES ====================================
+________ test_network_matches_torch[297_3d_fullres-shape0-118-accurate] ________
+----------------------------- Captured stdout call -----------------------------
+297_3d_fullres accurate enc0 {'pcc': 0.999976, 'max_abs_err': 0.060315, 'ref_max_abs': 7.462134, 'nrmse': 0.005863}
+297_3d_fullres accurate enc1 {'pcc': 0.999935, 'max_abs_err': 0.067042, 'ref_max_abs': 7.246302, 'nrmse': 0.00962}
+297_3d_fullres accurate enc2 {'pcc': 0.999861, 'max_abs_err': 0.093053, 'ref_max_abs': 6.225572, 'nrmse': 0.014033}
+297_3d_fullres accurate enc3 {'pcc': 0.999751, 'max_abs_err': 0.122676, 'ref_max_abs': 5.436294, 'nrmse': 0.018973}
+297_3d_fullres accurate enc4 {'pcc': 0.999552, 'max_abs_err': 0.150414, 'ref_max_abs': 4.147799, 'nrmse': 0.025111}
+297_3d_fullres accurate dec0.up {'pcc': 0.99968, 'max_abs_err': 0.020614, 'ref_max_abs': 0.691478, 'nrmse': 0.025288}
+297_3d_fullres accurate dec0 {'pcc': 0.999541, 'max_abs_err': 0.16664, 'ref_max_abs': 5.370317, 'nrmse': 0.025551}
+297_3d_fullres accurate dec1.up {'pcc': 0.999676, 'max_abs_err': 0.034167, 'ref_max_abs': 1.17897, 'nrmse': 0.025452}
+297_3d_fullres accurate dec1 {'pcc': 0.999693, 'max_abs_err': 0.158538, 'ref_max_abs': 6.299796, 'nrmse': 0.021053}
+297_3d_fullres accurate dec2.up {'pcc': 0.999767, 'max_abs_err': 0.026656, 'ref_max_abs': 1.22471, 'nrmse': 0.021587}
+297_3d_fullres accurate dec2 {'pcc': 0.999826, 'max_abs_err': 0.115795, 'ref_max_abs': 6.346889, 'nrmse': 0.015727}
+297_3d_fullres accurate dec3.up {'pcc': 0.999877, 'max_abs_err': 0.021668, 'ref_max_abs': 1.250918, 'nrmse': 0.015676}
+297_3d_fullres accurate dec3 {'pcc': 0.999911, 'max_abs_err': 0.086948, 'ref_max_abs': 6.932533, 'nrmse': 0.011102}
+297_3d_fullres accurate logits {'pcc': 0.999941, 'max_abs_err': 0.035977, 'ref_max_abs': 2.682213, 'nrmse': 0.010896}
+297_3d_fullres accurate argmax agreement 0.9815216064453125
+__________ test_network_matches_torch[297_3d_fullres-shape0-118-fast] __________
+----------------------------- Captured stdout call -----------------------------
+297_3d_fullres fast enc0 {'pcc': 0.999948, 'max_abs_err': 0.090943, 'ref_max_abs': 7.462134, 'nrmse': 0.00872}
+297_3d_fullres fast enc1 {'pcc': 0.999853, 'max_abs_err': 0.10699, 'ref_max_abs': 7.246302, 'nrmse': 0.014432}
+297_3d_fullres fast enc2 {'pcc': 0.999681, 'max_abs_err': 0.148399, 'ref_max_abs': 6.225572, 'nrmse': 0.02128}
+297_3d_fullres fast enc3 {'pcc': 0.999403, 'max_abs_err': 0.176436, 'ref_max_abs': 5.436294, 'nrmse': 0.029366}
+297_3d_fullres fast enc4 {'pcc': 0.998929, 'max_abs_err': 0.213151, 'ref_max_abs': 4.147799, 'nrmse': 0.038833}
+297_3d_fullres fast dec0.up {'pcc': 0.999232, 'max_abs_err': 0.029955, 'ref_max_abs': 0.691478, 'nrmse': 0.03923}
+297_3d_fullres fast dec0 {'pcc': 0.998939, 'max_abs_err': 0.24715, 'ref_max_abs': 5.370317, 'nrmse': 0.03885}
+297_3d_fullres fast dec1.up {'pcc': 0.999248, 'max_abs_err': 0.052443, 'ref_max_abs': 1.17897, 'nrmse': 0.0388}
+297_3d_fullres fast dec1 {'pcc': 0.999294, 'max_abs_err': 0.203591, 'ref_max_abs': 6.299796, 'nrmse': 0.031964}
+297_3d_fullres fast dec2.up {'pcc': 0.999465, 'max_abs_err': 0.044692, 'ref_max_abs': 1.22471, 'nrmse': 0.032727}
+297_3d_fullres fast dec2 {'pcc': 0.99961, 'max_abs_err': 0.169709, 'ref_max_abs': 6.346889, 'nrmse': 0.023549}
+297_3d_fullres fast dec3.up {'pcc': 0.999725, 'max_abs_err': 0.034255, 'ref_max_abs': 1.250918, 'nrmse': 0.023522}
+297_3d_fullres fast dec3 {'pcc': 0.9998, 'max_abs_err': 0.129083, 'ref_max_abs': 6.932533, 'nrmse': 0.016602}
+297_3d_fullres fast logits {'pcc': 0.999869, 'max_abs_err': 0.049677, 'ref_max_abs': 2.682213, 'nrmse': 0.016344}
+297_3d_fullres fast argmax agreement 0.974365234375
+____________ test_network_matches_torch[297_2d-shape1-118-accurate] ____________
+----------------------------- Captured stdout call -----------------------------
+297_2d accurate enc0 {'pcc': 0.999978, 'max_abs_err': 0.056646, 'ref_max_abs': 7.852585, 'nrmse': 0.005697}
+297_2d accurate enc1 {'pcc': 0.999932, 'max_abs_err': 0.064356, 'ref_max_abs': 7.13138, 'nrmse': 0.009907}
+297_2d accurate enc2 {'pcc': 0.999842, 'max_abs_err': 0.081918, 'ref_max_abs': 6.119877, 'nrmse': 0.015006}
+297_2d accurate enc3 {'pcc': 0.999665, 'max_abs_err': 0.147655, 'ref_max_abs': 5.595365, 'nrmse': 0.021848}
+297_2d accurate enc4 {'pcc': 0.999321, 'max_abs_err': 0.193386, 'ref_max_abs': 6.047426, 'nrmse': 0.031093}
+297_2d accurate enc5 {'pcc': 0.998477, 'max_abs_err': 0.278401, 'ref_max_abs': 4.242572, 'nrmse': 0.046246}
+297_2d accurate dec0.up {'pcc': 0.998925, 'max_abs_err': 0.049235, 'ref_max_abs': 0.940715, 'nrmse': 0.046386}
+297_2d accurate dec0 {'pcc': 0.998565, 'max_abs_err': 0.289238, 'ref_max_abs': 5.543761, 'nrmse': 0.045019}
+297_2d accurate dec1.up {'pcc': 0.998991, 'max_abs_err': 0.069073, 'ref_max_abs': 1.445724, 'nrmse': 0.044927}
+297_2d accurate dec1 {'pcc': 0.999072, 'max_abs_err': 0.219078, 'ref_max_abs': 5.673453, 'nrmse': 0.036531}
+297_2d accurate dec2.up {'pcc': 0.999339, 'max_abs_err': 0.062374, 'ref_max_abs': 1.510157, 'nrmse': 0.036348}
+297_2d accurate dec2 {'pcc': 0.999457, 'max_abs_err': 0.166126, 'ref_max_abs': 5.910888, 'nrmse': 0.027791}
+297_2d accurate dec3.up {'pcc': 0.999626, 'max_abs_err': 0.047087, 'ref_max_abs': 1.834071, 'nrmse': 0.027359}
+297_2d accurate dec3 {'pcc': 0.999696, 'max_abs_err': 0.142989, 'ref_max_abs': 6.427443, 'nrmse': 0.020679}
+297_2d accurate dec4.up {'pcc': 0.999786, 'max_abs_err': 0.035739, 'ref_max_abs': 1.651616, 'nrmse': 0.020705}
+297_2d accurate dec4 {'pcc': 0.999843, 'max_abs_err': 0.116566, 'ref_max_abs': 7.10089, 'nrmse': 0.015104}
+297_2d accurate logits {'pcc': 0.999883, 'max_abs_err': 0.046744, 'ref_max_abs': 3.338694, 'nrmse': 0.015325}
+297_2d accurate argmax agreement 0.97509765625
+______________ test_network_matches_torch[297_2d-shape1-118-fast] ______________
+----------------------------- Captured stdout call -----------------------------
+297_2d fast enc0 {'pcc': 0.999949, 'max_abs_err': 0.066822, 'ref_max_abs': 7.852585, 'nrmse': 0.008611}
+297_2d fast enc1 {'pcc': 0.999843, 'max_abs_err': 0.089988, 'ref_max_abs': 7.13138, 'nrmse': 0.015067}
+297_2d fast enc2 {'pcc': 0.999638, 'max_abs_err': 0.141901, 'ref_max_abs': 6.119877, 'nrmse': 0.022752}
+297_2d fast enc3 {'pcc': 0.999234, 'max_abs_err': 0.203968, 'ref_max_abs': 5.595365, 'nrmse': 0.033046}
+297_2d fast enc4 {'pcc': 0.998489, 'max_abs_err': 0.292638, 'ref_max_abs': 6.047426, 'nrmse': 0.046391}
+297_2d fast enc5 {'pcc': 0.996545, 'max_abs_err': 0.480533, 'ref_max_abs': 4.242572, 'nrmse': 0.069653}
+297_2d fast dec0.up {'pcc': 0.997588, 'max_abs_err': 0.074316, 'ref_max_abs': 0.940715, 'nrmse': 0.069419}
+297_2d fast dec0 {'pcc': 0.996845, 'max_abs_err': 0.401454, 'ref_max_abs': 5.543761, 'nrmse': 0.066777}
+297_2d fast dec1.up {'pcc': 0.997767, 'max_abs_err': 0.101596, 'ref_max_abs': 1.445724, 'nrmse': 0.066771}
+297_2d fast dec1 {'pcc': 0.997912, 'max_abs_err': 0.3215, 'ref_max_abs': 5.673453, 'nrmse': 0.054796}
+297_2d fast dec2.up {'pcc': 0.998525, 'max_abs_err': 0.082029, 'ref_max_abs': 1.510157, 'nrmse': 0.054279}
+297_2d fast dec2 {'pcc': 0.998759, 'max_abs_err': 0.245506, 'ref_max_abs': 5.910888, 'nrmse': 0.042002}
+297_2d fast dec3.up {'pcc': 0.999149, 'max_abs_err': 0.067875, 'ref_max_abs': 1.834071, 'nrmse': 0.041251}
+297_2d fast dec3 {'pcc': 0.999306, 'max_abs_err': 0.204477, 'ref_max_abs': 6.427443, 'nrmse': 0.031227}
+297_2d fast dec4.up {'pcc': 0.999511, 'max_abs_err': 0.05995, 'ref_max_abs': 1.651616, 'nrmse': 0.031351}
+297_2d fast dec4 {'pcc': 0.999645, 'max_abs_err': 0.168647, 'ref_max_abs': 7.10089, 'nrmse': 0.022742}
+297_2d fast logits {'pcc': 0.999736, 'max_abs_err': 0.072564, 'ref_max_abs': 3.338694, 'nrmse': 0.023024}
+297_2d fast argmax agreement 0.96380615234375
+__________ test_network_matches_torch[resenc_small-shape2-5-accurate] __________
+----------------------------- Captured stdout call -----------------------------
+resenc_small accurate stem {'pcc': 0.999991, 'max_abs_err': 0.031287, 'ref_max_abs': 5.857525, 'nrmse': 0.003584}
+resenc_small accurate enc0 {'pcc': 0.99997, 'max_abs_err': 0.059274, 'ref_max_abs': 8.837415, 'nrmse': 0.006221}
+resenc_small accurate enc1 {'pcc': 0.999902, 'max_abs_err': 0.10111, 'ref_max_abs': 9.002192, 'nrmse': 0.010902}
+resenc_small accurate enc2 {'pcc': 0.999801, 'max_abs_err': 0.151968, 'ref_max_abs': 9.273764, 'nrmse': 0.015657}
+resenc_small accurate enc3 {'pcc': 0.999505, 'max_abs_err': 0.196635, 'ref_max_abs': 6.695813, 'nrmse': 0.02441}
+resenc_small accurate dec0.up {'pcc': 0.999692, 'max_abs_err': 0.037306, 'ref_max_abs': 1.544662, 'nrmse': 0.02482}
+resenc_small accurate dec0 {'pcc': 0.999718, 'max_abs_err': 0.158672, 'ref_max_abs': 4.684302, 'nrmse': 0.019869}
+resenc_small accurate dec1.up {'pcc': 0.999798, 'max_abs_err': 0.022685, 'ref_max_abs': 1.149543, 'nrmse': 0.020115}
+resenc_small accurate dec1 {'pcc': 0.999858, 'max_abs_err': 0.101322, 'ref_max_abs': 5.401632, 'nrmse': 0.014132}
+resenc_small accurate dec2.up {'pcc': 0.999896, 'max_abs_err': 0.024443, 'ref_max_abs': 1.681567, 'nrmse': 0.014431}
+resenc_small accurate dec2 {'pcc': 0.999937, 'max_abs_err': 0.064261, 'ref_max_abs': 7.001226, 'nrmse': 0.009577}
+resenc_small accurate logits {'pcc': 0.99994, 'max_abs_err': 0.021861, 'ref_max_abs': 2.472989, 'nrmse': 0.008251}
+resenc_small accurate argmax agreement 0.9912109375
+____________ test_network_matches_torch[resenc_small-shape2-5-fast] ____________
+----------------------------- Captured stdout call -----------------------------
+resenc_small fast stem {'pcc': 0.99998, 'max_abs_err': 0.04417, 'ref_max_abs': 5.857525, 'nrmse': 0.005292}
+resenc_small fast enc0 {'pcc': 0.999933, 'max_abs_err': 0.07941, 'ref_max_abs': 8.837415, 'nrmse': 0.009287}
+resenc_small fast enc1 {'pcc': 0.999789, 'max_abs_err': 0.139414, 'ref_max_abs': 9.002192, 'nrmse': 0.016015}
+resenc_small fast enc2 {'pcc': 0.999573, 'max_abs_err': 0.216556, 'ref_max_abs': 9.273764, 'nrmse': 0.022956}
+resenc_small fast enc3 {'pcc': 0.999193, 'max_abs_err': 0.253325, 'ref_max_abs': 6.695813, 'nrmse': 0.031156}
+resenc_small fast dec0.up {'pcc': 0.999503, 'max_abs_err': 0.050333, 'ref_max_abs': 1.544662, 'nrmse': 0.031557}
+resenc_small fast dec0 {'pcc': 0.999442, 'max_abs_err': 0.154157, 'ref_max_abs': 4.684302, 'nrmse': 0.027924}
+resenc_small fast dec1.up {'pcc': 0.9996, 'max_abs_err': 0.036046, 'ref_max_abs': 1.149543, 'nrmse': 0.028347}
+resenc_small fast dec1 {'pcc': 0.999687, 'max_abs_err': 0.11643, 'ref_max_abs': 5.401632, 'nrmse': 0.021008}
+resenc_small fast dec2.up {'pcc': 0.999769, 'max_abs_err': 0.034679, 'ref_max_abs': 1.681567, 'nrmse': 0.021504}
+resenc_small fast dec2 {'pcc': 0.999863, 'max_abs_err': 0.092356, 'ref_max_abs': 7.001226, 'nrmse': 0.014164}
+resenc_small fast logits {'pcc': 0.999872, 'max_abs_err': 0.034717, 'ref_max_abs': 2.472989, 'nrmse': 0.012459}
+resenc_small fast argmax agreement 0.98828125
+________ test_network_matches_torch[836_resenc_small-shape3-7-accurate] ________
+----------------------------- Captured stdout call -----------------------------
+836_resenc_small accurate stem {'pcc': 0.999991, 'max_abs_err': 0.038611, 'ref_max_abs': 6.533678, 'nrmse': 0.003616}
+836_resenc_small accurate enc0 {'pcc': 0.999971, 'max_abs_err': 0.061575, 'ref_max_abs': 8.408491, 'nrmse': 0.006006}
+836_resenc_small accurate enc1 {'pcc': 0.99986, 'max_abs_err': 0.152989, 'ref_max_abs': 13.567575, 'nrmse': 0.012844}
+836_resenc_small accurate enc2 {'pcc': 0.999336, 'max_abs_err': 0.396127, 'ref_max_abs': 12.124992, 'nrmse': 0.02736}
+836_resenc_small accurate enc3 {'pcc': 0.99712, 'max_abs_err': 1.023335, 'ref_max_abs': 14.070215, 'nrmse': 0.055259}
+836_resenc_small accurate enc4 {'pcc': 0.993989, 'max_abs_err': 1.290747, 'ref_max_abs': 11.150041, 'nrmse': 0.079394}
+836_resenc_small accurate enc5 {'pcc': 0.992717, 'max_abs_err': 0.909645, 'ref_max_abs': 11.353185, 'nrmse': 0.081216}
+836_resenc_small accurate dec0.up {'pcc': 0.996797, 'max_abs_err': 0.199139, 'ref_max_abs': 2.732121, 'nrmse': 0.080178}
+836_resenc_small accurate dec0 {'pcc': 0.993348, 'max_abs_err': 0.554582, 'ref_max_abs': 4.876964, 'nrmse': 0.097486}
+836_resenc_small accurate dec1.up {'pcc': 0.995467, 'max_abs_err': 0.114815, 'ref_max_abs': 1.109789, 'nrmse': 0.095227}
+836_resenc_small accurate dec1 {'pcc': 0.996457, 'max_abs_err': 0.49864, 'ref_max_abs': 5.873486, 'nrmse': 0.071659}
+836_resenc_small accurate dec2.up {'pcc': 0.997522, 'max_abs_err': 0.099538, 'ref_max_abs': 1.339292, 'nrmse': 0.070391}
+836_resenc_small accurate dec2 {'pcc': 0.998998, 'max_abs_err': 0.252315, 'ref_max_abs': 6.273196, 'nrmse': 0.038295}
+836_resenc_small accurate dec3.up {'pcc': 0.99932, 'max_abs_err': 0.050573, 'ref_max_abs': 1.162676, 'nrmse': 0.036797}
+836_resenc_small accurate dec3 {'pcc': 0.999777, 'max_abs_err': 0.116107, 'ref_max_abs': 6.834802, 'nrmse': 0.017473}
+836_resenc_small accurate dec4.up {'pcc': 0.999847, 'max_abs_err': 0.028994, 'ref_max_abs': 1.567875, 'nrmse': 0.016776}
+836_resenc_small accurate dec4 {'pcc': 0.999941, 'max_abs_err': 0.079812, 'ref_max_abs': 7.128719, 'nrmse': 0.008779}
+836_resenc_small accurate logits {'pcc': 0.999962, 'max_abs_err': 0.036186, 'ref_max_abs': 3.258808, 'nrmse': 0.008614}
+836_resenc_small accurate argmax agreement 0.995452880859375
+__________ test_network_matches_torch[836_resenc_small-shape3-7-fast] __________
+----------------------------- Captured stdout call -----------------------------
+836_resenc_small fast stem {'pcc': 0.999977, 'max_abs_err': 0.052652, 'ref_max_abs': 6.533678, 'nrmse': 0.005831}
+836_resenc_small fast enc0 {'pcc': 0.999929, 'max_abs_err': 0.089919, 'ref_max_abs': 8.408491, 'nrmse': 0.009373}
+836_resenc_small fast enc1 {'pcc': 0.999675, 'max_abs_err': 0.251856, 'ref_max_abs': 13.567575, 'nrmse': 0.019605}
+836_resenc_small fast enc2 {'pcc': 0.998452, 'max_abs_err': 0.562426, 'ref_max_abs': 12.124992, 'nrmse': 0.04179}
+836_resenc_small fast enc3 {'pcc': 0.993234, 'max_abs_err': 1.442919, 'ref_max_abs': 14.070215, 'nrmse': 0.084724}
+836_resenc_small fast enc4 {'pcc': 0.986436, 'max_abs_err': 1.554601, 'ref_max_abs': 11.150041, 'nrmse': 0.119057}
+836_resenc_small fast enc5 {'pcc': 0.98236, 'max_abs_err': 1.689542, 'ref_max_abs': 11.353185, 'nrmse': 0.126076}
+836_resenc_small fast dec0.up {'pcc': 0.991969, 'max_abs_err': 0.298415, 'ref_max_abs': 2.732121, 'nrmse': 0.126526}
+836_resenc_small fast dec0 {'pcc': 0.985465, 'max_abs_err': 0.770851, 'ref_max_abs': 4.876964, 'nrmse': 0.144085}
+836_resenc_small fast dec1.up {'pcc': 0.989924, 'max_abs_err': 0.150538, 'ref_max_abs': 1.109789, 'nrmse': 0.141806}
+836_resenc_small fast dec1 {'pcc': 0.991571, 'max_abs_err': 0.897245, 'ref_max_abs': 5.873486, 'nrmse': 0.110521}
+836_resenc_small fast dec2.up {'pcc': 0.994138, 'max_abs_err': 0.154958, 'ref_max_abs': 1.339292, 'nrmse': 0.108142}
+836_resenc_small fast dec2 {'pcc': 0.997687, 'max_abs_err': 0.363365, 'ref_max_abs': 6.273196, 'nrmse': 0.058197}
+836_resenc_small fast dec3.up {'pcc': 0.998423, 'max_abs_err': 0.083865, 'ref_max_abs': 1.162676, 'nrmse': 0.055967}
+836_resenc_small fast dec3 {'pcc': 0.999478, 'max_abs_err': 0.18812, 'ref_max_abs': 6.834802, 'nrmse': 0.026754}
+836_resenc_small fast dec4.up {'pcc': 0.999642, 'max_abs_err': 0.04797, 'ref_max_abs': 1.567875, 'nrmse': 0.025682}
+836_resenc_small fast dec4 {'pcc': 0.999859, 'max_abs_err': 0.108606, 'ref_max_abs': 7.128719, 'nrmse': 0.01356}
+836_resenc_small fast logits {'pcc': 0.999913, 'max_abs_err': 0.049456, 'ref_max_abs': 3.258808, 'nrmse': 0.012948}
+836_resenc_small fast argmax agreement 0.9930076599121094
+=========================== short test summary info ============================
+PASSED tt_totalseg/tests/test_network_device.py::test_network_matches_torch[297_3d_fullres-shape0-118-accurate]
+PASSED tt_totalseg/tests/test_network_device.py::test_network_matches_torch[297_3d_fullres-shape0-118-fast]
+PASSED tt_totalseg/tests/test_network_device.py::test_network_matches_torch[297_2d-shape1-118-accurate]
+PASSED tt_totalseg/tests/test_network_device.py::test_network_matches_torch[297_2d-shape1-118-fast]
+PASSED tt_totalseg/tests/test_network_device.py::test_network_matches_torch[resenc_small-shape2-5-accurate]
+PASSED tt_totalseg/tests/test_network_device.py::test_network_matches_torch[resenc_small-shape2-5-fast]
+PASSED tt_totalseg/tests/test_network_device.py::test_network_matches_torch[836_resenc_small-shape3-7-accurate]
+PASSED tt_totalseg/tests/test_network_device.py::test_network_matches_torch[836_resenc_small-shape3-7-fast]
+8 passed in 5.44s

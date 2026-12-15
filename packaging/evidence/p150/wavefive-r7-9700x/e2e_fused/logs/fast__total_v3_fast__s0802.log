@@ -1,0 +1,10 @@
+total_v3/fast s0802 [gate] mean Dice 0.7786595803839587 over 77 classes (>= 5000 vox: 0.8606334721648458), 1.5s, load [0.9, 0.9]
+{
+ "gate": {
+  "mean_of_subject_mean_dice": 0.7786595803839587,
+  "mean_of_subject_mean_dice_gt_ge_5000": 0.8606334721648458,
+  "n_subjects": 1,
+  "seconds_wall_mean": 1.5
+ }
+}
+wrote ~/ports/totalsegmentator-p150/code/../eval/preds/p150_raw_fused_wavefive/fast__total_v3_fast__s0802.json

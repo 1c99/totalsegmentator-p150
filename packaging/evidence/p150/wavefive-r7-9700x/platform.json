@@ -1,0 +1,26 @@
+{
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X",
+  "cores": 8,
+  "threads": 16,
+  "ram_gb": 64,
+  "ram_usable_gb": 60,
+  "board": "ASRock B850M PRO RS",
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "7.0.0-44-generic",
+  "kernel_cmdline_flags": [
+    "iommu=pt",
+    "pcie_aspm=off"
+  ],
+  "hugepages_1g": 4,
+  "tt_kmd": "2.11.0",
+  "fw_bundle": "19.17.1.0",
+  "pcie_link": "Gen5 x16 (32 GT/s)",
+  "card": "p150a",
+  "tt_metal_sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
+  "tt_metal_version": "v0.81.0-rc1",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.12.1",
+  "date": "2026-12-10"
+}

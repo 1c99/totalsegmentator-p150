@@ -1,0 +1,43 @@
+totalsegmentator-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, the TotalSegmentator authors, the
+University Hospital Basel or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment.
+
+Model weights (not included in this repository)
+  TotalSegmentator weights by Wasserthal J. et al. (https://github.com/wasserth/TotalSegmentator), unmodified,
+  licensed per variant as upstream states them (code/tt_totalseg/variants/registry.json lists each one):
+    Apache-2.0 for the v2, v3 and MR tasks (TotalSegmentator README: "openly available for any usage");
+    CC-BY-4.0 for the v1 total_v1 tasks (Zenodo records 6802052, 6802342, 6802358, 6802360, 6802366, 6802452);
+    CC-BY-NC-4.0 for brain_aneurysm (task 615): non-commercial use only.
+  The weights are downloaded at run time from the authors' GitHub weight releases
+  (https://github.com/wasserth/TotalSegmentator/releases), at the URL code/tt_totalseg/variants/registry.json pins
+  for each zip, and are not in this repository. This project does not redistribute them anywhere. Every zip and
+  checkpoint is sha256-checked against code/tt_totalseg/variants/registry.json.
+  Paper: Wasserthal J. et al., "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images",
+  Radiology: Artificial Intelligence 2023, doi:10.1148/ryai.230024.
+
+Third-party code used or followed
+  TotalSegmentator 2.18.0, nnU-Net v2 2.8.1 (MIC-DKFZ) and dynamic-network-architectures 0.4.4, Apache-2.0,
+  installed from PyPI; none vendored. code/tt_totalseg/variants/v1_convert.py maps nnU-Net v1 (Apache-2.0)
+  checkpoint keys to nnU-Net v2 names.
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+
+Data
+  code/tt_totalseg/samples/totalseg_s0802_ct_3mm.nii.gz is subject s0802 of the TotalSegmentator dataset v2.0.1
+  (Zenodo 10047292, https://zenodo.org/records/10047292; Wasserthal et al.), resampled from 1.5 mm to 3 mm and cast
+  to int16, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The .reference.json and .reference.seg.nii.gz
+  next to it are this package's fp32 CPU output on it, and media/ holds renders of the same sample; both carry
+  CC BY 4.0 with the same attribution. Sources, changes and checksums: code/tt_totalseg/samples/README.md and
+  media/ATTRIBUTION.md.
+  eval/upstream/ holds the upstream TotalSegmentator CLI's label maps of subjects s0802 and s0235 of the same dataset
+  v2.0.1 (Zenodo 10047292), CC BY 4.0; the eval/ and packaging/evidence/ JSON files for s0235 and s0829
+  hold numbers measured on those subjects of that dataset, not image data.
+  eval/upstream/s1204_total_mr_default.nii.gz is the upstream CLI's label map of subject s1204 of the
+  TotalSegmentator MRI dataset v3.0.0 (Zenodo 22688334, https://zenodo.org/records/22688334; Wasserthal J.,
+  Akinci D'Antonoli T. et al.), CC BY 4.0. code/tt_totalseg/tests/goldens_families/ lists crops of the same
+  subject (manifest and README only; the crops are not shipped).
+  The repository holds no patient data beyond these public, de-identified dataset subjects.

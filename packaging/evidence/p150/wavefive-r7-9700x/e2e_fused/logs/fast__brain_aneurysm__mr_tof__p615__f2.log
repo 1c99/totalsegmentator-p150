@@ -1,0 +1,3 @@
+~/tt-metal/python_env/lib/python3.12/site-packages/nnunetv2/utilities/plans_handling/plans_handler.py:37: UserWarning: Detected old nnU-Net plans format. Attempting to reconstruct network architecture parameters. If this fails, rerun nnUNetv2_plan_experiment for your dataset. If you use a custom architecture, please downgrade nnU-Net to the version you implemented this or update your implementation + plans.
+  warnings.warn("Detected old nnU-Net plans format. Attempting to reconstruct network architecture "
+brain_aneurysm 615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres fold 2 mr_tof: 75 tiles, 29.2s; wrote ~/ports/totalsegmentator-p150/code/../eval/preds/p150_raw_fused_wavefive/fast__brain_aneurysm__mr_tof__p615__f2.json

@@ -1,0 +1,202 @@
+# SPDX-License-Identifier: Apache-2.0
+# tt-model-manager container manifest (schema 5.1): TotalSegmentator (nnU-Net, every public variant without a crop
+# cascade) on one Tenstorrent Blackhole p150. Default: `total --fast` (task 297).
+#
+# Run every tt-model command from this directory: source.tt_metal and extra_code[].root resolve against the process
+# CWD; --out must point outside this directory.
+#   python -c "from tt_kernel.container_manifest import load_container_manifest as L; L('tt-model.yaml', check_sources=True)"
+#   tt-model package --container tt-model.yaml --out <build dir>
+#   bash code/scripts/container_smoke.sh <build dir>/totalsegmentator-p150 [port] --profile <fast|accurate>
+#   tt-model push <build dir>/totalsegmentator-p150 --publish
+schema: "5.1"
+
+repo: "1c99/totalsegmentator-p150"
+name: "totalsegmentator-p150"
+
+# TotalSegmentator publishes its weights as zips on its GitHub releases (v1 also on Zenodo), not on the Hub. The app
+# never reads this pointer: it downloads every zip from the upstream release URL that
+# code/tt_totalseg/variants/registry.json pins, and checks each zip and checkpoint sha256 there. Nothing is re-hosted.
+# Schema 5.1 still requires a Hub weights repo here; no Hub repo holds these weights, so this names the slot only.
+# It must point at a real repo before the package is pushed to the Hub.
+weights:
+  repo: "1c99/totalsegmentator-weights"
+  allow_patterns: ["v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip"]
+
+kind: tt-dit-server
+arch: blackhole
+
+source:
+  tt_metal: {repo: "https://github.com/tenstorrent/tt-metal.git", ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"}
+  # Schema minimum: the port imports nothing from tt-metal's models/.
+  code:
+    - models/common/lightweightmodule.py
+  # Copied over /opt/tt-metal in the image. Never list a file that tt-metal's root also has (pyproject.toml,
+  # setup.py, README.md); the pip project is the repo-root pyproject.toml.
+  extra_code:
+    - root: code
+      paths: [tt_totalseg, scripts, PYTHON.md]
+  ubuntu: "22.04"
+  python: "3.12"
+
+runtime:
+  app: "tt_totalseg.server.app:app"
+  mesh_shape_env: TT_MESH_SHAPE
+  # On top of the kind defaults (fastapi, uvicorn, pydantic>=2, pillow) and the pinned torch. numpy stays < 2 (ttnn).
+  packages:
+    - "numpy>=1.24.4,<2"
+    - huggingface_hub
+    - "nibabel>=5"
+    - "TotalSegmentator==2.18.0"
+    - "nnunetv2==2.8.1"
+    - "dynamic-network-architectures==0.4.4"
+
+serve:
+  port: 20000
+  hardware: p150
+  mesh_device: P150
+  env:
+    TT_METAL_VISIBLE_DEVICES: "0"
+    HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+    TOTALSEG_BACKEND: "tt"
+    TOTALSEG_VARIANT: "total/fast"
+    TOTALSEG_PRELOAD: "total/fast"
+    TOTALSEG_WARMUP: "1"
+
+serve_profiles:
+  - name: fast
+    description: "bf16 activations and conv3d weights, HiFi2 matmuls, bf16 InstanceNorm statistics, fp32 accumulation"
+    env: {TOTALSEG_PROFILE: fast}
+  - name: accurate
+    description: "bf16 activations and conv3d weights, HiFi4 matmuls, fp32 InstanceNorm statistics, fp32 accumulation"
+    env: {TOTALSEG_PROFILE: accurate}
+default_profile: accurate
+
+# Run inside the finished image as uid 1000: no device, no weights.
+verify:
+  - "import tt_totalseg.server.app as a; assert a.app"
+  - "from tt_totalseg.server.app import parse_mesh_shape as p; assert p('1x1') == p('(1, 1)') == p('1,1') == (1, 1)"
+  - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
+  - "import huggingface_hub, nibabel, totalsegmentator, nnunetv2, dynamic_network_architectures, fastapi, uvicorn"
+  - "import json; from tt_totalseg.variants.registry import REGISTRY_JSON; d = json.loads(REGISTRY_JSON.read_text()); assert len(d['models']) == 62 and all(len(m['weights']['zip_sha256']) == 64 and all(len(c['sha256']) == 64 for c in m['weights']['checkpoints'].values()) for m in d['models'].values()); assert all(m['weights']['url'].startswith('https://github.com/wasserth/TotalSegmentator/releases/download/') for m in d['models'].values())"
+  - "from tt_totalseg.tt.profiles import PROFILES, DEFAULT_PROFILE; assert set(PROFILES) == {'fast', 'accurate'} and DEFAULT_PROFILE == 'accurate'"
+  - "from tt_totalseg.api import TotalSegmentator; assert TotalSegmentator.DEFAULT_VARIANT == 'total/fast'"
+  - "import ttnn; assert hasattr(ttnn, 'DispatchCoreConfig') and hasattr(ttnn.experimental, 'conv3d')"
+
+card:
+  attribution: >-
+    Derived from [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) by Jakob Wasserthal et al.
+    (University Hospital Basel), unmodified weights downloaded at run time from its
+    [GitHub weight releases](https://github.com/wasserth/TotalSegmentator/releases) (v1 also on Zenodo).
+    Paper: Wasserthal et al., "TotalSegmentator: Robust Segmentation of 104 Anatomic Structures in CT Images",
+    Radiology: Artificial Intelligence 2023, [doi:10.1148/ryai.230024](https://doi.org/10.1148/ryai.230024)
+    ([arXiv:2208.05868](https://arxiv.org/abs/2208.05868)). See the upstream README for training and evaluation details.
+  description: >-
+    TotalSegmentator segments anatomy in 3D CT and MR volumes with nnU-Net. One package serves 20 TotalSegmentator
+    variants, chosen per request: v1, v2 and v3 `total` (default, fast, fastest, and the v3 `small` models), `total_mr`,
+    `body_mr`, `vertebrae_mr`, `vertebrae_body`, `breasts`, `trunk_cavities` and `brain_aneurysm` (non-commercial
+    weights, served only after the operator opts in). The default
+    variant is `total --fast` (task 297): a 5-stage PlainConvUNet (16.6M parameters, 32 to 320 channels,
+    InstanceNorm and LeakyReLU) on 3 mm isotropic CT, 112 x 112 x 128 tiles, 117 classes plus background. In
+    goes one 3D NIfTI image (`.nii` or `.nii.gz`); out comes a uint8 label map in the input geometry, as a NIfTI
+    file, with per-class voxel counts and the sha256 of every checkpoint used. Pre- and post-processing are the
+    upstream TotalSegmentator 2.18.0 and nnU-Net v2 functions (canonical reorientation, resampling, CT
+    normalization, sliding window with Gaussian blending, fold averaging, multi-part combine, resampling back); every
+    network tile runs on the device.
+  intended_use: >-
+    Research on whole-body CT and MR anatomy segmentation on Tenstorrent hardware: batch processing of research
+    datasets, method comparison against the upstream CPU or GPU implementation, and prototyping. Not for clinical use.
+  quickstart: |
+    Send the sample CT shipped in this repo (a 3 mm copy of a TotalSegmentator dataset CT, CC BY 4.0) to `/predict` on the server port (20000 by default):
+
+    ```bash
+    curl -sLO https://huggingface.co/1c99/totalsegmentator-p150/resolve/main/code/tt_totalseg/samples/totalseg_s0802_ct_3mm.nii.gz
+    printf '{"image": {"format": "nifti", "data": "%s"}}' "$(base64 -w0 totalseg_s0802_ct_3mm.nii.gz)" > req.json
+    curl -s localhost:20000/predict -H 'Content-Type: application/json' -d @req.json > out.json
+    python3 -c "import json, base64; d = json.load(open('out.json')); open('seg.nii.gz', 'wb').write(base64.b64decode(d['segmentation']['data'])); print(d['n_labels'], 'labels')"
+    ```
+
+    `code/tt_totalseg/server/client.py` in this repo (standard library only) builds the same request from any
+    `.nii` or `.nii.gz` file, picks a variant (`--variant total_v3/fast`) and saves the returned label map.
+  usage: |
+    `POST /predict` takes one 3D NIfTI image as JSON and returns its label map. `GET /health` and `GET /info`
+    report the server state, the precision profile and the variants this server can run; `GET /v1/models` is a stub.
+
+    | request field | meaning |
+    | --- | --- |
+    | `image` | `{"format": "nifti", "data": "<base64 of a .nii or .nii.gz file>"}`; any orientation; header voxel spacing 0.05 to 50 mm; at most 512 x 512 x 900 voxels after resampling to the variant's network spacing (`TOTALSEG_MAX_VOXELS`) and 512 x 512 x 2048 as sent (`TOTALSEG_MAX_INPUT_VOXELS`); CT in Hounsfield units, or MR for the MR variants |
+    | `variant` (optional) | a variant name from `GET /info` `variants`, for example `total/fast`, `total/default`, `total_v3/fast:small`, `total_mr/default`, `brain_aneurysm` (only when the server sets `TOTALSEG_ALLOW_NONCOMMERCIAL=1`); default: the server's (`total/fast`) |
+    | `return_segmentation` (optional) | `true` (default) returns the label map; `false` returns counts and checksums only |
+
+    Response for the sample CT (`voxel_counts` and the checksums shortened), as the HTTP server returned it with the
+    `tt` backend on the ttsim simulator (`accurate` profile, warm-up on, one request). While
+    that request held the device, `/health` answered and requests over the input limits answered 400 at once. On a
+    p150a (2026-12-10, WAVEFIVE test PC, worker dispatch, fused InstanceNorm kernel) the same server served
+    both profiles, and a malformed request answered 400.
+
+    ```json
+    {"model": "totalsegmentator-p150", "variant": "total/fast", "backend": "tt", "profile": "accurate",
+     "shape": [102, 84, 89], "affine": [[2.989504, 0.141467, 0.206919, -179.007401], [-0.141007, 2.996662, -0.011995, 23.427912],
+                                        [-0.207325, 0.001769, 2.992831, 1629.339844], [0.0, 0.0, 0.0, 1.0]],
+     "label_image_sha256": "...", "n_labels": 74, "voxel_counts": {"spleen": "...", "liver": "...", "...": "..."},
+     "parts": [{"key": "297:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres", "task_id": 297, "checkpoint_sha256": ["1e38e403..."]}],
+     "network_input_shapes": {"297:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres": [89, 84, 102]},
+     "segmentation": {"format": "nifti", "encoding": "gzip+base64", "data": "..."},
+     "timing_ms": {"load": "...", "resample_in": "...", "part_297": "...", "resample_out": "...", "call": "...", "decode": "...", "lock_wait": "...", "model_call": "...", "total": "..."}}
+    ```
+
+    - `segmentation.data` is a gzip NIfTI with the input's shape and affine; voxel value `i` is class `i` of the
+      variant (the upstream TotalSegmentator multilabel numbering; `GET /info` lists the variants, the upstream
+      `class_map` names the classes). `voxel_counts` names every class present.
+    - `parts` lists every nnU-Net model the variant ran (multi-part variants run several, combined as upstream) with
+      the sha256 of each checkpoint, so every output names its exact weights.
+    - Errors: 400 for an unreadable or non-3D image, invalid base64, a spacing or voxel count over the limits above,
+      a `.nii.gz` that decompresses past `TOTALSEG_MAX_NIFTI_MB` (2048), or a variant this package does not run (the
+      message gives the reason), all checked before the request waits for the device; 413 for a body over
+      `TOTALSEG_MAX_BODY_MB` (512); 422 for an unknown field; 503 while the server starts, or with `Retry-After`
+      when `TOTALSEG_MAX_QUEUE` (2) requests are already admitted; 500 for an inference failure, including NaN or inf
+      in the network output (the message names the tile or stage).
+    - A Python API with the same output (`tt_totalseg.TotalSegmentator`) is described in [`code/PYTHON.md`](code/PYTHON.md).
+
+    ### Example output
+
+    ![Axial, coronal and sagittal slices of the sample CT with the total/fast label map computed on the simulated p150 overlaid](media/sample_total_fast.png)
+
+    The sample CT with the label map of this package (`total/fast`, `accurate` profile, ttsim). Attributions for every
+    file in `media/`: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
+  performance: |
+    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+
+    ### Speed on a p150
+
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every row with its N, p90 and evidence file.
+
+    - Network forward on the device, one tile (p50, N=10): 129.8 ms (`fast`), 131.5 ms (`accurate`)
+    - Python `model(sample CT)` call (p50, N=10): 958.8 ms (`fast`), 947.9 ms (`accurate`)
+    - Served `POST /predict`, sample CT, client wall (p50, N=10): 977.7 ms (`fast`), 983.1 ms (`accurate`)
+  limitations: |
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Research use only. `brain_aneurysm` weights are CC-BY-NC-4.0; the server refuses that variant unless the operator sets `TOTALSEG_ALLOW_NONCOMMERCIAL=1`.
+    - Input is one 3D NIfTI per request: no DICOM, no 4D series. Images above 512 x 512 x 900 voxels after resampling to the network spacing return 400.
+    - 20 of the 45 public variants are served. Organ-cropping specialists, `body/fast`, `body/default`, `vertebrae_pp` and `vertebrae_pp_refined` return 400. No `roi_subset`, test-time augmentation or statistics.
+    - On the stock tt-metal tree a p150 does not open with Ethernet dispatch. Set `TT_DISPATCH_CORE_TYPE=worker`.
+    - Batch 1, one chip. The first request for a variant that is not preloaded downloads its weights and builds its device program. 2 command queues have not run.
+  licensing: |
+    - Weights: TotalSegmentator weights, unmodified, licensed per variant as upstream states them: Apache-2.0 for every served variant except the two below ("openly available for any usage", [TotalSegmentator README](https://github.com/wasserth/TotalSegmentator)), CC-BY-4.0 for the v1 `total_v1` tasks (Zenodo records [6802052](https://zenodo.org/records/6802052), [6802342](https://zenodo.org/records/6802342), [6802358](https://zenodo.org/records/6802358), [6802360](https://zenodo.org/records/6802360), [6802366](https://zenodo.org/records/6802366), [6802452](https://zenodo.org/records/6802452)), CC-BY-NC-4.0 for `brain_aneurysm`. Downloaded at serve time from the authors' [GitHub weight releases](https://github.com/wasserth/TotalSegmentator/releases), not redistributed in this repo, the image or anywhere else; every zip and checkpoint is sha256-checked against `code/tt_totalseg/variants/registry.json`.
+    - Upstream code: none vendored. TotalSegmentator 2.18.0, nnU-Net v2 2.8.1 and dynamic-network-architectures 0.4.4 (all Apache-2.0) are installed from PyPI and called for pre- and post-processing and to build the reference networks. `code/tt_totalseg/variants/v1_convert.py` maps nnU-Net v1 (Apache-2.0) checkpoint keys to nnU-Net v2 names.
+    - Port and serving code (`code/`): Apache-2.0.
+    - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
+    - Samples: `code/tt_totalseg/samples/totalseg_s0802_ct_3mm.nii.gz` is subject s0802 of the TotalSegmentator dataset v2.0.1 ([Zenodo 10047292](https://zenodo.org/records/10047292), CC BY 4.0, Wasserthal et al.), resampled from 1.5 mm to 3 mm and cast to int16; the `.reference.json` and `.reference.seg.nii.gz` next to it are this package's fp32 CPU output for it. Sources and checksums: `code/tt_totalseg/samples/README.md`. The test golden crops `eval/golden_crops/s*.small.npz` (CTs s0802, s0235, s0450) and `eval/golden_crops/F*.small.npz` (CT s0802; MR s1204 of the TotalSegmentator MRI dataset v3.0.0, [Zenodo 22688334](https://zenodo.org/records/22688334), CC BY 4.0, Wasserthal and Akinci D'Antonoli) hold 8 x 8 x 8 crops of preprocessed tiles of those images and of the network's fp32 CPU stage tensors on them. They are derived tensors, so they are not in the image or the public repository, and the host test that reads them skips without them; sources, licences and changes: `README.md` in `code/tt_totalseg/tests/goldens/` and `code/tt_totalseg/tests/goldens_families/`.
+    - Media: renders of the sample CT and this package's output, CC BY 4.0 like the sample; see [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
+  related: |
+    - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
+    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
+    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
+  license:
+    id: other
+    name: "TotalSegmentator weights (per variant)"
+    link: "https://github.com/wasserth/TotalSegmentator"
+  pipeline_tag: "image-segmentation"
+  base_model:
+    - "1c99/totalsegmentator-weights"

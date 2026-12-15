@@ -1,0 +1,18 @@
+enc0     pcc 0.999991 max_abs 0.0220 nrmse 0.00372 gate 0.999 PASS sim 0.09s
+enc1     pcc 0.999989 max_abs 0.0182 nrmse 0.00432 gate 0.999 PASS sim 0.02s
+enc2     pcc 0.999990 max_abs 0.0151 nrmse 0.00425 gate 0.999 PASS sim 0.02s
+enc3     pcc 0.999990 max_abs 0.0079 nrmse 0.00432 gate 0.999 PASS sim 0.03s
+enc4     pcc 0.999993 max_abs 0.0045 nrmse 0.00372 gate 0.999 PASS sim 0.05s
+enc5     pcc 0.999996 max_abs 0.0034 nrmse 0.00260 gate 0.999 PASS sim 0.05s
+dec0.up  pcc 0.219051 max_abs 0.2756 nrmse 1.24969 gate 0.999 FAIL sim 0.01s
+dec0     pcc 0.946157 max_abs 0.7574 nrmse 0.31405 gate 0.999 FAIL sim 0.08s
+dec1.up  pcc 0.948188 max_abs 0.1146 nrmse 0.32043 gate 0.999 FAIL sim 0.02s
+dec1     pcc 0.988313 max_abs 3.1449 nrmse 0.13216 gate 0.999 FAIL sim 0.05s
+dec2.up  pcc 0.993134 max_abs 0.3701 nrmse 0.11653 gate 0.999 FAIL sim 0.01s
+dec2     pcc 0.992988 max_abs 6.2208 nrmse 0.09571 gate 0.999 FAIL sim 0.02s
+dec3.up  pcc 0.997265 max_abs 0.7066 nrmse 0.07362 gate 0.999 FAIL sim 0.01s
+dec3     pcc 0.993850 max_abs 10.4599 nrmse 0.09313 gate 0.999 FAIL sim 0.01s
+dec4.up  pcc 0.997506 max_abs 1.1109 nrmse 0.07022 gate 0.999 FAIL sim 0.01s
+dec4     pcc 0.992568 max_abs 10.4417 nrmse 0.09758 gate 0.999 FAIL sim 0.06s
+logits   pcc 0.998683 max_abs 7.8567 nrmse 0.05131 gate 0.99 PASS sim 0.01s
+argmax agreement 0.99772  all_pass False  sim {'build': 0.1, 'forward_with_readback': 1.1}

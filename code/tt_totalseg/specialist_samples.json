@@ -1,0 +1,124 @@
+{
+ "ct_head": {
+  "file": "ct_head_s1410.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s1410",
+  "study_type": "ct head",
+  "license": "CC-BY-4.0",
+  "sha256": "70d49f34d9e2abf971758b9bf6e56b1776741d35f385b619f3d01fafb78050ea"
+ },
+ "ct_thorax_neck": {
+  "file": "ct_thorax_neck_s0753.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s0753",
+  "study_type": "ct thorax-neck",
+  "license": "CC-BY-4.0",
+  "sha256": "28f6f4b857501a6558bba13465e42c74948bd5d408cabf71a1b4787e9eb0fcaf"
+ },
+ "ct_hip": {
+  "file": "ct_hip_s1357.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s1357",
+  "study_type": "ct hip right",
+  "license": "CC-BY-4.0",
+  "sha256": "1a66bd990902ebec56ef83be4d5c4918d1f1c7e6d7d9347aa767ec8ec2369ccd"
+ },
+ "ct_head_bleed_s0865": {
+  "file": "ct_head_bleed_s0865.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s0865",
+  "study_type": "ct angiography head",
+  "license": "CC-BY-4.0",
+  "note": "positive control: meta.csv pathology bleeding, location head, split train",
+  "sha256": "3086c8cc23e4ddb50099daaa37fb8d26e2010a40009beef4e6dc5f446527ec76"
+ },
+ "ct_head_bleed_s1325": {
+  "file": "ct_head_bleed_s1325.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s1325",
+  "study_type": "ct orbita",
+  "license": "CC-BY-4.0",
+  "note": "positive control: meta.csv pathology bleeding, location head, split train",
+  "sha256": "d9fc8ead4e2c96bcea718032b9f0f31f32c4c74c7a400d5f09177ac1bfa871ea"
+ },
+ "ct_head_bleed_s0208": {
+  "file": "ct_head_bleed_s0208.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s0208",
+  "study_type": "ct spine",
+  "license": "CC-BY-4.0",
+  "note": "positive control: meta.csv pathology bleeding, location head, split train",
+  "sha256": "f51c9a390b6dc90f85b5ac51f83652c59d47fcf008a723aa868be22dac530ae8"
+ },
+ "ct_body_s0802": {
+  "file": "ct_body_s0802.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s0802",
+  "license": "CC-BY-4.0",
+  "note": "eval gate subject",
+  "sha256": "b44a92728b4278eca77093cbda0c358d55964c693f15fe006f6a6fc9e480fe6c"
+ },
+ "mr_abdomen_s1204": {
+  "file": "mr_abdomen_s1204.nii.gz",
+  "source": "https://zenodo.org/records/22688334",
+  "subject": "s1204",
+  "license": "CC-BY-4.0",
+  "note": "eval gate subject",
+  "sha256": "0fe8d6fc6bf0cf0cdff34a088b964820043243af049e7f76e54b1f08ea9fa877"
+ },
+ "ct_body_s0235": {
+  "file": "ct_body_s0235.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s0235",
+  "license": "CC-BY-4.0",
+  "note": "eval subject, positive-control candidate; meta.csv pathology vascular, location unclear",
+  "sha256": "35e3506c6ecb4b499e2376daf0e4eec5d24839e267b6aeb0f7434b5235fdfca3"
+ },
+ "ct_body_s0450": {
+  "file": "ct_body_s0450.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s0450",
+  "license": "CC-BY-4.0",
+  "note": "eval subject, positive-control candidate; meta.csv pathology unclear, location unclear",
+  "sha256": "4e83303ee732173c56087b82e35df53a4a78669e062b4dc3a40d91786c2c9a70"
+ },
+ "ct_body_s0735": {
+  "file": "ct_body_s0735.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s0735",
+  "license": "CC-BY-4.0",
+  "note": "eval subject, positive-control candidate; meta.csv pathology unclear, location unclear",
+  "sha256": "ce98ebd487bfc52dd8cb7595f6a84e8b48a579cfe6c592dc14cef9aefecfad1d"
+ },
+ "ct_body_s0829": {
+  "file": "ct_body_s0829.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s0829",
+  "license": "CC-BY-4.0",
+  "note": "eval subject, positive-control candidate; meta.csv pathology tumor, location thorax,abdomen",
+  "sha256": "b4068e51b840a805c78a1d3ea4fc1be8bcee0716b9698b07f8c2bb4e508885d4"
+ },
+ "ct_body_s1176": {
+  "file": "ct_body_s1176.nii.gz",
+  "source": "https://zenodo.org/records/10047292",
+  "subject": "s1176",
+  "license": "CC-BY-4.0",
+  "note": "eval subject, positive-control candidate; meta.csv pathology tumor, location abdomen",
+  "sha256": "23a8f49f7b4c9736014d16de2fca003e43ee1bfa1d5f0db3022e8fffa5ee168b"
+ },
+ "mr_spine": {
+  "file": "mr_spine_s0447.nii.gz",
+  "source": "https://zenodo.org/records/22688334",
+  "subject": "s0447",
+  "license": "CC-BY-4.0",
+  "sha256": "93d132be85bac1baa61524afe23694f3015f69358582b395f9eff94f43c6b2cc"
+ },
+ "mr_tof": {
+  "file": "mr_tof_ds003949_sub-001.nii.gz",
+  "source": "https://openneuro.org/datasets/ds003949",
+  "subject": "sub-001 ses-20101222 angio",
+  "license": "CC0",
+  "url": "https://s3.amazonaws.com/openneuro.org/ds003949/sub-001/ses-20101222/anat/sub-001_ses-20101222_angio.nii.gz",
+  "sha256": "f2d8b306a6f685a0b9282745fbc3eae3a7f4e965ac6f9ec02932e082062d866c"
+ }
+}

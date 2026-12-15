@@ -1,0 +1,142 @@
+{
+ "model": "totalsegmentator-p150",
+ "variant": "total/fast",
+ "backend": "tt",
+ "profile": "fast",
+ "shape": [
+  102,
+  84,
+  89
+ ],
+ "affine": [
+  [
+   2.989504,
+   0.141467,
+   0.206919,
+   -179.007401
+  ],
+  [
+   -0.141007,
+   2.996662,
+   -0.011995,
+   23.427912
+  ],
+  [
+   -0.207325,
+   0.001769,
+   2.992831,
+   1629.339844
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "label_image_sha256": "1917a7820ebe4d8773f35ca6e8056daf504b1a65f0261f95620f40f325384db8",
+ "n_labels": 74,
+ "voxel_counts": {
+  "spleen": 4864,
+  "kidney_left": 152,
+  "liver": 45287,
+  "stomach": 11780,
+  "adrenal_gland_right": 64,
+  "adrenal_gland_left": 11,
+  "lung_upper_lobe_left": 47288,
+  "lung_lower_lobe_left": 26676,
+  "lung_upper_lobe_right": 34642,
+  "lung_middle_lobe_right": 12805,
+  "lung_lower_lobe_right": 23101,
+  "esophagus": 1075,
+  "trachea": 1767,
+  "thyroid_gland": 488,
+  "vertebrae_T11": 1282,
+  "vertebrae_T10": 2309,
+  "vertebrae_T9": 2699,
+  "vertebrae_T8": 2003,
+  "vertebrae_T7": 783,
+  "vertebrae_T6": 778,
+  "vertebrae_T5": 1249,
+  "vertebrae_T4": 1187,
+  "vertebrae_T3": 1059,
+  "vertebrae_T2": 1118,
+  "vertebrae_T1": 1150,
+  "vertebrae_C7": 707,
+  "vertebrae_C6": 168,
+  "vertebrae_C5": 2,
+  "heart": 18546,
+  "aorta": 6527,
+  "pulmonary_vein": 622,
+  "brachiocephalic_trunk": 153,
+  "subclavian_artery_right": 253,
+  "subclavian_artery_left": 286,
+  "common_carotid_artery_right": 79,
+  "common_carotid_artery_left": 168,
+  "brachiocephalic_vein_left": 468,
+  "brachiocephalic_vein_right": 248,
+  "atrial_appendage_left": 124,
+  "superior_vena_cava": 877,
+  "inferior_vena_cava": 1094,
+  "humerus_left": 869,
+  "humerus_right": 1416,
+  "scapula_left": 4802,
+  "scapula_right": 4573,
+  "clavicula_left": 963,
+  "clavicula_right": 900,
+  "spinal_cord": 1871,
+  "autochthon_left": 6106,
+  "autochthon_right": 5834,
+  "rib_left_1": 540,
+  "rib_left_2": 630,
+  "rib_left_3": 693,
+  "rib_left_4": 760,
+  "rib_left_5": 914,
+  "rib_left_6": 962,
+  "rib_left_7": 418,
+  "rib_left_8": 684,
+  "rib_left_9": 637,
+  "rib_left_10": 335,
+  "rib_left_11": 21,
+  "rib_right_1": 462,
+  "rib_right_2": 614,
+  "rib_right_3": 681,
+  "rib_right_4": 870,
+  "rib_right_5": 1125,
+  "rib_right_6": 1068,
+  "rib_right_7": 870,
+  "rib_right_8": 636,
+  "rib_right_9": 544,
+  "rib_right_10": 278,
+  "rib_right_11": 31,
+  "sternum": 3463,
+  "costal_cartilages": 4432
+ },
+ "parts": [
+  {
+   "key": "297:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres",
+   "task_id": 297,
+   "checkpoint_sha256": [
+    "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac"
+   ]
+  }
+ ],
+ "network_input_shapes": {
+  "297:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres": [
+   89,
+   84,
+   102
+  ]
+ },
+ "timing_ms": {
+  "load": 0.264,
+  "resample_in": 2.358,
+  "part_297": 1019.228,
+  "resample_out": 0.683,
+  "call": 1034.039,
+  "decode": 9.284,
+  "lock_wait": 0.001,
+  "model_call": 1034.068,
+  "total": 1116.046
+ }
+}

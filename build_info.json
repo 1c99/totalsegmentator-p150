@@ -1,0 +1,20 @@
+{
+ "schema": "tt-medical-build-info/1",
+ "bundle": "totalsegmentator-p150",
+ "recorded_at": "2026-12-15T00:52:25Z",
+ "image": null,
+ "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
+ "code_sha256": "64d915e9866497e586f0458990186c0902000670318475c23f8cb67e9d9417f8",
+ "tt_metal": {
+  "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
+  "describe": "v0.81.0-rc1",
+  "dirty": false,
+  "remote": "https://github.com/tenstorrent/tt-metal.git",
+  "mode": "git"
+ },
+ "tools": {
+  "tt_model": "0.1.0",
+  "tt_model_manager": "713eeb2f33354881beca0fffc2b1ffe15bb5867d",
+  "ttsim": "v1.12.1"
+ }
+}

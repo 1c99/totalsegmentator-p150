@@ -1,0 +1,1 @@
+total_v1/default 254:nnUNetTrainerV2_ep4000_nomirror__nnUNetPlansv2.1__3d_fullres fold None s0802: 12 tiles, 7.6s; wrote ~/ports/totalsegmentator-p150/code/../eval/preds/p150_raw_fused_wavefive/fast__total_v1_default__s0802__p254.json

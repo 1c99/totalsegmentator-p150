@@ -1,0 +1,89 @@
+2026-12-10T12:06:53Z commit b70ac2e data ready: weights 0 eval copied-from-mac mr copied-from-mac spec copied-from-mac
+2026-12-10T12:06:53Z start device_tests_ops
+2026-12-10T12:07:54Z end device_tests_ops exit 0
+2026-12-10T12:07:54Z start device_tests_trace
+2026-12-10T12:08:19Z end device_tests_trace exit 0
+2026-12-10T12:08:19Z start device_tests_network
+2026-12-10T12:08:26Z end device_tests_network exit 0
+2026-12-10T12:08:26Z goldens ready
+2026-12-10T12:08:26Z start device_tests_pcc_reduced
+2026-12-10T12:08:53Z end device_tests_pcc_reduced exit 0
+2026-12-10T12:08:53Z start device_tests_pcc_full
+2026-12-10T12:09:53Z end device_tests_pcc_full exit 0
+2026-12-10T12:09:53Z start device_tests_family_reduced
+2026-12-10T12:12:05Z end device_tests_family_reduced exit 0
+2026-12-10T12:12:05Z start device_tests_family_full
+2026-12-10T12:15:01Z end device_tests_family_full exit 0
+2026-12-10T12:15:01Z start device_tests_e2e_accurate
+2026-12-10T12:15:04Z end device_tests_e2e_accurate exit 1
+2026-12-10T12:15:04Z start device_tests_e2e_fast
+2026-12-10T12:15:08Z end device_tests_e2e_fast exit 1
+2026-12-10T12:15:08Z start e2e_heldout_s0829_fast
+2026-12-10T12:15:11Z end e2e_heldout_s0829_fast exit 1
+2026-12-10T12:15:11Z start negctl/family_full_F1_fast
+2026-12-10T12:15:14Z end negctl/family_full_F1_fast exit 1
+2026-12-10T12:15:14Z start negctl/family_full_F1_accurate
+2026-12-10T12:15:17Z end negctl/family_full_F1_accurate exit 1
+2026-12-10T12:15:17Z start negctl/family_full_F2_fast
+2026-12-10T12:15:20Z end negctl/family_full_F2_fast exit 1
+2026-12-10T12:15:20Z start negctl/family_full_F2_accurate
+2026-12-10T12:15:23Z end negctl/family_full_F2_accurate exit 1
+2026-12-10T12:15:23Z start negctl/family_full_F3_fast
+2026-12-10T12:15:26Z end negctl/family_full_F3_fast exit 1
+2026-12-10T12:15:26Z start negctl/family_full_F3_accurate
+2026-12-10T12:15:29Z end negctl/family_full_F3_accurate exit 1
+2026-12-10T12:15:29Z start negctl/family_full_F4_fast
+2026-12-10T12:15:32Z end negctl/family_full_F4_fast exit 1
+2026-12-10T12:15:32Z start negctl/family_full_F4_accurate
+2026-12-10T12:15:35Z end negctl/family_full_F4_accurate exit 1
+2026-12-10T12:15:35Z start negctl/family_full_F5_fast
+2026-12-10T12:15:37Z end negctl/family_full_F5_fast exit 1
+2026-12-10T12:15:37Z start negctl/family_full_F5_accurate
+2026-12-10T12:15:40Z end negctl/family_full_F5_accurate exit 1
+2026-12-10T12:15:40Z start negctl/family_full_F7_fast
+2026-12-10T12:15:43Z end negctl/family_full_F7_fast exit 1
+2026-12-10T12:15:43Z start negctl/family_full_F7_accurate
+2026-12-10T12:15:46Z end negctl/family_full_F7_accurate exit 1
+2026-12-10T12:15:46Z start negctl/family_full_F9_fast
+2026-12-10T12:15:49Z end negctl/family_full_F9_fast exit 1
+2026-12-10T12:15:49Z start negctl/family_full_F9_accurate
+2026-12-10T12:15:52Z end negctl/family_full_F9_accurate exit 1
+2026-12-10T12:15:52Z start negctl/family_full_F11_fast
+2026-12-10T12:15:55Z end negctl/family_full_F11_fast exit 1
+2026-12-10T12:15:55Z start negctl/family_full_F11_accurate
+2026-12-10T12:15:58Z end negctl/family_full_F11_accurate exit 1
+2026-12-10T12:15:58Z start negctl/pcc_full_s0802_accurate
+2026-12-10T12:16:01Z end negctl/pcc_full_s0802_accurate exit 1
+2026-12-10T12:16:01Z start speed/norm_bench_accurate
+2026-12-10T12:16:04Z end speed/norm_bench_accurate exit 1
+2026-12-10T12:16:04Z start speed/warm_total_fast_accurate_fused1
+2026-12-10T12:16:08Z end speed/warm_total_fast_accurate_fused1 exit 1
+2026-12-10T12:16:08Z start speed/warm_trunk_cavities_accurate_fused1
+2026-12-10T12:16:11Z end speed/warm_trunk_cavities_accurate_fused1 exit 1
+2026-12-10T12:16:11Z start speed/warm_total_fast_accurate_fused0
+2026-12-10T12:16:15Z end speed/warm_total_fast_accurate_fused0 exit 1
+2026-12-10T12:16:15Z start speed/warm_trunk_cavities_accurate_fused0
+2026-12-10T12:16:18Z end speed/warm_trunk_cavities_accurate_fused0 exit 1
+2026-12-10T12:16:18Z start speed/norm_bench_fast
+2026-12-10T12:16:21Z end speed/norm_bench_fast exit 1
+2026-12-10T12:16:21Z start speed/warm_total_fast_fast_fused1
+2026-12-10T12:16:25Z end speed/warm_total_fast_fast_fused1 exit 1
+2026-12-10T12:16:25Z start speed/warm_trunk_cavities_fast_fused1
+2026-12-10T12:16:28Z end speed/warm_trunk_cavities_fast_fused1 exit 1
+2026-12-10T12:16:28Z start speed/warm_total_fast_fast_fused0
+2026-12-10T12:16:31Z end speed/warm_total_fast_fast_fused0 exit 1
+2026-12-10T12:16:31Z start speed/warm_trunk_cavities_fast_fused0
+2026-12-10T12:16:35Z end speed/warm_trunk_cavities_fast_fused0 exit 1
+2026-12-10T12:16:46Z start served accurate fused1
+bash: line 6: kill: (159221) - No such process
+2026-12-10T12:16:50Z end served accurate fused1
+2026-12-10T12:16:50Z start served accurate fused0
+bash: line 6: kill: (159253) - No such process
+2026-12-10T12:16:54Z end served accurate fused0
+2026-12-10T12:16:54Z start served fast fused1
+bash: line 6: kill: (159286) - No such process
+2026-12-10T12:16:58Z end served fast fused1
+2026-12-10T12:16:58Z start served fast fused0
+bash: line 6: kill: (159318) - No such process
+2026-12-10T12:17:02Z end served fast fused0
+2026-12-10T12:17:02Z device lane done
