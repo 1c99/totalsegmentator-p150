@@ -1,0 +1,275 @@
+{
+ "variant": "total/fast",
+ "input": "totalseg_s0802_ct_3mm.nii.gz",
+ "profile": "accurate",
+ "fused_norm": false,
+ "patch_size": [
+  112,
+  112,
+  128
+ ],
+ "num_classes": 118,
+ "networks": 1,
+ "tile_iters": 10,
+ "iters": 10,
+ "tile": {
+  "untraced": {
+   "call": {
+    "n": 10,
+    "median_ms": 659.03,
+    "min_ms": 586.572,
+    "max_ms": 669.613
+   },
+   "device": {
+    "n": 10,
+    "median_ms": 199.375,
+    "min_ms": 199.193,
+    "max_ms": 199.547
+   },
+   "to_host": {
+    "n": 10,
+    "median_ms": 437.912,
+    "min_ms": 416.709,
+    "max_ms": 456.814
+   },
+   "to_host_read": {
+    "n": 10,
+    "median_ms": 98.55,
+    "min_ms": 93.427,
+    "max_ms": 100.713
+   },
+   "to_host_to_torch": {
+    "n": 10,
+    "median_ms": 74.041,
+    "min_ms": 72.332,
+    "max_ms": 92.018
+   },
+   "logits_sha256": "d60e386dbefe69327c448deb6519d29efd19cc7169a95f26f1c54a89278daaef"
+  },
+  "traced": {
+   "call": {
+    "n": 10,
+    "median_ms": 639.674,
+    "min_ms": 620.017,
+    "max_ms": 656.126
+   },
+   "device": {
+    "n": 10,
+    "median_ms": 199.056,
+    "min_ms": 198.827,
+    "max_ms": 199.176
+   },
+   "to_host": {
+    "n": 10,
+    "median_ms": 447.905,
+    "min_ms": 429.787,
+    "max_ms": 459.644
+   },
+   "to_host_read": {
+    "n": 10,
+    "median_ms": 100.457,
+    "min_ms": 92.816,
+    "max_ms": 103.865
+   },
+   "to_host_to_torch": {
+    "n": 10,
+    "median_ms": 76.921,
+    "min_ms": 72.37,
+    "max_ms": 90.669
+   },
+   "logits_sha256": "d60e386dbefe69327c448deb6519d29efd19cc7169a95f26f1c54a89278daaef"
+  }
+ },
+ "volume": {
+  "untraced": {
+   "timing_ms": {
+    "call": {
+     "n": 10,
+     "median_ms": 1012.156,
+     "min_ms": 965.673,
+     "max_ms": 1022.49
+    },
+    "load": {
+     "n": 10,
+     "median_ms": 5.421,
+     "min_ms": 5.37,
+     "max_ms": 5.895
+    },
+    "part_297": {
+     "n": 10,
+     "median_ms": 993.297,
+     "min_ms": 943.878,
+     "max_ms": 1001.039
+    },
+    "resample_in": {
+     "n": 10,
+     "median_ms": 1.127,
+     "min_ms": 1.066,
+     "max_ms": 1.252
+    },
+    "resample_out": {
+     "n": 10,
+     "median_ms": 0.649,
+     "min_ms": 0.547,
+     "max_ms": 0.687
+    }
+   },
+   "breakdown_ms": {
+    "device_wait": {
+     "n": 10,
+     "median_ms": 216.562,
+     "min_ms": 215.78,
+     "max_ms": 219.408
+    },
+    "dispatch": {
+     "n": 10,
+     "median_ms": 19.512,
+     "min_ms": 16.884,
+     "max_ms": 20.129
+    },
+    "encode": {
+     "n": 10,
+     "median_ms": 72.099,
+     "min_ms": 71.611,
+     "max_ms": 73.643
+    },
+    "export": {
+     "n": 10,
+     "median_ms": 59.718,
+     "min_ms": 59.221,
+     "max_ms": 61.105
+    },
+    "preprocess": {
+     "n": 10,
+     "median_ms": 4.513,
+     "min_ms": 4.448,
+     "max_ms": 4.574
+    },
+    "tile_in": {
+     "n": 10,
+     "median_ms": 26.989,
+     "min_ms": 25.529,
+     "max_ms": 28.099
+    },
+    "tile_out": {
+     "n": 10,
+     "median_ms": 419.717,
+     "min_ms": 378.125,
+     "max_ms": 432.281
+    },
+    "window_host": {
+     "n": 10,
+     "median_ms": 239.205,
+     "min_ms": 229.157,
+     "max_ms": 251.119
+    },
+    "write_seg": {
+     "n": 10,
+     "median_ms": 0.931,
+     "min_ms": 0.911,
+     "max_ms": 1.03
+    }
+   },
+   "label_image_sha256": [
+    "657b78be98a0d9d92cf28dad74de0d8b84c021ec2a3dec36c079a1867d5fce06"
+   ]
+  },
+  "traced": {
+   "timing_ms": {
+    "call": {
+     "n": 10,
+     "median_ms": 1007.293,
+     "min_ms": 980.62,
+     "max_ms": 1025.357
+    },
+    "load": {
+     "n": 10,
+     "median_ms": 5.391,
+     "min_ms": 5.334,
+     "max_ms": 5.563
+    },
+    "part_297": {
+     "n": 10,
+     "median_ms": 987.082,
+     "min_ms": 962.549,
+     "max_ms": 1005.74
+    },
+    "resample_in": {
+     "n": 10,
+     "median_ms": 1.239,
+     "min_ms": 1.166,
+     "max_ms": 1.43
+    },
+    "resample_out": {
+     "n": 10,
+     "median_ms": 0.592,
+     "min_ms": 0.554,
+     "max_ms": 0.706
+    }
+   },
+   "breakdown_ms": {
+    "device_wait": {
+     "n": 10,
+     "median_ms": 232.863,
+     "min_ms": 232.509,
+     "max_ms": 233.051
+    },
+    "dispatch": {
+     "n": 10,
+     "median_ms": 7.423,
+     "min_ms": 5.592,
+     "max_ms": 8.579
+    },
+    "encode": {
+     "n": 10,
+     "median_ms": 72.511,
+     "min_ms": 71.797,
+     "max_ms": 73.798
+    },
+    "export": {
+     "n": 10,
+     "median_ms": 60.151,
+     "min_ms": 59.108,
+     "max_ms": 61.104
+    },
+    "preprocess": {
+     "n": 10,
+     "median_ms": 4.296,
+     "min_ms": 4.228,
+     "max_ms": 4.365
+    },
+    "tile_in": {
+     "n": 10,
+     "median_ms": 27.212,
+     "min_ms": 26.283,
+     "max_ms": 28.233
+    },
+    "tile_out": {
+     "n": 10,
+     "median_ms": 417.268,
+     "min_ms": 382.886,
+     "max_ms": 426.242
+    },
+    "window_host": {
+     "n": 10,
+     "median_ms": 243.137,
+     "min_ms": 231.612,
+     "max_ms": 255.746
+    },
+    "write_seg": {
+     "n": 10,
+     "median_ms": 0.923,
+     "min_ms": 0.893,
+     "max_ms": 1.257
+    }
+   },
+   "label_image_sha256": [
+    "657b78be98a0d9d92cf28dad74de0d8b84c021ec2a3dec36c079a1867d5fce06"
+   ]
+  }
+ },
+ "traced_equals_untraced": {
+  "tile_logits": true,
+  "label_map": true
+ }
+}

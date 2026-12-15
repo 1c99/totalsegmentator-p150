@@ -1,0 +1,6 @@
+Loading weights: trunk_cavities (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warming up: 343:nnUNetTrainer__nnUNetPlans__3d_fullres
+Warmup complete
+{"tile_call_ms": {"untraced": 412.016, "traced": 422.686}, "tile_device_ms": {"untraced": 267.676, "traced": 267.32}, "volume_call_ms": {"untraced": 6010.654, "traced": 6053.748}, "tile_logits": true, "label_map": true}

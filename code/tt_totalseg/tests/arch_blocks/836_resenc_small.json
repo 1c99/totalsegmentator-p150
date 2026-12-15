@@ -1,0 +1,117 @@
+{
+ "network_class_name": "dynamic_network_architectures.architectures.unet.ResidualEncoderUNet",
+ "arch_kwargs": {
+  "n_stages": 6,
+  "features_per_stage": [
+   8,
+   16,
+   32,
+   64,
+   128,
+   128
+  ],
+  "conv_op": "torch.nn.modules.conv.Conv3d",
+  "kernel_sizes": [
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3
+   ]
+  ],
+  "strides": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2
+   ]
+  ],
+  "n_blocks_per_stage": [
+   1,
+   3,
+   4,
+   6,
+   6,
+   6
+  ],
+  "n_conv_per_stage_decoder": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "conv_bias": true,
+  "norm_op": "torch.nn.modules.instancenorm.InstanceNorm3d",
+  "norm_op_kwargs": {
+   "eps": 1e-05,
+   "affine": true
+  },
+  "dropout_op": null,
+  "dropout_op_kwargs": null,
+  "nonlin": "torch.nn.LeakyReLU",
+  "nonlin_kwargs": {
+   "inplace": true
+  }
+ },
+ "_kw_requires_import": [
+  "conv_op",
+  "norm_op",
+  "dropout_op",
+  "nonlin"
+ ],
+ "_source": {
+  "registry": "totalsegmentator-p150.wt-variants code/tt_totalseg/variants/registry.json (branch variants)",
+  "model": "836:nnUNetTrainer_4000epochs_NoMirroring__nnUNetResEncUNetLPlans_8__3d_fullres",
+  "plans_sha256": "9aefa4602a9c6f5ee84eb07890bd045721586a54759969459a982ffcf1a77de7"
+ }
+}

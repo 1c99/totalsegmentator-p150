@@ -1,0 +1,325 @@
+........................................................................ [ 82%]
+...............                                                          [100%]
+==================================== PASSES ====================================
+________ test_auto_falls_back_to_worker_without_the_eth_dispatch_patch _________
+------------------------------ Captured log call -------------------------------
+WARNING  tt_totalseg:__init__.py:51 TT_DISPATCH_CORE_TYPE=auto: the tt-metal tree has no Blackhole ETH-dispatch patch (tt_metal/impl/dispatch/topology.cpp); opening with worker dispatch
+_____ test_from_pretrained_closes_the_device_when_a_later_step_fails[exc0] _____
+----------------------------- Captured stdout call -----------------------------
+Loading weights: total/fast (local directory)
+Opening device 0 (eth dispatch)
+Device open: {'device_id': 0, 'dispatch': 'eth', 'grid': '12x10'}
+_____ test_from_pretrained_closes_the_device_when_a_later_step_fails[exc1] _____
+----------------------------- Captured stdout call -----------------------------
+Loading weights: total/fast (local directory)
+Opening device 0 (eth dispatch)
+Device open: {'device_id': 0, 'dispatch': 'eth', 'grid': '12x10'}
+_______________________ test_conv[1-32-dhw0-k0-s0-fast] ________________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999915111190673, 'max_abs_err': 0.04581642150878906, 'ref_max_abs': 5.685076713562012, 'nrmse': 0.004858226668142744}
+_____________________ test_conv[1-32-dhw0-k0-s0-accurate] ______________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999959032454189, 'max_abs_err': 0.021552562713623047, 'ref_max_abs': 5.685076713562012, 'nrmse': 0.0029051429900602446}
+_______________________ test_conv[32-64-dhw1-k1-s1-fast] _______________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.999991635554598, 'max_abs_err': 0.024762392044067383, 'ref_max_abs': 3.7916014194488525, 'nrmse': 0.004730865890050078}
+_____________________ test_conv[32-64-dhw1-k1-s1-accurate] _____________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999959678898029, 'max_abs_err': 0.018797636032104492, 'ref_max_abs': 3.7916014194488525, 'nrmse': 0.002865230732879108}
+_______________________ test_conv[64-32-dhw2-k2-s2-fast] _______________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999914137002806, 'max_abs_err': 0.020757198333740234, 'ref_max_abs': 3.5369253158569336, 'nrmse': 0.004790247503906802}
+_____________________ test_conv[64-32-dhw2-k2-s2-accurate] _____________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999957309116785, 'max_abs_err': 0.01601719856262207, 'ref_max_abs': 3.5369253158569336, 'nrmse': 0.0029556502978838463}
+______________________ test_conv[256-320-dhw3-k3-s3-fast] ______________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999928664407988, 'max_abs_err': 0.02103590965270996, 'ref_max_abs': 3.9451255798339844, 'nrmse': 0.004704620025121053}
+____________________ test_conv[256-320-dhw3-k3-s3-accurate] ____________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999972210872689, 'max_abs_err': 0.009977579116821289, 'ref_max_abs': 3.9451255798339844, 'nrmse': 0.0023576124638137455}
+_______________________ test_conv[32-32-dhw4-k4-s4-fast] _______________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999914535576401, 'max_abs_err': 0.023260116577148438, 'ref_max_abs': 3.277831554412842, 'nrmse': 0.0048398493905232485}
+_____________________ test_conv[32-32-dhw4-k4-s4-accurate] _____________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999960608572346, 'max_abs_err': 0.017642736434936523, 'ref_max_abs': 3.277831554412842, 'nrmse': 0.0028325873763446995}
+_______________________ test_conv[32-64-dhw5-k5-s5-fast] _______________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999918295072299, 'max_abs_err': 0.022302627563476562, 'ref_max_abs': 3.7736310958862305, 'nrmse': 0.0047384525739366514}
+_____________________ test_conv[32-64-dhw5-k5-s5-accurate] _____________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999959274619056, 'max_abs_err': 0.016050338745117188, 'ref_max_abs': 3.7736310958862305, 'nrmse': 0.0028933921732126867}
+______________________ test_conv[32-118-dhw6-k6-s6-fast] _______________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999914471755714, 'max_abs_err': 0.027228355407714844, 'ref_max_abs': 5.227710247039795, 'nrmse': 0.00477127108956496}
+____________________ test_conv[32-118-dhw6-k6-s6-accurate] _____________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999956991518447, 'max_abs_err': 0.025890350341796875, 'ref_max_abs': 5.227710247039795, 'nrmse': 0.002978489215649106}
+_________________________ test_upsample[64-32-dhw0-s0] _________________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.999996264560566, 'max_abs_err': 0.00662839412689209, 'ref_max_abs': 1.262326717376709, 'nrmse': 0.0027577055850795972}
+________________________ test_upsample[320-256-dhw1-s1] ________________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999957255422882, 'max_abs_err': 0.004365265369415283, 'ref_max_abs': 1.0479737520217896, 'nrmse': 0.002963651083678633}
+_________________________ test_upsample[64-32-dhw2-s2] _________________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999958186087562, 'max_abs_err': 0.007282137870788574, 'ref_max_abs': 1.7031105756759644, 'nrmse': 0.002911532996025089}
+_______________ test_instance_norm_act[32-dhw0-False-True-fast] ________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999929467683992, 'max_abs_err': 0.03313589096069336, 'ref_max_abs': 5.993697643280029, 'nrmse': 0.003040735142192953}
+_____________ test_instance_norm_act[32-dhw0-False-True-accurate] ______________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999979087673755, 'max_abs_err': 0.015599250793457031, 'ref_max_abs': 5.993697643280029, 'nrmse': 0.001652204167646444}
+_______________ test_instance_norm_act[320-dhw1-False-True-fast] _______________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999919844993932, 'max_abs_err': 0.029256343841552734, 'ref_max_abs': 6.765810966491699, 'nrmse': 0.003268525156201517}
+_____________ test_instance_norm_act[320-dhw1-False-True-accurate] _____________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999979309254764, 'max_abs_err': 0.015584945678710938, 'ref_max_abs': 6.765810966491699, 'nrmse': 0.001660364428670697}
+________________ test_instance_norm_act[64-dhw2-True-True-fast] ________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999939387079853, 'max_abs_err': 0.025992870330810547, 'ref_max_abs': 6.690863132476807, 'nrmse': 0.0029496467155710154}
+______________ test_instance_norm_act[64-dhw2-True-True-accurate] ______________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999980306857804, 'max_abs_err': 0.015604972839355469, 'ref_max_abs': 6.690863132476807, 'nrmse': 0.0016595874974696698}
+_______________ test_instance_norm_act[32-dhw3-False-False-fast] _______________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999956825722317, 'max_abs_err': 0.03041696548461914, 'ref_max_abs': 6.356421947479248, 'nrmse': 0.003071115193335946}
+_____________ test_instance_norm_act[32-dhw3-False-False-accurate] _____________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999986629135291, 'max_abs_err': 0.015116214752197266, 'ref_max_abs': 6.356421947479248, 'nrmse': 0.0016342050107742872}
+_______________________ test_avgpool_projection_as_conv ________________________
+----------------------------- Captured stdout call -----------------------------
+{'pcc': 0.9999971827160975, 'max_abs_err': 0.005339264869689941, 'ref_max_abs': 1.442467212677002, 'nrmse': 0.0023751466420605964}
+__ test_fused_norm_matches_torch[32-dhw0-False-True-fast-one_core_per_column] __
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 32, 'dhw': (2, 8, 16), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999946018102094, 'max_abs_err': 0.025435447692871094, 'ref_max_abs': 5.552375316619873, 'nrmse': 0.002775149409429625, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_______ test_fused_norm_matches_torch[32-dhw0-False-True-fast-row_split] _______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 32, 'dhw': (2, 8, 16), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999946018102094, 'max_abs_err': 0.025435447692871094, 'ref_max_abs': 5.552375316619873, 'nrmse': 0.002775149409429625, 'finite': True, 'pass': True, 'parts_per_column': 8}
+_ test_fused_norm_matches_torch[32-dhw0-False-True-accurate-one_core_per_column] _
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 32, 'dhw': (2, 8, 16), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999981165002831, 'max_abs_err': 0.013331890106201172, 'ref_max_abs': 5.552375316619873, 'nrmse': 0.0016162291937579182, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_____ test_fused_norm_matches_torch[32-dhw0-False-True-accurate-row_split] _____
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 32, 'dhw': (2, 8, 16), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999981165002831, 'max_abs_err': 0.013331890106201172, 'ref_max_abs': 5.552375316619873, 'nrmse': 0.0016162291937579182, 'finite': True, 'pass': True, 'parts_per_column': 8}
+__ test_fused_norm_matches_torch[64-dhw1-False-True-fast-one_core_per_column] __
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 64, 'dhw': (7, 7, 8), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999910221967679, 'max_abs_err': 0.023122787475585938, 'ref_max_abs': 5.968997001647949, 'nrmse': 0.0034492207134718417, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_______ test_fused_norm_matches_torch[64-dhw1-False-True-fast-row_split] _______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 64, 'dhw': (7, 7, 8), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999910221967679, 'max_abs_err': 0.023122787475585938, 'ref_max_abs': 5.968997001647949, 'nrmse': 0.0034492207134718417, 'finite': True, 'pass': True, 'parts_per_column': 13}
+_ test_fused_norm_matches_torch[64-dhw1-False-True-accurate-one_core_per_column] _
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 64, 'dhw': (7, 7, 8), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999978270005252, 'max_abs_err': 0.015454769134521484, 'ref_max_abs': 5.968997001647949, 'nrmse': 0.0016864560489823037, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_____ test_fused_norm_matches_torch[64-dhw1-False-True-accurate-row_split] _____
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 64, 'dhw': (7, 7, 8), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999978270005214, 'max_abs_err': 0.015454769134521484, 'ref_max_abs': 5.968997001647949, 'nrmse': 0.0016864560490221455, 'finite': True, 'pass': True, 'parts_per_column': 13}
+__ test_fused_norm_matches_torch[64-dhw2-True-True-fast-one_core_per_column] ___
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 64, 'dhw': (4, 8, 8), 'residual': True, 'act': True, 'max_parts': 1} {'pcc': 0.9999939387079853, 'max_abs_err': 0.025992870330810547, 'ref_max_abs': 6.690863132476807, 'nrmse': 0.0029496467155710154, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_______ test_fused_norm_matches_torch[64-dhw2-True-True-fast-row_split] ________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 64, 'dhw': (4, 8, 8), 'residual': True, 'act': True, 'max_parts': None} {'pcc': 0.9999939387079853, 'max_abs_err': 0.025992870330810547, 'ref_max_abs': 6.690863132476807, 'nrmse': 0.0029496467155710154, 'finite': True, 'pass': True, 'parts_per_column': 8}
+_ test_fused_norm_matches_torch[64-dhw2-True-True-accurate-one_core_per_column] _
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 64, 'dhw': (4, 8, 8), 'residual': True, 'act': True, 'max_parts': 1} {'pcc': 0.99999803068578, 'max_abs_err': 0.015604972839355469, 'ref_max_abs': 6.690863132476807, 'nrmse': 0.0016595874974696698, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_____ test_fused_norm_matches_torch[64-dhw2-True-True-accurate-row_split] ______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 64, 'dhw': (4, 8, 8), 'residual': True, 'act': True, 'max_parts': None} {'pcc': 0.9999980306857804, 'max_abs_err': 0.015604972839355469, 'ref_max_abs': 6.690863132476807, 'nrmse': 0.0016595874974696698, 'finite': True, 'pass': True, 'parts_per_column': 8}
+_ test_fused_norm_matches_torch[32-dhw3-False-False-fast-one_core_per_column] __
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 32, 'dhw': (1, 16, 16), 'residual': False, 'act': False, 'max_parts': 1} {'pcc': 0.9999956825722317, 'max_abs_err': 0.03041696548461914, 'ref_max_abs': 6.356421947479248, 'nrmse': 0.003071115193335946, 'finite': True, 'pass': True, 'parts_per_column': 1}
+______ test_fused_norm_matches_torch[32-dhw3-False-False-fast-row_split] _______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 32, 'dhw': (1, 16, 16), 'residual': False, 'act': False, 'max_parts': None} {'pcc': 0.9999956825722317, 'max_abs_err': 0.03041696548461914, 'ref_max_abs': 6.356421947479248, 'nrmse': 0.003071115193335946, 'finite': True, 'pass': True, 'parts_per_column': 8}
+_ test_fused_norm_matches_torch[32-dhw3-False-False-accurate-one_core_per_column] _
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 32, 'dhw': (1, 16, 16), 'residual': False, 'act': False, 'max_parts': 1} {'pcc': 0.9999986629135291, 'max_abs_err': 0.015116214752197266, 'ref_max_abs': 6.356421947479248, 'nrmse': 0.0016342050107742872, 'finite': True, 'pass': True, 'parts_per_column': 1}
+____ test_fused_norm_matches_torch[32-dhw3-False-False-accurate-row_split] _____
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 32, 'dhw': (1, 16, 16), 'residual': False, 'act': False, 'max_parts': None} {'pcc': 0.9999986629135291, 'max_abs_err': 0.015116214752197266, 'ref_max_abs': 6.356421947479248, 'nrmse': 0.0016342050107742872, 'finite': True, 'pass': True, 'parts_per_column': 8}
+_ test_fused_norm_matches_torch[320-dhw4-False-True-fast-one_core_per_column] __
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 320, 'dhw': (2, 4, 4), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999919268463656, 'max_abs_err': 0.024725675582885742, 'ref_max_abs': 6.120053768157959, 'nrmse': 0.003384112494225529, 'finite': True, 'pass': True, 'parts_per_column': 1}
+______ test_fused_norm_matches_torch[320-dhw4-False-True-fast-row_split] _______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 320, 'dhw': (2, 4, 4), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999919268463656, 'max_abs_err': 0.024725675582885742, 'ref_max_abs': 6.120053768157959, 'nrmse': 0.003384112494225529, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_ test_fused_norm_matches_torch[320-dhw4-False-True-accurate-one_core_per_column] _
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 320, 'dhw': (2, 4, 4), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999980475490357, 'max_abs_err': 0.015398502349853516, 'ref_max_abs': 6.120053768157959, 'nrmse': 0.0016658769191778668, 'finite': True, 'pass': True, 'parts_per_column': 1}
+____ test_fused_norm_matches_torch[320-dhw4-False-True-accurate-row_split] _____
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 320, 'dhw': (2, 4, 4), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999980475490357, 'max_abs_err': 0.015398502349853516, 'ref_max_abs': 6.120053768157959, 'nrmse': 0.0016658769191778668, 'finite': True, 'pass': True, 'parts_per_column': 1}
+__ test_fused_norm_matches_torch[32-dhw5-False-True-fast-one_core_per_column] __
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 32, 'dhw': (3, 5, 7), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999918571268527, 'max_abs_err': 0.024436473846435547, 'ref_max_abs': 4.477295398712158, 'nrmse': 0.003396172402795184, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_______ test_fused_norm_matches_torch[32-dhw5-False-True-fast-row_split] _______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 32, 'dhw': (3, 5, 7), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999918571268527, 'max_abs_err': 0.024436473846435547, 'ref_max_abs': 4.477295398712158, 'nrmse': 0.003396172402795184, 'finite': True, 'pass': True, 'parts_per_column': 4}
+_ test_fused_norm_matches_torch[32-dhw5-False-True-accurate-one_core_per_column] _
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 32, 'dhw': (3, 5, 7), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999979577258583, 'max_abs_err': 0.015466690063476562, 'ref_max_abs': 4.477295398712158, 'nrmse': 0.001672704135263124, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_____ test_fused_norm_matches_torch[32-dhw5-False-True-accurate-row_split] _____
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 32, 'dhw': (3, 5, 7), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999979577258583, 'max_abs_err': 0.015466690063476562, 'ref_max_abs': 4.477295398712158, 'nrmse': 0.001672704135263124, 'finite': True, 'pass': True, 'parts_per_column': 4}
+__ test_fused_norm_matches_torch[32-dhw6-False-True-fast-one_core_per_column] __
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 32, 'dhw': (8, 16, 32), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999929091569658, 'max_abs_err': 0.03503084182739258, 'ref_max_abs': 6.9825310707092285, 'nrmse': 0.003290727860442036, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_______ test_fused_norm_matches_torch[32-dhw6-False-True-fast-row_split] _______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'fast', 'c': 32, 'dhw': (8, 16, 32), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999929091569658, 'max_abs_err': 0.03503084182739258, 'ref_max_abs': 6.9825310707092285, 'nrmse': 0.003290727860442036, 'finite': True, 'pass': True, 'parts_per_column': 16}
+_ test_fused_norm_matches_torch[32-dhw6-False-True-accurate-one_core_per_column] _
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 32, 'dhw': (8, 16, 32), 'residual': False, 'act': True, 'max_parts': 1} {'pcc': 0.9999981789040363, 'max_abs_err': 0.015611648559570312, 'ref_max_abs': 6.9825310707092285, 'nrmse': 0.0016646454550682903, 'finite': True, 'pass': True, 'parts_per_column': 1}
+_____ test_fused_norm_matches_torch[32-dhw6-False-True-accurate-row_split] _____
+----------------------------- Captured stdout call -----------------------------
+{'test': 'fused', 'profile': 'accurate', 'c': 32, 'dhw': (8, 16, 32), 'residual': False, 'act': True, 'max_parts': None} {'pcc': 0.9999981789034263, 'max_abs_err': 0.015611648559570312, 'ref_max_abs': 6.9825310707092285, 'nrmse': 0.0016646454549582316, 'finite': True, 'pass': True, 'parts_per_column': 16}
+_______________ test_negative_control_wrong_eps_fails_gate[fast] _______________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'negative_wrong_eps', 'profile': 'fast'} {'pcc': 0.8244438274282474, 'max_abs_err': 3.6888794898986816, 'ref_max_abs': 5.5384135246276855, 'nrmse': 0.5065674452604895, 'finite': True, 'pass': False}
+_____________ test_negative_control_wrong_eps_fails_gate[accurate] _____________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'negative_wrong_eps', 'profile': 'accurate'} {'pcc': 0.8233267258783601, 'max_abs_err': 3.6888794898986816, 'ref_max_abs': 5.5384135246276855, 'nrmse': 0.5061593222272578, 'finite': True, 'pass': False}
+_____________ test_negative_control_skipped_mean_fails_gate[fast] ______________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'negative_skip_mean', 'profile': 'fast'} {'pcc': 0.7532511310434963, 'max_abs_err': 2.7007055282592773, 'ref_max_abs': 5.968997001647949, 'nrmse': 0.8494099287319115, 'finite': True, 'pass': False}
+___________ test_negative_control_skipped_mean_fails_gate[accurate] ____________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'negative_skip_mean', 'profile': 'accurate'} {'pcc': 0.7530397414786653, 'max_abs_err': 2.6945061683654785, 'ref_max_abs': 5.968997001647949, 'nrmse': 0.8504349639613903, 'finite': True, 'pass': False}
+________________ test_composite_same_gate_for_comparison[fast] _________________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'composite', 'profile': 'fast', 'c': 64, 'dhw': (7, 7, 8)} {'pcc': 0.9999700798411647, 'max_abs_err': 0.06432819366455078, 'ref_max_abs': 5.968997001647949, 'nrmse': 0.007595536060136472, 'finite': True, 'pass': False}
+______________ test_composite_same_gate_for_comparison[accurate] _______________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'composite', 'profile': 'accurate', 'c': 64, 'dhw': (7, 7, 8)} {'pcc': 0.99999782700049, 'max_abs_err': 0.015454769134521484, 'ref_max_abs': 5.968997001647949, 'nrmse': 0.0016864560492427742, 'finite': True, 'pass': True}
+_______ test_instance_norm_act_with_fused_flag[32-dhw0-False-True-fast] ________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'InstanceNormAct_fused_flag', 'profile': 'fast', 'c': 32, 'dhw': (8, 16, 16), 'residual': False, 'act': True} {'pcc': 0.9999929467683992, 'max_abs_err': 0.03313589096069336, 'ref_max_abs': 5.993697643280029, 'nrmse': 0.003040735142192953, 'finite': True, 'pass': True}
+_____ test_instance_norm_act_with_fused_flag[32-dhw0-False-True-accurate] ______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'InstanceNormAct_fused_flag', 'profile': 'accurate', 'c': 32, 'dhw': (8, 16, 16), 'residual': False, 'act': True} {'pcc': 0.9999979087673755, 'max_abs_err': 0.015599250793457031, 'ref_max_abs': 5.993697643280029, 'nrmse': 0.001652204167646444, 'finite': True, 'pass': True}
+_______ test_instance_norm_act_with_fused_flag[320-dhw1-False-True-fast] _______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'InstanceNormAct_fused_flag', 'profile': 'fast', 'c': 320, 'dhw': (7, 7, 8), 'residual': False, 'act': True} {'pcc': 0.9999919844993932, 'max_abs_err': 0.029256343841552734, 'ref_max_abs': 6.765810966491699, 'nrmse': 0.003268525156201517, 'finite': True, 'pass': True}
+_____ test_instance_norm_act_with_fused_flag[320-dhw1-False-True-accurate] _____
+----------------------------- Captured stdout call -----------------------------
+{'test': 'InstanceNormAct_fused_flag', 'profile': 'accurate', 'c': 320, 'dhw': (7, 7, 8), 'residual': False, 'act': True} {'pcc': 0.9999979309254764, 'max_abs_err': 0.015584945678710938, 'ref_max_abs': 6.765810966491699, 'nrmse': 0.001660364428670697, 'finite': True, 'pass': True}
+________ test_instance_norm_act_with_fused_flag[64-dhw2-True-True-fast] ________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'InstanceNormAct_fused_flag', 'profile': 'fast', 'c': 64, 'dhw': (4, 8, 8), 'residual': True, 'act': True} {'pcc': 0.9999939387079853, 'max_abs_err': 0.025992870330810547, 'ref_max_abs': 6.690863132476807, 'nrmse': 0.0029496467155710154, 'finite': True, 'pass': True}
+______ test_instance_norm_act_with_fused_flag[64-dhw2-True-True-accurate] ______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'InstanceNormAct_fused_flag', 'profile': 'accurate', 'c': 64, 'dhw': (4, 8, 8), 'residual': True, 'act': True} {'pcc': 0.9999980306857804, 'max_abs_err': 0.015604972839355469, 'ref_max_abs': 6.690863132476807, 'nrmse': 0.0016595874974696698, 'finite': True, 'pass': True}
+_______ test_instance_norm_act_with_fused_flag[32-dhw3-False-False-fast] _______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'InstanceNormAct_fused_flag', 'profile': 'fast', 'c': 32, 'dhw': (1, 16, 16), 'residual': False, 'act': False} {'pcc': 0.9999956825722317, 'max_abs_err': 0.03041696548461914, 'ref_max_abs': 6.356421947479248, 'nrmse': 0.003071115193335946, 'finite': True, 'pass': True}
+_____ test_instance_norm_act_with_fused_flag[32-dhw3-False-False-accurate] _____
+----------------------------- Captured stdout call -----------------------------
+{'test': 'InstanceNormAct_fused_flag', 'profile': 'accurate', 'c': 32, 'dhw': (1, 16, 16), 'residual': False, 'act': False} {'pcc': 0.9999986629135291, 'max_abs_err': 0.015116214752197266, 'ref_max_abs': 6.356421947479248, 'nrmse': 0.0016342050107742872, 'finite': True, 'pass': True}
+________ test_row_split_merge_is_load_bearing[fast-one_core_per_column] ________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'row_split_merge', 'profile': 'fast', 'max_parts': 1} {'pcc': 0.9999942060890383, 'max_abs_err': 0.027844905853271484, 'ref_max_abs': 5.007211685180664, 'nrmse': 0.002962797877466048, 'finite': True, 'pass': True}
+{'test': 'negative_skip_between', 'profile': 'fast', 'max_parts': 1} {'pcc': 0.9999942060890383, 'max_abs_err': 0.027844905853271484, 'ref_max_abs': 5.007211685180664, 'nrmse': 0.002962797877466048, 'finite': True, 'pass': True}
+_____________ test_row_split_merge_is_load_bearing[fast-row_split] _____________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'row_split_merge', 'profile': 'fast', 'max_parts': None} {'pcc': 0.9999942060890383, 'max_abs_err': 0.027844905853271484, 'ref_max_abs': 5.007211685180664, 'nrmse': 0.002962797877466048, 'finite': True, 'pass': True}
+{'test': 'negative_skip_between', 'profile': 'fast', 'max_parts': None} {'pcc': 0.8641126237329114, 'max_abs_err': 10.33707571029663, 'ref_max_abs': 5.007211685180664, 'nrmse': 2.416861124064692, 'finite': True, 'pass': False}
+______ test_row_split_merge_is_load_bearing[accurate-one_core_per_column] ______
+----------------------------- Captured stdout call -----------------------------
+{'test': 'row_split_merge', 'profile': 'accurate', 'max_parts': 1} {'pcc': 0.9999981730642975, 'max_abs_err': 0.01543569564819336, 'ref_max_abs': 5.007211685180664, 'nrmse': 0.0016561409399739632, 'finite': True, 'pass': True}
+{'test': 'negative_skip_between', 'profile': 'accurate', 'max_parts': 1} {'pcc': 0.9999981730642975, 'max_abs_err': 0.01543569564819336, 'ref_max_abs': 5.007211685180664, 'nrmse': 0.0016561409399739632, 'finite': True, 'pass': True}
+___________ test_row_split_merge_is_load_bearing[accurate-row_split] ___________
+----------------------------- Captured stdout call -----------------------------
+{'test': 'row_split_merge', 'profile': 'accurate', 'max_parts': None} {'pcc': 0.9999981730702887, 'max_abs_err': 0.01543569564819336, 'ref_max_abs': 5.007211685180664, 'nrmse': 0.001656140509983577, 'finite': True, 'pass': True}
+{'test': 'negative_skip_between', 'profile': 'accurate', 'max_parts': None} {'pcc': 0.8645831149618305, 'max_abs_err': 10.27457571029663, 'ref_max_abs': 5.007211685180664, 'nrmse': 2.4164993903540557, 'finite': True, 'pass': False}
+=========================== short test summary info ============================
+PASSED tt_totalseg/tests/test_device_open.py::test_the_device_opens_with_a_trace_region
+PASSED tt_totalseg/tests/test_device_open.py::test_default_dispatch_is_eth
+PASSED tt_totalseg/tests/test_device_open.py::test_worker_dispatch_is_an_operator_override
+PASSED tt_totalseg/tests/test_device_open.py::test_unknown_dispatch_value_is_refused
+PASSED tt_totalseg/tests/test_device_open.py::test_auto_falls_back_to_worker_without_the_eth_dispatch_patch
+PASSED tt_totalseg/tests/test_device_open.py::test_device_info_reports_the_dispatch_and_grid_that_opened
+PASSED tt_totalseg/tests/test_device_open.py::test_a_second_holder_keeps_the_device_open_until_it_closes
+PASSED tt_totalseg/tests/test_device_open.py::test_opening_a_different_chip_in_the_same_process_is_refused
+PASSED tt_totalseg/tests/test_device_open.py::test_from_pretrained_closes_the_device_when_a_later_step_fails[exc0]
+PASSED tt_totalseg/tests/test_device_open.py::test_from_pretrained_closes_the_device_when_a_later_step_fails[exc1]
+PASSED tt_totalseg/tests/test_device_open.py::test_reopening_with_a_different_dispatch_is_refused
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[1-32-dhw0-k0-s0-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[1-32-dhw0-k0-s0-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[32-64-dhw1-k1-s1-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[32-64-dhw1-k1-s1-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[64-32-dhw2-k2-s2-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[64-32-dhw2-k2-s2-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[256-320-dhw3-k3-s3-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[256-320-dhw3-k3-s3-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[32-32-dhw4-k4-s4-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[32-32-dhw4-k4-s4-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[32-64-dhw5-k5-s5-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[32-64-dhw5-k5-s5-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[32-118-dhw6-k6-s6-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_conv[32-118-dhw6-k6-s6-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_upsample[64-32-dhw0-s0]
+PASSED tt_totalseg/tests/test_ops_device.py::test_upsample[320-256-dhw1-s1]
+PASSED tt_totalseg/tests/test_ops_device.py::test_upsample[64-32-dhw2-s2]
+PASSED tt_totalseg/tests/test_ops_device.py::test_upsample_layout_is_exact
+PASSED tt_totalseg/tests/test_ops_device.py::test_instance_norm_act[32-dhw0-False-True-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_instance_norm_act[32-dhw0-False-True-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_instance_norm_act[320-dhw1-False-True-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_instance_norm_act[320-dhw1-False-True-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_instance_norm_act[64-dhw2-True-True-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_instance_norm_act[64-dhw2-True-True-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_instance_norm_act[32-dhw3-False-False-fast]
+PASSED tt_totalseg/tests/test_ops_device.py::test_instance_norm_act[32-dhw3-False-False-accurate]
+PASSED tt_totalseg/tests/test_ops_device.py::test_concat
+PASSED tt_totalseg/tests/test_ops_device.py::test_avgpool_projection_as_conv
+PASSED tt_totalseg/tests/test_ops_device.py::test_tile_upload_rounds_like_ttnn_from_fp32[shape0]
+PASSED tt_totalseg/tests/test_ops_device.py::test_tile_upload_rounds_like_ttnn_from_fp32[shape1]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw0-False-True-fast-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw0-False-True-fast-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw0-False-True-accurate-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw0-False-True-accurate-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[64-dhw1-False-True-fast-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[64-dhw1-False-True-fast-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[64-dhw1-False-True-accurate-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[64-dhw1-False-True-accurate-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[64-dhw2-True-True-fast-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[64-dhw2-True-True-fast-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[64-dhw2-True-True-accurate-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[64-dhw2-True-True-accurate-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw3-False-False-fast-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw3-False-False-fast-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw3-False-False-accurate-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw3-False-False-accurate-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[320-dhw4-False-True-fast-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[320-dhw4-False-True-fast-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[320-dhw4-False-True-accurate-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[320-dhw4-False-True-accurate-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw5-False-True-fast-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw5-False-True-fast-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw5-False-True-accurate-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw5-False-True-accurate-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw6-False-True-fast-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw6-False-True-fast-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw6-False-True-accurate-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_fused_norm_matches_torch[32-dhw6-False-True-accurate-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_negative_control_wrong_eps_fails_gate[fast]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_negative_control_wrong_eps_fails_gate[accurate]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_negative_control_skipped_mean_fails_gate[fast]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_negative_control_skipped_mean_fails_gate[accurate]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_composite_same_gate_for_comparison[fast]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_composite_same_gate_for_comparison[accurate]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_instance_norm_act_with_fused_flag[32-dhw0-False-True-fast]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_instance_norm_act_with_fused_flag[32-dhw0-False-True-accurate]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_instance_norm_act_with_fused_flag[320-dhw1-False-True-fast]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_instance_norm_act_with_fused_flag[320-dhw1-False-True-accurate]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_instance_norm_act_with_fused_flag[64-dhw2-True-True-fast]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_instance_norm_act_with_fused_flag[64-dhw2-True-True-accurate]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_instance_norm_act_with_fused_flag[32-dhw3-False-False-fast]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_instance_norm_act_with_fused_flag[32-dhw3-False-False-accurate]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_row_split_merge_is_load_bearing[fast-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_row_split_merge_is_load_bearing[fast-row_split]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_row_split_merge_is_load_bearing[accurate-one_core_per_column]
+PASSED tt_totalseg/tests/test_fused_norm_device.py::test_row_split_merge_is_load_bearing[accurate-row_split]
+87 passed in 15.39s

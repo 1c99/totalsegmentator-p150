@@ -1,0 +1,11 @@
+.......                                                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tt_totalseg/tests/test_pcc_device.py::test_stage_pcc[s0802-full-fast]
+PASSED tt_totalseg/tests/test_pcc_device.py::test_stage_pcc[s0802-full-accurate]
+PASSED tt_totalseg/tests/test_pcc_device.py::test_stage_pcc[s0235-full-fast]
+PASSED tt_totalseg/tests/test_pcc_device.py::test_stage_pcc[s0235-full-accurate]
+PASSED tt_totalseg/tests/test_pcc_device.py::test_stage_pcc[s0450-full-fast]
+PASSED tt_totalseg/tests/test_pcc_device.py::test_stage_pcc[s0450-full-accurate]
+PASSED tt_totalseg/tests/test_pcc_device.py::test_negative_control_fails[s0802-full-fast]
+7 passed in 58.90s

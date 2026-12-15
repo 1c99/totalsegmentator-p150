@@ -1,0 +1,34 @@
+INFO:     Started server process [165958]
+INFO:     Waiting for application startup.
+Loading weights: total/fast (local directory)
+Opening device 0 (worker dispatch)
+2026-12-10 21:32:56,919 INFO tt_totalseg: Device 0 open: worker dispatch, compute grid 11x10
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+~/tt-metal/python_env/lib/python3.12/site-packages/nnunetv2/utilities/plans_handling/plans_handler.py:37: UserWarning: Detected old nnU-Net plans format. Attempting to reconstruct network architecture parameters. If this fails, rerun nnUNetv2_plan_experiment for your dataset. If you use a custom architecture, please downgrade nnU-Net to the version you implemented this or update your implementation + plans.
+  warnings.warn("Detected old nnU-Net plans format. Attempting to reconstruct network architecture "
+Warming up: 297:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres
+Warmup complete
+2026-12-10 21:32:58,415 INFO tt_totalseg.server: totalsegmentator-p150 ready in 2.7 s (backend tt, profile fast)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:20417 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48434 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48436 - "GET /info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48442 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48452 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48466 - "POST /predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:48472 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48478 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39280 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39294 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39304 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39306 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39320 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39322 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39328 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39330 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39336 - "POST /predict HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-10 21:33:11,538 INFO tt_totalseg.server: Closing the model and the device
+INFO:     Application shutdown complete.
+INFO:     Finished server process [165958]

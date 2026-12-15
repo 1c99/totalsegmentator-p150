@@ -1,0 +1,49 @@
+[project]
+name = "tt-totalseg"
+version = "0.1.0"
+description = "TotalSegmentator CT and MR segmentation on one Tenstorrent Blackhole p150 (TTNN), with an fp32 CPU reference backend"
+readme = "PYTHON.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+# ttnn comes from the tt-metal build (v0.81.0-rc1, 18b718f8); it is imported only on the `tt` backend.
+dependencies = [
+  "numpy>=1.24.4,<2",  # ttnn needs numpy 1.x (tt-model.yaml runtime.packages)
+  "torch>=2.1.2,!=2.9.*",
+  "nibabel>=5",
+  "nnunetv2==2.8.1",
+  "dynamic-network-architectures==0.4.4",
+  "TotalSegmentator==2.18.0",
+  "huggingface_hub",
+]
+
+[project.optional-dependencies]
+server = ["fastapi", "uvicorn", "pydantic>=2"]
+test = ["pytest", "httpx"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["code"]
+include = ["tt_totalseg*"]
+
+[tool.setuptools.package-data]
+tt_totalseg = ["*.json", "variants/*.json", "variants/*.md", "samples/*", "tests/*.json"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["packaging/evidence"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# Single-letter names and assigned lambdas are kept in the numeric code; they read like the reference math.
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Device tests import ttnn-backed modules after pytest.importorskip; quickstarts parse arguments before heavy imports.
+"**/tests/*.py" = ["E402"]
+"examples/*.py" = ["E402"]
+"**/__init__.py" = ["F401"]
+# One-off ttsim probe scripts whose output is recorded evidence; kept as they ran.
+"tools/probes/*.py" = ["E701", "E702"]

@@ -1,0 +1,44 @@
+{
+  "source": "https://zenodo.org/records/22688334",
+  "license": "CC-BY-4.0",
+  "dataset": "TotalSegmentator MRI dataset v3.0.0 (1296 subjects)",
+  "rule": "official test split; segmentations/liver.nii.gz compressed > 20 kB; sort by compressed mri.nii.gz size asc; first 4; even ranks=gate, odd ranks=held_out",
+  "gate": [
+    "s1204",
+    "s1254"
+  ],
+  "held_out": [
+    "s0505",
+    "s0293"
+  ],
+  "subjects": {
+    "s1204": {
+      "institute": "p",
+      "manufacturer": "unkown",
+      "scanner_model": "unkown",
+      "scanning_sequence": "unkown",
+      "magnetic_field_strength": ""
+    },
+    "s0505": {
+      "institute": "h",
+      "manufacturer": "siemens",
+      "scanner_model": "Skyra",
+      "scanning_sequence": "GR",
+      "magnetic_field_strength": "3"
+    },
+    "s1254": {
+      "institute": "p",
+      "manufacturer": "unkown",
+      "scanner_model": "unkown",
+      "scanning_sequence": "unkown",
+      "magnetic_field_strength": ""
+    },
+    "s0293": {
+      "institute": "h",
+      "manufacturer": "siemens",
+      "scanner_model": "Skyra",
+      "scanning_sequence": "GR",
+      "magnetic_field_strength": "3"
+    }
+  }
+}

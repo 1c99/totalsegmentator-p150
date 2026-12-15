@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# goldens larger than 5 MB are not committed; their sha256 lives in goldens/manifest.json
+code/tt_totalseg/tests/goldens/*.npy
+code/tt_totalseg/tests/goldens/*.npz
+!code/tt_totalseg/tests/goldens/*.small.npz
+eval/preds/
+.vm-site/
+code/generated/
+generated/
+eval/specialists/results.lock
+eval/specialists/results.json.tmp
+examples/output/
+.vm-site-server/
+# runner wrapper PIDs (jobs/run_queue.sh, tools/vm_detach.sh); only live while a job runs
+*.pid

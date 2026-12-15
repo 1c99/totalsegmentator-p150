@@ -1,0 +1,187 @@
+{
+ "family": "F4",
+ "model": "836:nnUNetTrainer_4000epochs_NoMirroring__nnUNetResEncUNetLPlans_8__3d_fullres",
+ "variant": "total_v3/fast:small",
+ "image": "$TT_TOTALSEG_DATA/eval_cts/s0802/ct.nii.gz",
+ "tile": "reduced",
+ "tile_shape": [
+  64,
+  64,
+  128
+ ],
+ "profile": "fast",
+ "neg_control": false,
+ "neg_control_kind": null,
+ "stages": {
+  "stem": {
+   "pcc": 0.9999878812295825,
+   "max_abs_err": 0.015293598175048828,
+   "ref_max_abs": 1.657053828239441,
+   "nrmse": 0.004076362463181994,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.02
+  },
+  "enc0": {
+   "pcc": 0.9999466056636319,
+   "max_abs_err": 0.12245035171508789,
+   "ref_max_abs": 4.632021427154541,
+   "nrmse": 0.008811937281275047,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.02
+  },
+  "enc1": {
+   "pcc": 0.999913473345348,
+   "max_abs_err": 0.10098525881767273,
+   "ref_max_abs": 10.247693061828613,
+   "nrmse": 0.010727786990215251,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.7
+  },
+  "enc2": {
+   "pcc": 0.9999388208776905,
+   "max_abs_err": 0.05719590187072754,
+   "ref_max_abs": 5.382573127746582,
+   "nrmse": 0.00912261322508895,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 1.51
+  },
+  "enc3": {
+   "pcc": 0.9999517550621411,
+   "max_abs_err": 0.014116942882537842,
+   "ref_max_abs": 1.4240930080413818,
+   "nrmse": 0.009280484621373023,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 1.3
+  },
+  "enc4": {
+   "pcc": 0.999919624556923,
+   "max_abs_err": 0.009018659591674805,
+   "ref_max_abs": 0.8531295657157898,
+   "nrmse": 0.012068698246475372,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 1.36
+  },
+  "enc5": {
+   "pcc": 0.999931111012322,
+   "max_abs_err": 0.0082511305809021,
+   "ref_max_abs": 0.6574478149414062,
+   "nrmse": 0.011387870854284374,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 1.17
+  },
+  "dec0.up": {
+   "pcc": 0.9999307717173957,
+   "max_abs_err": 0.0007899627089500427,
+   "ref_max_abs": 0.035804420709609985,
+   "nrmse": 0.011740364273166425,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.6
+  },
+  "dec0": {
+   "pcc": 0.9999370433973883,
+   "max_abs_err": 0.013131558895111084,
+   "ref_max_abs": 1.6944531202316284,
+   "nrmse": 0.009804738080431885,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.35
+  },
+  "dec1.up": {
+   "pcc": 0.9999413786685465,
+   "max_abs_err": 0.0025755465030670166,
+   "ref_max_abs": 0.2249438613653183,
+   "nrmse": 0.010909280923134666,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.43
+  },
+  "dec1": {
+   "pcc": 0.9999580403088602,
+   "max_abs_err": 0.17963600158691406,
+   "ref_max_abs": 14.391542434692383,
+   "nrmse": 0.007666695966394702,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.44
+  },
+  "dec2.up": {
+   "pcc": 0.9999589045306934,
+   "max_abs_err": 0.026807546615600586,
+   "ref_max_abs": 2.3498198986053467,
+   "nrmse": 0.009260774057401243,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.61
+  },
+  "dec2": {
+   "pcc": 0.9999538554210834,
+   "max_abs_err": 0.25887203216552734,
+   "ref_max_abs": 20.95059585571289,
+   "nrmse": 0.007897749799801646,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.41
+  },
+  "dec3.up": {
+   "pcc": 0.9999704415322923,
+   "max_abs_err": 0.06403231620788574,
+   "ref_max_abs": 5.079092979431152,
+   "nrmse": 0.008138910416811484,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.43
+  },
+  "dec3": {
+   "pcc": 0.9999571724191845,
+   "max_abs_err": 0.45066070556640625,
+   "ref_max_abs": 45.63391876220703,
+   "nrmse": 0.00754503445593537,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.0
+  },
+  "dec4.up": {
+   "pcc": 0.9999668299770488,
+   "max_abs_err": 0.1485443115234375,
+   "ref_max_abs": 9.6141996383667,
+   "nrmse": 0.008843323446806892,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.43
+  },
+  "dec4": {
+   "pcc": 0.9999524152078355,
+   "max_abs_err": 0.7383975982666016,
+   "ref_max_abs": 57.56437683105469,
+   "nrmse": 0.007279638075040425,
+   "gate": 0.999,
+   "pass": true,
+   "sim_seconds": 0.01
+  },
+  "logits": {
+   "pcc": 0.9999439794706526,
+   "max_abs_err": 2.058259963989258,
+   "ref_max_abs": 136.36248779296875,
+   "nrmse": 0.0113997281722273,
+   "gate": 0.99,
+   "pass": true,
+   "sim_seconds": 0.43
+  }
+ },
+ "tile_argmax_agreement": 0.9892730712890625,
+ "tile_argmax_gate": 0.98,
+ "all_pass": true,
+ "sim_seconds": {
+  "build": 0.1,
+  "forward_with_readback": 10.4
+ },
+ "note": "sim_seconds are host wall times on Tenstorrent hardware (build; forward with every stage read back)"
+}

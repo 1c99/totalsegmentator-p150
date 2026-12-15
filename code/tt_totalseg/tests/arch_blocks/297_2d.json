@@ -1,0 +1,109 @@
+{
+ "network_class_name": "dynamic_network_architectures.architectures.unet.PlainConvUNet",
+ "arch_kwargs": {
+  "n_stages": 6,
+  "features_per_stage": [
+   32,
+   64,
+   128,
+   256,
+   512,
+   512
+  ],
+  "conv_op": "torch.nn.modules.conv.Conv2d",
+  "kernel_sizes": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "strides": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "n_conv_per_stage": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "n_conv_per_stage_decoder": [
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "conv_bias": true,
+  "norm_op": "torch.nn.modules.instancenorm.InstanceNorm2d",
+  "norm_op_kwargs": {
+   "eps": 1e-05,
+   "affine": true
+  },
+  "dropout_op": null,
+  "dropout_op_kwargs": null,
+  "nonlin": "torch.nn.LeakyReLU",
+  "nonlin_kwargs": {
+   "inplace": true
+  }
+ },
+ "_kw_requires_import": [
+  "conv_op",
+  "norm_op",
+  "dropout_op",
+  "nonlin"
+ ],
+ "_source": {
+  "plans": "Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/plans.json",
+  "plans_sha256": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+  "configuration": "2d",
+  "patch_size": [
+   128,
+   128
+  ]
+ }
+}

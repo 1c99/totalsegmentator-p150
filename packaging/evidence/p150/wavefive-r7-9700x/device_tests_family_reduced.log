@@ -1,0 +1,21 @@
+.................                                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_padding_is_exact_on_real_weights
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_padding_check_sees_a_layout_bug
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F1-reduced-fast]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F1-reduced-accurate]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F2-reduced-fast]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F2-reduced-accurate]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F3-reduced-fast]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F3-reduced-accurate]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F4-reduced-fast]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F4-reduced-accurate]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F5-reduced-fast]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F5-reduced-accurate]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F7-reduced-fast]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F7-reduced-accurate]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F11-reduced-fast]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_stage_pcc[F11-reduced-accurate]
+PASSED tt_totalseg/tests/test_family_pcc_device.py::test_family_negative_control_fails[F1-reduced-fast]
+17 passed in 130.92s (0:02:10)

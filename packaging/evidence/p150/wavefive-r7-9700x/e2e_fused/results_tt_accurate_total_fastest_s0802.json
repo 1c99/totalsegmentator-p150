@@ -1,0 +1,976 @@
+{
+ "variant": "total/fastest",
+ "data": "ct",
+ "split": "all",
+ "pred_dir": "~/ports/totalsegmentator-p150/code/../eval/preds/p150_raw_fused_wavefive/accurate__total_fastest__s0802_preds",
+ "backend": "tt",
+ "profile": "accurate",
+ "fused_norm": true,
+ "neg_control": null,
+ "provenance": {
+  "git_commit": "b70ac2ed331ad26981d1a7673b54d277263a8569",
+  "git_dirty": false
+ },
+ "compare_to": "eval/variants/results_total_fastest_s0802.json",
+ "command": "python scripts/eval_variants.py --variant total/fastest --subjects s0802 --backend tt --profile accurate --threads 2 --out ../eval/preds/p150_raw_fused_wavefive/accurate__total_fastest__s0802.json",
+ "model_load_seconds": 1.0,
+ "parts": [
+  {
+   "key": "298:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset298_TotalSegmentator_total_6mm_1559subj.zip",
+   "zip_sha256": "b1832acde46c0f76cc9aba599e49e986c21c94e522ade4d920602b227e9d6c63",
+   "folds": [
+    0
+   ],
+   "checkpoint_sha256": [
+    "3489323a4b759506ab46b489eb78b72142f2143aea6e6d828604d754bd7a9270"
+   ]
+  }
+ ],
+ "pipeline": {
+  "resample_mm_xyz": [
+   6.0,
+   6.0,
+   6.0
+  ],
+  "step_size": 0.8,
+  "input_resampling_order": 1,
+  "tta": false,
+  "gaussian": true,
+  "accumulator": "fp16 (as upstream nnU-Net 2.8.1)",
+  "aggregation": "logits"
+ },
+ "label_map": {},
+ "host": {
+  "machine": "x86_64",
+  "torch": "2.11.0+cpu",
+  "torch_threads": 2,
+  "cpu_count": 16
+ },
+ "summary": {
+  "gate": {
+   "mean_of_subject_mean_dice": 0.5629283707509002,
+   "mean_of_subject_mean_dice_gt_ge_5000": 0.6349935482359148,
+   "n_subjects": 1,
+   "seconds_wall_mean": 0.6
+  }
+ },
+ "subjects": {
+  "s0802": {
+   "split": "gate",
+   "image_shape": [
+    203,
+    168,
+    177
+   ],
+   "network_input_shapes": {
+    "298:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres": [
+     44,
+     42,
+     51
+    ]
+   },
+   "seconds_wall": 0.6,
+   "seconds_by_stage": {
+    "resample_in": 0.0,
+    "part_298": 0.5,
+    "resample_out": 0.0
+   },
+   "loadavg_1m_before_after": [
+    3.9,
+    3.9
+   ],
+   "label_map_sha256": "7ceff4c1439c0367771c75fd4e8fdad9322262a375d78bef0c3b4807b8d7674f",
+   "mean_dice_present": 0.5629283707509002,
+   "n_present": 77,
+   "mean_dice_present_gt_ge_5000": 0.6349935482359148,
+   "n_gt_ge_5000": 49,
+   "derived": {},
+   "predicted_without_gt": [],
+   "gt_not_predicted": [],
+   "per_class": {
+    "adrenal_gland_left": {
+     "gt_voxels": 171,
+     "pred_voxels": 336,
+     "dice": 0.29191321499013806,
+     "derived_from": null
+    },
+    "adrenal_gland_right": {
+     "gt_voxels": 682,
+     "pred_voxels": 800,
+     "dice": 0.46558704453441296,
+     "derived_from": null
+    },
+    "aorta": {
+     "gt_voxels": 53334,
+     "pred_voxels": 52360,
+     "dice": 0.863587337029538,
+     "derived_from": null
+    },
+    "atrial_appendage_left": {
+     "gt_voxels": 954,
+     "pred_voxels": 1024,
+     "dice": 0.583417593528817,
+     "derived_from": null
+    },
+    "autochthon_left": {
+     "gt_voxels": 49876,
+     "pred_voxels": 46128,
+     "dice": 0.8188200491646181,
+     "derived_from": null
+    },
+    "autochthon_right": {
+     "gt_voxels": 45428,
+     "pred_voxels": 43936,
+     "dice": 0.8130790922519135,
+     "derived_from": null
+    },
+    "brachiocephalic_trunk": {
+     "gt_voxels": 1325,
+     "pred_voxels": 1624,
+     "dice": 0.5785011868429977,
+     "derived_from": null
+    },
+    "brachiocephalic_vein_left": {
+     "gt_voxels": 3984,
+     "pred_voxels": 3380,
+     "dice": 0.7544812601846822,
+     "derived_from": null
+    },
+    "brachiocephalic_vein_right": {
+     "gt_voxels": 1360,
+     "pred_voxels": 1976,
+     "dice": 0.6396882494004796,
+     "derived_from": null
+    },
+    "brain": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "clavicula_left": {
+     "gt_voxels": 7673,
+     "pred_voxels": 6112,
+     "dice": 0.7416757344940152,
+     "derived_from": null
+    },
+    "clavicula_right": {
+     "gt_voxels": 7140,
+     "pred_voxels": 6960,
+     "dice": 0.7981560283687943,
+     "derived_from": null
+    },
+    "colon": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "common_carotid_artery_left": {
+     "gt_voxels": 1292,
+     "pred_voxels": 1248,
+     "dice": 0.4692913385826772,
+     "derived_from": null
+    },
+    "common_carotid_artery_right": {
+     "gt_voxels": 611,
+     "pred_voxels": 800,
+     "dice": 0.32459248759744863,
+     "derived_from": null
+    },
+    "costal_cartilages": {
+     "gt_voxels": 36586,
+     "pred_voxels": 31584,
+     "dice": 0.6703535279448438,
+     "derived_from": null
+    },
+    "duodenum": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "esophagus": {
+     "gt_voxels": 8255,
+     "pred_voxels": 11580,
+     "dice": 0.6295941517519537,
+     "derived_from": null
+    },
+    "femur_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "femur_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "gallbladder": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "gluteus_maximus_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "gluteus_maximus_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "gluteus_medius_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "gluteus_medius_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "gluteus_minimus_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "gluteus_minimus_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "heart": {
+     "gt_voxels": 150157,
+     "pred_voxels": 159002,
+     "dice": 0.8957397326294884,
+     "derived_from": null
+    },
+    "hip_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "hip_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "humerus_left": {
+     "gt_voxels": 6562,
+     "pred_voxels": 7840,
+     "dice": 0.8219691709484794,
+     "derived_from": null
+    },
+    "humerus_right": {
+     "gt_voxels": 10785,
+     "pred_voxels": 11112,
+     "dice": 0.9182079736950267,
+     "derived_from": null
+    },
+    "iliac_artery_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "iliac_artery_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "iliac_vena_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "iliac_vena_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "iliopsoas_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "iliopsoas_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "inferior_vena_cava": {
+     "gt_voxels": 8955,
+     "pred_voxels": 8512,
+     "dice": 0.7399095437109979,
+     "derived_from": null
+    },
+    "kidney_cyst_left": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "kidney_cyst_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "kidney_left": {
+     "gt_voxels": 966,
+     "pred_voxels": 1440,
+     "dice": 0.7223607647547797,
+     "derived_from": null
+    },
+    "kidney_right": {
+     "gt_voxels": 0,
+     "pred_voxels": 192,
+     "dice": null,
+     "derived_from": null
+    },
+    "liver": {
+     "gt_voxels": 360687,
+     "pred_voxels": 359743,
+     "dice": 0.9588828893855059,
+     "derived_from": null
+    },
+    "lung_lower_lobe_left": {
+     "gt_voxels": 216888,
+     "pred_voxels": 213048,
+     "dice": 0.9228722414498902,
+     "derived_from": null
+    },
+    "lung_lower_lobe_right": {
+     "gt_voxels": 187604,
+     "pred_voxels": 181960,
+     "dice": 0.9220162137004687,
+     "derived_from": null
+    },
+    "lung_middle_lobe_right": {
+     "gt_voxels": 106289,
+     "pred_voxels": 98804,
+     "dice": 0.892336647277089,
+     "derived_from": null
+    },
+    "lung_upper_lobe_left": {
+     "gt_voxels": 386278,
+     "pred_voxels": 370864,
+     "dice": 0.9446603147097903,
+     "derived_from": null
+    },
+    "lung_upper_lobe_right": {
+     "gt_voxels": 280323,
+     "pred_voxels": 281844,
+     "dice": 0.937461643959891,
+     "derived_from": null
+    },
+    "pancreas": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "portal_vein_and_splenic_vein": {
+     "gt_voxels": 303,
+     "pred_voxels": 884,
+     "dice": 0.42291491154170174,
+     "derived_from": null
+    },
+    "prostate": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "pulmonary_vein": {
+     "gt_voxels": 4878,
+     "pred_voxels": 6704,
+     "dice": 0.6199274736660335,
+     "derived_from": null
+    },
+    "rib_left_1": {
+     "gt_voxels": 4193,
+     "pred_voxels": 4272,
+     "dice": 0.647844063792085,
+     "derived_from": null
+    },
+    "rib_left_10": {
+     "gt_voxels": 3258,
+     "pred_voxels": 2588,
+     "dice": 0.27061238453643516,
+     "derived_from": null
+    },
+    "rib_left_11": {
+     "gt_voxels": 128,
+     "pred_voxels": 1728,
+     "dice": 0.0,
+     "derived_from": null
+    },
+    "rib_left_12": {
+     "gt_voxels": 0,
+     "pred_voxels": 96,
+     "dice": null,
+     "derived_from": null
+    },
+    "rib_left_2": {
+     "gt_voxels": 5041,
+     "pred_voxels": 4728,
+     "dice": 0.6684409867949637,
+     "derived_from": null
+    },
+    "rib_left_3": {
+     "gt_voxels": 5160,
+     "pred_voxels": 4752,
+     "dice": 0.5954398708635997,
+     "derived_from": null
+    },
+    "rib_left_4": {
+     "gt_voxels": 6064,
+     "pred_voxels": 4456,
+     "dice": 0.526615969581749,
+     "derived_from": null
+    },
+    "rib_left_5": {
+     "gt_voxels": 7204,
+     "pred_voxels": 6160,
+     "dice": 0.43355282849446275,
+     "derived_from": null
+    },
+    "rib_left_6": {
+     "gt_voxels": 7381,
+     "pred_voxels": 6644,
+     "dice": 0.4275222816399287,
+     "derived_from": null
+    },
+    "rib_left_7": {
+     "gt_voxels": 4353,
+     "pred_voxels": 4144,
+     "dice": 0.20407202542073674,
+     "derived_from": null
+    },
+    "rib_left_8": {
+     "gt_voxels": 3182,
+     "pred_voxels": 5132,
+     "dice": 0.33365407745970654,
+     "derived_from": null
+    },
+    "rib_left_9": {
+     "gt_voxels": 5201,
+     "pred_voxels": 3984,
+     "dice": 0.47468698965704953,
+     "derived_from": null
+    },
+    "rib_right_1": {
+     "gt_voxels": 3526,
+     "pred_voxels": 3616,
+     "dice": 0.6692803136376365,
+     "derived_from": null
+    },
+    "rib_right_10": {
+     "gt_voxels": 2140,
+     "pred_voxels": 2256,
+     "dice": 0.5118289353958144,
+     "derived_from": null
+    },
+    "rib_right_11": {
+     "gt_voxels": 182,
+     "pred_voxels": 592,
+     "dice": 0.2222222222222222,
+     "derived_from": null
+    },
+    "rib_right_12": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "rib_right_2": {
+     "gt_voxels": 4924,
+     "pred_voxels": 4896,
+     "dice": 0.6769857433808554,
+     "derived_from": null
+    },
+    "rib_right_3": {
+     "gt_voxels": 5303,
+     "pred_voxels": 5056,
+     "dice": 0.6280529008591563,
+     "derived_from": null
+    },
+    "rib_right_4": {
+     "gt_voxels": 6869,
+     "pred_voxels": 6112,
+     "dice": 0.5675987982435868,
+     "derived_from": null
+    },
+    "rib_right_5": {
+     "gt_voxels": 8635,
+     "pred_voxels": 6660,
+     "dice": 0.5839816933638444,
+     "derived_from": null
+    },
+    "rib_right_6": {
+     "gt_voxels": 8113,
+     "pred_voxels": 5984,
+     "dice": 0.4209406256650351,
+     "derived_from": null
+    },
+    "rib_right_7": {
+     "gt_voxels": 6681,
+     "pred_voxels": 6176,
+     "dice": 0.4032044800497783,
+     "derived_from": null
+    },
+    "rib_right_8": {
+     "gt_voxels": 5145,
+     "pred_voxels": 5464,
+     "dice": 0.4384956169290225,
+     "derived_from": null
+    },
+    "rib_right_9": {
+     "gt_voxels": 4147,
+     "pred_voxels": 3824,
+     "dice": 0.46468448124451134,
+     "derived_from": null
+    },
+    "sacrum": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "scapula_left": {
+     "gt_voxels": 38680,
+     "pred_voxels": 36120,
+     "dice": 0.754331550802139,
+     "derived_from": null
+    },
+    "scapula_right": {
+     "gt_voxels": 36291,
+     "pred_voxels": 35656,
+     "dice": 0.7536936911893477,
+     "derived_from": null
+    },
+    "skull": {
+     "gt_voxels": 4,
+     "pred_voxels": 0,
+     "dice": 0.0,
+     "derived_from": null
+    },
+    "small_bowel": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "spinal_cord": {
+     "gt_voxels": 15564,
+     "pred_voxels": 15141,
+     "dice": 0.8042338381371112,
+     "derived_from": null
+    },
+    "spleen": {
+     "gt_voxels": 39673,
+     "pred_voxels": 47380,
+     "dice": 0.8671269226792874,
+     "derived_from": null
+    },
+    "sternum": {
+     "gt_voxels": 27674,
+     "pred_voxels": 25264,
+     "dice": 0.8155200423136499,
+     "derived_from": null
+    },
+    "stomach": {
+     "gt_voxels": 98589,
+     "pred_voxels": 81360,
+     "dice": 0.8725583359729702,
+     "derived_from": null
+    },
+    "subclavian_artery_left": {
+     "gt_voxels": 2539,
+     "pred_voxels": 2304,
+     "dice": 0.6066487714226719,
+     "derived_from": null
+    },
+    "subclavian_artery_right": {
+     "gt_voxels": 1824,
+     "pred_voxels": 1680,
+     "dice": 0.6375570776255708,
+     "derived_from": null
+    },
+    "superior_vena_cava": {
+     "gt_voxels": 7863,
+     "pred_voxels": 6784,
+     "dice": 0.7925172390250563,
+     "derived_from": null
+    },
+    "thyroid_gland": {
+     "gt_voxels": 3249,
+     "pred_voxels": 3216,
+     "dice": 0.5583913379737045,
+     "derived_from": null
+    },
+    "trachea": {
+     "gt_voxels": 13967,
+     "pred_voxels": 12648,
+     "dice": 0.8118730039451437,
+     "derived_from": null
+    },
+    "urinary_bladder": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_C1": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_C2": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_C3": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_C4": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_C5": {
+     "gt_voxels": 10,
+     "pred_voxels": 0,
+     "dice": 0.0,
+     "derived_from": null
+    },
+    "vertebrae_C6": {
+     "gt_voxels": 1402,
+     "pred_voxels": 819,
+     "dice": 0.5538045925258892,
+     "derived_from": null
+    },
+    "vertebrae_C7": {
+     "gt_voxels": 5607,
+     "pred_voxels": 4916,
+     "dice": 0.6549463080870475,
+     "derived_from": null
+    },
+    "vertebrae_L1": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_L2": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_L3": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_L4": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_L5": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_S1": {
+     "gt_voxels": 0,
+     "pred_voxels": 0,
+     "dice": null,
+     "derived_from": null
+    },
+    "vertebrae_T1": {
+     "gt_voxels": 9400,
+     "pred_voxels": 9643,
+     "dice": 0.7436853436958463,
+     "derived_from": null
+    },
+    "vertebrae_T10": {
+     "gt_voxels": 16484,
+     "pred_voxels": 15053,
+     "dice": 0.006532010019976536,
+     "derived_from": null
+    },
+    "vertebrae_T11": {
+     "gt_voxels": 8929,
+     "pred_voxels": 15532,
+     "dice": 0.002943461019582192,
+     "derived_from": null
+    },
+    "vertebrae_T12": {
+     "gt_voxels": 6,
+     "pred_voxels": 11123,
+     "dice": 0.0005391319974840506,
+     "derived_from": null
+    },
+    "vertebrae_T2": {
+     "gt_voxels": 9024,
+     "pred_voxels": 9996,
+     "dice": 0.7622502628811777,
+     "derived_from": null
+    },
+    "vertebrae_T3": {
+     "gt_voxels": 8823,
+     "pred_voxels": 8496,
+     "dice": 0.713782550955598,
+     "derived_from": null
+    },
+    "vertebrae_T4": {
+     "gt_voxels": 9738,
+     "pred_voxels": 7128,
+     "dice": 0.5981264081584252,
+     "derived_from": null
+    },
+    "vertebrae_T5": {
+     "gt_voxels": 10651,
+     "pred_voxels": 7724,
+     "dice": 0.4363537414965986,
+     "derived_from": null
+    },
+    "vertebrae_T6": {
+     "gt_voxels": 11317,
+     "pred_voxels": 6740,
+     "dice": 0.14598216758043972,
+     "derived_from": null
+    },
+    "vertebrae_T7": {
+     "gt_voxels": 13320,
+     "pred_voxels": 10501,
+     "dice": 0.07598337601276185,
+     "derived_from": null
+    },
+    "vertebrae_T8": {
+     "gt_voxels": 14437,
+     "pred_voxels": 12556,
+     "dice": 0.027488608157670506,
+     "derived_from": null
+    },
+    "vertebrae_T9": {
+     "gt_voxels": 15633,
+     "pred_voxels": 13480,
+     "dice": 0.01689966681551197,
+     "derived_from": null
+    }
+   },
+   "agreement_vs_cpu_fp32": {
+    "voxel_label_agreement": 0.9963653881579907,
+    "mean_dice_vs_other": 0.9891478189827706,
+    "min_dice_vs_other": 0.8571428571428571,
+    "worst_classes": [
+     "kidney_right",
+     "common_carotid_artery_right",
+     "vertebrae_C6",
+     "subclavian_artery_left",
+     "clavicula_left"
+    ],
+    "dice_vs_other_per_class": {
+     "spleen": 0.9924490309589731,
+     "kidney_right": 0.8571428571428571,
+     "kidney_left": 0.9782608695652174,
+     "liver": 0.997958272187839,
+     "stomach": 0.9953926085677874,
+     "adrenal_gland_right": 1.0,
+     "adrenal_gland_left": 1.0,
+     "lung_upper_lobe_left": 0.9971999655380374,
+     "lung_lower_lobe_left": 0.9956630650166374,
+     "lung_upper_lobe_right": 0.9976490915013242,
+     "lung_middle_lobe_right": 0.9962868789603261,
+     "lung_lower_lobe_right": 0.9978940902908788,
+     "esophagus": 0.9795296904077144,
+     "trachea": 0.9974763406940063,
+     "thyroid_gland": 1.0,
+     "vertebrae_T12": 0.9935685573916927,
+     "vertebrae_T11": 1.0,
+     "vertebrae_T10": 0.9973497647916253,
+     "vertebrae_T9": 0.9825072886297376,
+     "vertebrae_T8": 0.9917851500789889,
+     "vertebrae_T7": 0.9835159689051232,
+     "vertebrae_T6": 0.9800352319436288,
+     "vertebrae_T5": 0.9857069933639612,
+     "vertebrae_T4": 0.9955307262569832,
+     "vertebrae_T3": 1.0,
+     "vertebrae_T2": 1.0,
+     "vertebrae_T1": 0.9901427251257829,
+     "vertebrae_C7": 0.9934479934479934,
+     "vertebrae_C6": 0.9646643109540636,
+     "heart": 0.9931417863835104,
+     "aorta": 0.9963464758715177,
+     "pulmonary_vein": 0.9905437352245863,
+     "brachiocephalic_trunk": 0.9806763285024155,
+     "subclavian_artery_right": 1.0,
+     "subclavian_artery_left": 0.9664429530201343,
+     "common_carotid_artery_right": 0.9615384615384616,
+     "common_carotid_artery_left": 1.0,
+     "brachiocephalic_vein_left": 0.9883040935672515,
+     "brachiocephalic_vein_right": 1.0,
+     "atrial_appendage_left": 0.9696969696969697,
+     "superior_vena_cava": 0.9953051643192489,
+     "inferior_vena_cava": 0.9971883786316776,
+     "portal_vein_and_splenic_vein": 1.0,
+     "humerus_left": 0.9879032258064516,
+     "humerus_right": 0.9983827493261456,
+     "scapula_left": 0.9914361001317523,
+     "scapula_right": 0.9919875361673715,
+     "clavicula_left": 0.9683143219264893,
+     "clavicula_right": 1.0,
+     "spinal_cord": 0.9885094992492003,
+     "autochthon_left": 0.9883441892355159,
+     "autochthon_right": 0.9809332440276848,
+     "rib_left_1": 0.9925650557620818,
+     "rib_left_2": 1.0,
+     "rib_left_3": 0.9933110367892977,
+     "rib_left_4": 1.0,
+     "rib_left_5": 0.9948320413436692,
+     "rib_left_6": 0.9951603145795523,
+     "rib_left_7": 0.975517890772128,
+     "rib_left_8": 1.0,
+     "rib_left_9": 0.9920318725099602,
+     "rib_left_10": 0.975867269984917,
+     "rib_left_11": 1.0,
+     "rib_left_12": 1.0,
+     "rib_right_1": 1.0,
+     "rib_right_2": 1.0,
+     "rib_right_3": 0.985781990521327,
+     "rib_right_4": 0.9883570504527813,
+     "rib_right_5": 0.9952181709503886,
+     "rib_right_6": 0.973404255319149,
+     "rib_right_7": 0.9794871794871794,
+     "rib_right_8": 0.9823269513991163,
+     "rib_right_9": 0.9755102040816327,
+     "rib_right_10": 1.0,
+     "rib_right_11": 1.0,
+     "sternum": 0.9959003468937244,
+     "costal_cartilages": 0.9929577464788732
+    },
+    "reference_label_map": {
+     "sha256": "866f3799ced4051e9e44eec2ca87cc04b1ff3a252b3d9f59d4c4f1fe25225994",
+     "verified": true
+    }
+   },
+   "mean_dice_delta_vs_cpu_fp32": -0.0007161496426670855,
+   "gt_dice_delta_vs_cpu_fp32_per_class": {
+    "adrenal_gland_left": 0.0,
+    "adrenal_gland_right": 0.0,
+    "aorta": 0.00043003768377358753,
+    "atrial_appendage_left": -0.008159291877647301,
+    "autochthon_left": -0.004090180308458979,
+    "autochthon_right": -0.0017048149863155837,
+    "brachiocephalic_trunk": 0.012288110175224687,
+    "brachiocephalic_vein_left": 0.00461559656297339,
+    "brachiocephalic_vein_right": 0.0,
+    "clavicula_left": -0.009540338822868755,
+    "clavicula_right": 0.0,
+    "common_carotid_artery_left": 0.0,
+    "common_carotid_artery_right": -0.03608547850424626,
+    "costal_cartilages": -0.003551278374197886,
+    "esophagus": -0.006165482088294372,
+    "heart": 0.0008127200554169933,
+    "humerus_left": 0.0016320461026523292,
+    "humerus_right": -0.0015020522932102098,
+    "inferior_vena_cava": 0.0020277281243579193,
+    "kidney_left": 0.006571291070569196,
+    "liver": -0.00020019945480753698,
+    "lung_lower_lobe_left": -0.00011845777566277249,
+    "lung_lower_lobe_right": -0.00035074351629893474,
+    "lung_middle_lobe_right": -0.0006099110770270144,
+    "lung_upper_lobe_left": -5.5364039771244045e-05,
+    "lung_upper_lobe_right": -0.0002894135212891946,
+    "portal_vein_and_splenic_vein": 0.0,
+    "pulmonary_vein": 0.002335671787297433,
+    "rib_left_1": 0.0006404056844522277,
+    "rib_left_10": 0.0057981896921097675,
+    "rib_left_11": 0.0,
+    "rib_left_2": 0.0,
+    "rib_left_3": -0.0017934892005542213,
+    "rib_left_4": 0.0,
+    "rib_left_5": -0.0004656403765530559,
+    "rib_left_6": 0.0059192446081974825,
+    "rib_left_7": 0.004876160975015892,
+    "rib_left_8": 0.0,
+    "rib_left_9": -0.0012563555694614648,
+    "rib_right_1": 0.0,
+    "rib_right_10": 0.0,
+    "rib_right_11": 0.0,
+    "rib_right_2": 0.0,
+    "rib_right_3": 0.001161334594096064,
+    "rib_right_4": 0.0001321315769201581,
+    "rib_right_5": 0.0007405969382958677,
+    "rib_right_6": 0.0024673540034292896,
+    "rib_right_7": 0.003974599418280433,
+    "rib_right_8": 0.006442511191706246,
+    "rib_right_9": 0.0045595271835043305,
+    "scapula_left": -0.0004149489857269151,
+    "scapula_right": -0.003390268382098549,
+    "skull": 0.0,
+    "spinal_cord": -0.0006732681513261785,
+    "spleen": 0.001772367370941219,
+    "sternum": -0.00011989295899517138,
+    "stomach": -0.0026446344612341965,
+    "subclavian_artery_left": -0.010580890780006458,
+    "subclavian_artery_right": 0.0,
+    "superior_vena_cava": 0.0004568760313781173,
+    "thyroid_gland": 0.0,
+    "trachea": -0.0006761920517077691,
+    "vertebrae_C5": 0.0,
+    "vertebrae_C6": -0.025765771349604005,
+    "vertebrae_C7": 0.005362217829852689,
+    "vertebrae_T1": -0.001206780036932531,
+    "vertebrae_T10": -0.001691414087307521,
+    "vertebrae_T11": 0.0,
+    "vertebrae_T12": 6.886809867621968e-06,
+    "vertebrae_T2": 0.0,
+    "vertebrae_T3": 0.0,
+    "vertebrae_T4": -0.0014010578781962213,
+    "vertebrae_T5": 0.0010615214847700116,
+    "vertebrae_T6": -0.0030206344634040316,
+    "vertebrae_T7": -0.004188716818082472,
+    "vertebrae_T8": 0.00021019927564410942,
+    "vertebrae_T9": 0.0002741134751950043
+   }
+  }
+ },
+ "job_ids": [
+  "accurate__total_fastest__s0802"
+ ],
+ "neg_control_part": null
+}

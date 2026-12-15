@@ -1,0 +1,15 @@
+...                                                                      [100%]
+==================================== PASSES ====================================
+_________________________________ test_sample __________________________________
+---------------------------- Captured stdout setup -----------------------------
+Loading weights: total/fast (local directory)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warmup complete
+Loading weights: total/fast (local directory)
+Warmup complete
+=========================== short test summary info ============================
+PASSED tt_totalseg/tests/test_e2e_device.py::test_sample
+PASSED tt_totalseg/tests/test_e2e_device.py::test_split[gate-s0802]
+PASSED tt_totalseg/tests/test_e2e_device.py::test_split[heldout-s0829]
+3 passed in 12.75s

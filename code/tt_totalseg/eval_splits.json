@@ -1,0 +1,53 @@
+{
+  "source": "https://zenodo.org/records/10047292",
+  "license": "CC-BY-4.0",
+  "rule": "official test split; study_type contains 'abdomen'; sort by compressed ct size asc; first 6; even ranks=gate, odd ranks=held_out",
+  "gate": [
+    "s0802",
+    "s0235",
+    "s0450"
+  ],
+  "held_out": [
+    "s0735",
+    "s0829",
+    "s1176"
+  ],
+  "subjects": {
+    "s0802": {
+      "study_type": "ct neck-thorax-abdomen-pelvis",
+      "institute": "A",
+      "manufacturer": "siemens",
+      "pathology": "tumor"
+    },
+    "s0735": {
+      "study_type": "ct thorax-abdomen",
+      "institute": "B",
+      "manufacturer": "siemens",
+      "pathology": "unclear"
+    },
+    "s0235": {
+      "study_type": "ct abdomen-pelvis",
+      "institute": "I",
+      "manufacturer": "siemens",
+      "pathology": "vascular"
+    },
+    "s0829": {
+      "study_type": "ct neck-thorax-abdomen-pelvis",
+      "institute": "A",
+      "manufacturer": "siemens",
+      "pathology": "tumor"
+    },
+    "s0450": {
+      "study_type": "ct abdomen",
+      "institute": "J",
+      "manufacturer": "siemens",
+      "pathology": "unclear"
+    },
+    "s1176": {
+      "study_type": "ct thorax-abdomen-pelvis",
+      "institute": "I",
+      "manufacturer": "siemens",
+      "pathology": "tumor"
+    }
+  }
+}

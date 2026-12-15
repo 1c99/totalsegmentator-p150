@@ -1,0 +1,37 @@
+{
+ "input": "totalseg_s0802_ct_3mm.nii.gz",
+ "variant": "total/fast",
+ "backend": "cpu_fp32",
+ "host_only": true,
+ "profile": null,
+ "iters": 10,
+ "warm": 1,
+ "stages_ms": {
+  "load": {
+   "p50": 5.483,
+   "p99": 5.666,
+   "mean": 5.52
+  },
+  "resample_in": {
+   "p50": 1.338,
+   "p99": 1.46,
+   "mean": 1.347
+  },
+  "part_297": {
+   "p50": 319.158,
+   "p99": 325.989,
+   "mean": 319.586
+  },
+  "resample_out": {
+   "p50": 0.659,
+   "p99": 0.682,
+   "mean": 0.648
+  },
+  "call": {
+   "p50": 342.561,
+   "p99": 349.273,
+   "mean": 342.809
+  }
+ },
+ "note": "host stages only; the network returned zeros"
+}

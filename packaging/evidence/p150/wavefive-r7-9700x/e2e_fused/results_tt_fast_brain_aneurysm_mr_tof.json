@@ -1,0 +1,186 @@
+{
+ "variant": "brain_aneurysm",
+ "data": "mr",
+ "split": null,
+ "pred_dir": "~/ports/totalsegmentator-p150/eval/preds/p150_combined_fused_wavefive/results_tt_fast_brain_aneurysm_mr_tof",
+ "backend": "tt",
+ "profile": "fast",
+ "neg_control": null,
+ "provenance": {
+  "git_commit": "b70ac2ed331ad26981d1a7673b54d277263a8569",
+  "git_dirty": false,
+  "unit_commits": [
+   "b70ac2ed331ad26981d1a7673b54d277263a8569"
+  ]
+ },
+ "command": "packaging/harvest_e2e.py (units below)",
+ "units": [
+  {
+   "job_id": "fast__brain_aneurysm__mr_tof__p615__f0",
+   "part": "615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres",
+   "fold": 0,
+   "neg_control": null,
+   "network_input_shape": [
+    180,
+    511,
+    383
+   ],
+   "tiles": 75,
+   "logits_sha256": "1665eaa8401218273e23226919d948a2cc2a0a79afde72bb961c4821c9768e13",
+   "seconds_wall": 36.5,
+   "provenance": {
+    "git_commit": "b70ac2ed331ad26981d1a7673b54d277263a8569",
+    "git_dirty": false
+   },
+   "command": "python scripts/eval_variants.py --variant brain_aneurysm --data mr --sample mr_tof --backend tt --profile fast --threads 2 --part 615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres --fold 0 --out ../eval/preds/p150_raw_fused_wavefive/fast__brain_aneurysm__mr_tof__p615__f0.json"
+  },
+  {
+   "job_id": "fast__brain_aneurysm__mr_tof__p615__f1",
+   "part": "615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres",
+   "fold": 1,
+   "neg_control": null,
+   "network_input_shape": [
+    180,
+    511,
+    383
+   ],
+   "tiles": 75,
+   "logits_sha256": "d689b09770b953f7fb661448d7cfe3a7a10450543d69032f83d50e91cd873d2b",
+   "seconds_wall": 29.5,
+   "provenance": {
+    "git_commit": "b70ac2ed331ad26981d1a7673b54d277263a8569",
+    "git_dirty": false
+   },
+   "command": "python scripts/eval_variants.py --variant brain_aneurysm --data mr --sample mr_tof --backend tt --profile fast --threads 2 --part 615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres --fold 1 --out ../eval/preds/p150_raw_fused_wavefive/fast__brain_aneurysm__mr_tof__p615__f1.json"
+  },
+  {
+   "job_id": "fast__brain_aneurysm__mr_tof__p615__f2",
+   "part": "615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres",
+   "fold": 2,
+   "neg_control": null,
+   "network_input_shape": [
+    180,
+    511,
+    383
+   ],
+   "tiles": 75,
+   "logits_sha256": "90f8f907f93ca5635a663da1eec22ca747141555a7e4abbbcea7c47a2601863a",
+   "seconds_wall": 29.2,
+   "provenance": {
+    "git_commit": "b70ac2ed331ad26981d1a7673b54d277263a8569",
+    "git_dirty": false
+   },
+   "command": "python scripts/eval_variants.py --variant brain_aneurysm --data mr --sample mr_tof --backend tt --profile fast --threads 2 --part 615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres --fold 2 --out ../eval/preds/p150_raw_fused_wavefive/fast__brain_aneurysm__mr_tof__p615__f2.json"
+  },
+  {
+   "job_id": "fast__brain_aneurysm__mr_tof__p615__f3",
+   "part": "615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres",
+   "fold": 3,
+   "neg_control": null,
+   "network_input_shape": [
+    180,
+    511,
+    383
+   ],
+   "tiles": 75,
+   "logits_sha256": "88e10fe840213d8b0a4869f4cc5b99da885f35880422a6e2cfba6512e8994ea9",
+   "seconds_wall": 29.2,
+   "provenance": {
+    "git_commit": "b70ac2ed331ad26981d1a7673b54d277263a8569",
+    "git_dirty": false
+   },
+   "command": "python scripts/eval_variants.py --variant brain_aneurysm --data mr --sample mr_tof --backend tt --profile fast --threads 2 --part 615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres --fold 3 --out ../eval/preds/p150_raw_fused_wavefive/fast__brain_aneurysm__mr_tof__p615__f3.json"
+  },
+  {
+   "job_id": "fast__brain_aneurysm__mr_tof__p615__f4",
+   "part": "615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres",
+   "fold": 4,
+   "neg_control": null,
+   "network_input_shape": [
+    180,
+    511,
+    383
+   ],
+   "tiles": 75,
+   "logits_sha256": "786a43abf625de41f1a7cc1a0498b00257620995018534d7cbc0921811af6d18",
+   "seconds_wall": 29.0,
+   "provenance": {
+    "git_commit": "b70ac2ed331ad26981d1a7673b54d277263a8569",
+    "git_dirty": false
+   },
+   "command": "python scripts/eval_variants.py --variant brain_aneurysm --data mr --sample mr_tof --backend tt --profile fast --threads 2 --part 615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres --fold 4 --out ../eval/preds/p150_raw_fused_wavefive/fast__brain_aneurysm__mr_tof__p615__f4.json"
+  }
+ ],
+ "job_ids": [
+  "fast__brain_aneurysm__mr_tof__p615__f0",
+  "fast__brain_aneurysm__mr_tof__p615__f1",
+  "fast__brain_aneurysm__mr_tof__p615__f2",
+  "fast__brain_aneurysm__mr_tof__p615__f3",
+  "fast__brain_aneurysm__mr_tof__p615__f4"
+ ],
+ "parts": [
+  {
+   "key": "615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset615_MAXIMUS.zip",
+   "zip_sha256": "da6550f9ad0af3559e3d34ff47f5fa04fd0d75e2d56d5168c0e4fc25614b122b",
+   "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checkpoint_sha256": [
+    "265654e44835345e0165bc54db8b14881f1fc8b6de3c06e747fd582983e8ba1a",
+    "4f4a64590f957ce2d4648f8b011a57e4693470a255360417bfd82a13f07ea34f",
+    "e2d9b45999fb2fcb060a64eee337ec07be63ef887e3c1ec49df3d75f4de44dc9",
+    "2c5ce16e24dd50b9ac6418cd44b962d6ca6c955fb5a28ff4dc24279779b1a4dd",
+    "585b05605ae06b7f45fc8a27d3c1b26c67caca2f8e22426dcc8d6c22aee05cf3"
+   ]
+  }
+ ],
+ "subjects": {
+  "mr_tof": {
+   "split": "sample",
+   "image_shape": [
+    384,
+    512,
+    90
+   ],
+   "network_input_shapes": {
+    "615:nnUNetTrainerDiceTopK10Loss_2000epochs__nnUNetPlans__3d_fullres": [
+     180,
+     511,
+     383
+    ]
+   },
+   "seconds_wall": 153.4,
+   "seconds_wall_note": "sum of the units' device sliding-window wall times; the host combine is not counted",
+   "label_map_sha256": "83cc7e118710afa856a9f10f58d1cc6d6344050c6c1a977d8c2457b51556afc8",
+   "mean_dice_present": null,
+   "n_present": 0,
+   "mean_dice_present_gt_ge_5000": null,
+   "n_gt_ge_5000": 0,
+   "derived": {},
+   "predicted_without_gt": [
+    "brain_aneurysm"
+   ],
+   "gt_not_predicted": [],
+   "per_class": {},
+   "agreement_vs_cpu_fp32": {
+    "voxel_label_agreement": 1.0,
+    "mean_dice_vs_other": null,
+    "min_dice_vs_other": null,
+    "worst_classes": [],
+    "dice_vs_other_per_class": {},
+    "reference_label_map": {
+     "sha256": "83cc7e118710afa856a9f10f58d1cc6d6344050c6c1a977d8c2457b51556afc8",
+     "verified": true
+    }
+   },
+   "gt_dice_delta_vs_cpu_fp32_per_class": {}
+  }
+ },
+ "neg_control_part": null,
+ "compare_to": "eval/variants/results_brain_aneurysm_mr_tof.json"
+}

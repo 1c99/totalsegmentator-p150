@@ -1,0 +1,12 @@
+~/tt-metal/python_env/lib/python3.12/site-packages/nnunetv2/utilities/plans_handling/plans_handler.py:37: UserWarning: Detected old nnU-Net plans format. Attempting to reconstruct network architecture parameters. If this fails, rerun nnUNetv2_plan_experiment for your dataset. If you use a custom architecture, please downgrade nnU-Net to the version you implemented this or update your implementation + plans.
+  warnings.warn("Detected old nnU-Net plans format. Attempting to reconstruct network architecture "
+total_mr/fastest s1204 [gate] mean Dice 0.3896837377565852 over 29 classes (>= 5000 vox: 0.604201347725408), 0.3s, load [2.3, 2.3]
+{
+ "gate": {
+  "mean_of_subject_mean_dice": 0.3896837377565852,
+  "mean_of_subject_mean_dice_gt_ge_5000": 0.604201347725408,
+  "n_subjects": 1,
+  "seconds_wall_mean": 0.3
+ }
+}
+wrote ~/ports/totalsegmentator-p150/code/../eval/preds/p150_raw_fused_wavefive/accurate__total_mr_fastest__s1204.json

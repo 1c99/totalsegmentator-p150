@@ -1,0 +1,163 @@
+{
+ "variant": "body_mr/fast",
+ "data": "mr",
+ "split": "all",
+ "pred_dir": "~/ports/totalsegmentator-p150/code/../eval/preds/p150_raw_fused_wavefive/accurate__body_mr_fast__s1204__negctl_preds",
+ "backend": "tt",
+ "profile": "accurate",
+ "fused_norm": true,
+ "neg_control": "decoder.transpconvs[-1] taps mirrored",
+ "provenance": {
+  "git_commit": "b70ac2ed331ad26981d1a7673b54d277263a8569",
+  "git_dirty": false
+ },
+ "compare_to": "eval/variants/results_body_mr_fast_s1204.json",
+ "command": "python scripts/eval_variants.py --variant body_mr/fast --data mr --subjects s1204 --backend tt --profile accurate --threads 2 --neg-control --out ../eval/preds/p150_raw_fused_wavefive/accurate__body_mr_fast__s1204__negctl.json",
+ "model_load_seconds": 0.7,
+ "parts": [
+  {
+   "key": "598:nnUNetTrainer_DASegOrd0__nnUNetPlans__3d_fullres",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset598_mri_body_6mm_139subj.zip",
+   "zip_sha256": "9024b3d8c071ca3083ad42800de71d7714a3f9dcaa80510e4df7c5af0c2bfe39",
+   "folds": [
+    0
+   ],
+   "checkpoint_sha256": [
+    "10cf285119bc8a82dbd44573aa85cf02f36996f096c5e92b99c5dfccf37c35b6"
+   ]
+  }
+ ],
+ "pipeline": {
+  "resample_mm_xyz": [
+   6.0,
+   6.0,
+   6.0
+  ],
+  "step_size": 0.5,
+  "input_resampling_order": 1,
+  "tta": false,
+  "gaussian": true,
+  "accumulator": "fp16 (as upstream nnU-Net 2.8.1)",
+  "aggregation": "logits"
+ },
+ "label_map": {},
+ "host": {
+  "machine": "x86_64",
+  "torch": "2.11.0+cpu",
+  "torch_threads": 2,
+  "cpu_count": 16
+ },
+ "summary": {},
+ "subjects": {
+  "s1204": {
+   "split": "gate",
+   "image_shape": [
+    216,
+    120,
+    224
+   ],
+   "network_input_shapes": {
+    "598:nnUNetTrainer_DASegOrd0__nnUNetPlans__3d_fullres": [
+     68,
+     40,
+     72
+    ]
+   },
+   "seconds_wall": 0.3,
+   "seconds_by_stage": {
+    "resample_in": 0.0,
+    "part_598": 0.2,
+    "resample_out": 0.0
+   },
+   "loadavg_1m_before_after": [
+    1.6,
+    1.6
+   ],
+   "label_map_sha256": "26fd954be802acad3828fb48a7f4cae25d909fd0fb92ddcdd411f4bb24606873",
+   "mean_dice_present": null,
+   "n_present": 0,
+   "mean_dice_present_gt_ge_5000": null,
+   "n_gt_ge_5000": 0,
+   "derived": {},
+   "predicted_without_gt": [
+    "body_extremities",
+    "body_trunc"
+   ],
+   "gt_not_predicted": [
+    "adrenal_gland_left",
+    "adrenal_gland_right",
+    "aorta",
+    "autochthon_left",
+    "autochthon_right",
+    "brain",
+    "clavicula_left",
+    "clavicula_right",
+    "colon",
+    "duodenum",
+    "esophagus",
+    "femur_left",
+    "femur_right",
+    "gallbladder",
+    "gluteus_maximus_left",
+    "gluteus_maximus_right",
+    "gluteus_medius_left",
+    "gluteus_medius_right",
+    "gluteus_minimus_left",
+    "gluteus_minimus_right",
+    "heart",
+    "hip_left",
+    "hip_right",
+    "humerus_left",
+    "humerus_right",
+    "iliac_artery_left",
+    "iliac_artery_right",
+    "iliac_vena_left",
+    "iliac_vena_right",
+    "iliopsoas_left",
+    "iliopsoas_right",
+    "inferior_vena_cava",
+    "intervertebral_discs",
+    "kidney_left",
+    "kidney_right",
+    "liver",
+    "lung_left",
+    "lung_right",
+    "pancreas",
+    "portal_vein_and_splenic_vein",
+    "prostate",
+    "sacrum",
+    "scapula_left",
+    "scapula_right",
+    "small_bowel",
+    "spinal_cord",
+    "spleen",
+    "stomach",
+    "urinary_bladder",
+    "vertebrae"
+   ],
+   "per_class": {},
+   "agreement_vs_cpu_fp32": {
+    "voxel_label_agreement": 0.9971591848544974,
+    "mean_dice_vs_other": 0.9933446920438969,
+    "min_dice_vs_other": 0.9903641596796396,
+    "worst_classes": [
+     "body_extremities",
+     "body_trunc"
+    ],
+    "dice_vs_other_per_class": {
+     "body_trunc": 0.9963252244081541,
+     "body_extremities": 0.9903641596796396
+    },
+    "reference_label_map": {
+     "sha256": "963de233f7f1cc9f84c439fc3b7f296ea6da6a715e53eca5b36e0d7a00d7e905",
+     "verified": true
+    }
+   },
+   "gt_dice_delta_vs_cpu_fp32_per_class": {}
+  }
+ },
+ "job_ids": [
+  "accurate__body_mr_fast__s1204__negctl"
+ ],
+ "neg_control_part": null
+}
