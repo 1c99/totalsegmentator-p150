@@ -25,6 +25,7 @@ Third-party code used or followed
   installed from PyPI; none vendored. code/tt_totalseg/variants/v1_convert.py maps nnU-Net v1 (Apache-2.0)
   checkpoint keys to nnU-Net v2 names.
   tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+  tt-med-common (code/tt_totalseg/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
 
 Data
   code/tt_totalseg/samples/totalseg_s0802_ct_3mm.nii.gz is subject s0802 of the TotalSegmentator dataset v2.0.1
