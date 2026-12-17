@@ -16,6 +16,13 @@ needs_weights = pytest.mark.skipif(not (REG.weights_root.is_dir()
                                    reason="weights not downloaded")
 
 
+def _need(path):
+    """Skip when this test's own weight file is missing: a cache can hold only the variants a user downloaded."""
+    if not path.is_file():
+        pytest.skip(f"weights not downloaded: {path}")
+    return path
+
+
 def _sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -50,7 +57,7 @@ def test_every_included_task_is_non_commercial():
 @pytest.mark.parametrize("key,fold", FOLDS, ids=[f"{k.split(':')[0]}-{k.split('__')[1]}-f{f}" for k, f in FOLDS])
 def test_instantiates_strict(key, fold):
     part = REG.models[key]
-    path = REG.checkpoint_path(part, fold)
+    path = _need(REG.checkpoint_path(part, fold))
     assert _sha256(path) == [c for c in part.checkpoints if c.fold == fold][0].sha256
     net = REG.build_network(part, fold)
     assert type(net).__name__ == part.network_class_name.rsplit(".", 1)[-1]
@@ -61,9 +68,10 @@ def test_instantiates_strict(key, fold):
 
 @needs_weights
 def test_v1_conversion_exact_and_detectable():
+    pytest.importorskip("nnunet.network_architecture.generic_UNet", reason="nnU-Net v1 (nnunet) not installed")
     from tt_totalseg.variants.v1_convert import build_generic_unet, convert, load_v1
     part = REG.models[[k for k, m in REG.models.items() if m.task_id == 256][0]]
-    m = load_v1(REG.checkpoint_path(part, 0).parents[1])
+    m = load_v1(_need(REG.checkpoint_path(part, 0)).parents[1])
     v1, (v2, _) = build_generic_unet(m), convert(m)
     x = torch.randn(1, 1, 64, 64, 64, generator=torch.Generator().manual_seed(0))
     with torch.inference_mode():
@@ -83,7 +91,7 @@ def test_arch_block_is_the_upstream_plans_block(key):
     raw = json.loads(REGISTRY_JSON.read_text())["models"][key]
     assert ENGINE_BLOCK_KEYS <= set(raw) and "arch_kwargs_req_import" not in raw
     part = REG.models[key]
-    cm = PlansManager(str(REG.weights_root / part.model_dir / "plans.json")).get_configuration(raw["configuration"])
+    cm = PlansManager(str(_need(REG.weights_root / part.model_dir / "plans.json"))).get_configuration(raw["configuration"])
     assert raw["network_class_name"] == cm.network_arch_class_name
     assert raw["arch_kwargs"] == json.loads(json.dumps(cm.network_arch_init_kwargs))
     assert raw["_kw_requires_import"] == list(cm.network_arch_init_kwargs_req_import)

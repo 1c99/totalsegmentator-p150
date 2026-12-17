@@ -1,6 +1,6 @@
 [project]
 name = "tt-totalseg"
-version = "0.2.0"
+version = "0.2.1"
 description = "TotalSegmentator CT and MR segmentation on one Tenstorrent Blackhole p150 (TTNN), with an fp32 CPU reference backend"
 readme = "PYTHON.md"
 requires-python = ">=3.10"
