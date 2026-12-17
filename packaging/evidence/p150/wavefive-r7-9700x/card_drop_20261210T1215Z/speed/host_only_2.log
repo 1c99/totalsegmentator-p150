@@ -1,9 +1,0 @@
-Loading weights: total/fast (local directory)
-~/tt-metal/python_env/lib/python3.12/site-packages/nnunetv2/utilities/plans_handling/plans_handler.py:37: UserWarning: Detected old nnU-Net plans format. Attempting to reconstruct network architecture parameters. If this fails, rerun nnUNetv2_plan_experiment for your dataset. If you use a custom architecture, please downgrade nnU-Net to the version you implemented this or update your implementation + plans.
-  warnings.warn("Detected old nnU-Net plans format. Attempting to reconstruct network architecture "
-Warmup complete
-load           p50        5.5 ms  p99        6.4 ms
-resample_in    p50        1.4 ms  p99        1.8 ms
-part_297       p50      316.1 ms  p99      321.4 ms
-resample_out   p50        0.6 ms  p99        0.8 ms
-call           p50      338.8 ms  p99      344.7 ms

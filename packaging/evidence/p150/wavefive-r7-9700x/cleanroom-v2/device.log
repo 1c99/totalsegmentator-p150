@@ -1,0 +1,71 @@
+Loading weights: total/fast (https://github.com/wasserth/TotalSegmentator/releases)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warmup complete
+device fast sample: 2.3s
+device fast gate: 4.6s
+device fast heldout: 2.1s
+device fast body_mr-fast@s1204: 0.6s
+device fast total-fastest@s0802: 1.3s
+device fast total_mr-fastest@s1204: 0.7s
+device fast total_v3-fastest@s0802: 1.3s
+device fast total_mr-fast@s0293: 1.4s
+device fast total_v1-fast@s0802: 2.6s
+device fast total_v3-fast@s0802: 2.1s
+device fast total_v3-fast-small@s0802: 2.9s
+Loading weights: total/fast (https://github.com/wasserth/TotalSegmentator/releases)
+Opening device 0 (worker dispatch)
+Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
+Warmup complete
+device accurate sample: 2.1s
+device accurate gate: 4.4s
+device accurate heldout: 2.0s
+device accurate body_mr-fast@s1204: 0.5s
+device accurate total-fastest@s0802: 1.1s
+device accurate total_mr-fastest@s1204: 0.6s
+device accurate total_v3-fastest@s0802: 1.6s
+device accurate total_mr-fast@s0293: 1.3s
+device accurate total_v1-fast@s0802: 2.5s
+device accurate total_v3-fast@s0802: 2.2s
+device accurate total_v3-fast-small@s0802: 2.8s
+totalsegmentator-p150: v2 verdict PASS {'PASS': 36, 'FAIL': 0, 'INCONCLUSIVE': 0, 'NO-DATA': 4, 'NOT-GATED': 0}
+  PASS         fast:sample.voxel_label_agreement: d_device 0.00170218 <= 1.5 * 0.0014281 + 0.001
+  PASS         fast:gate.voxel_label_agreement: d_device 0.00170499 <= 1.5 * 0.00142668 + 0.001
+  PASS         fast:gate.mean_dice_abs_delta: d_device 0.000591308 <= 1.5 * 0.00113324 + 0.002
+  PASS         fast:heldout.voxel_label_agreement: d_device 0.00122363 <= 1.5 * 0.00103338 + 0.001
+  PASS         fast:heldout.mean_dice_abs_delta: d_device 0.000349844 <= 1.5 * 0.000232686 + 0.002
+  PASS         fast:body_mr-fast@s1204.voxel_label_agreement: d_device 0.000170511 <= 1.5 * 0.000111607 + 0.001
+  PASS         fast:total-fastest@s0802.voxel_label_agreement: d_device 0.0040814 <= 1.5 * 0.00223643 + 0.001
+  PASS         fast:total-fastest@s0802.mean_dice_abs_delta: d_device 0.00108722 <= 1.5 * 0.00159023 + 0.002
+  PASS         fast:total_mr-fastest@s1204.voxel_label_agreement: d_device 0.00068256 <= 1.5 * 0.000533751 + 0.001
+  PASS         fast:total_mr-fastest@s1204.mean_dice_abs_delta: d_device 1.35998e-05 <= 1.5 * 0.000126705 + 0.002
+  PASS         fast:total_v3-fastest@s0802.voxel_label_agreement: d_device 0.00259691 <= 1.5 * 0.0020436 + 0.001
+  PASS         fast:total_v3-fastest@s0802.mean_dice_abs_delta: d_device 0.00333817 <= 1.5 * 0.00242931 + 0.002
+  PASS         fast:total_mr-fast@s0293.voxel_label_agreement: d_device 0.00106074 <= 1.5 * 0.00115547 + 0.001
+  PASS         fast:total_mr-fast@s0293.mean_dice_abs_delta: d_device 0.00170105 <= 1.5 * 0.00123187 + 0.002
+  PASS         fast:total_v1-fast@s0802.voxel_label_agreement: d_device 0.000537406 <= 1.5 * 0.000516864 + 0.001
+  PASS         fast:total_v1-fast@s0802.mean_dice_abs_delta: d_device 0.000590211 <= 1.5 * 5.31039e-05 + 0.002
+  PASS         fast:total_v3-fast@s0802.voxel_label_agreement: d_device 0.00246107 <= 1.5 * 0.0019336 + 0.001
+  PASS         fast:total_v3-fast@s0802.mean_dice_abs_delta: d_device 0.000399053 <= 1.5 * 0.000537679 + 0.002
+  NO-DATA      fast:total_v3-fast-small@s0802.voxel_label_agreement: ref_bf16 not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+  NO-DATA      fast:total_v3-fast-small@s0802.mean_dice_abs_delta: ref_bf16 not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+  PASS         accurate:sample.voxel_label_agreement: d_device 0.00185955 <= 1.5 * 0.0014281 + 0.001
+  PASS         accurate:gate.voxel_label_agreement: d_device 0.00185938 <= 1.5 * 0.00142668 + 0.001
+  PASS         accurate:gate.mean_dice_abs_delta: d_device 0.000834887 <= 1.5 * 0.00113324 + 0.002
+  PASS         accurate:heldout.voxel_label_agreement: d_device 0.00128457 <= 1.5 * 0.00103338 + 0.001
+  PASS         accurate:heldout.mean_dice_abs_delta: d_device 0.00014755 <= 1.5 * 0.000232686 + 0.002
+  PASS         accurate:body_mr-fast@s1204.voxel_label_agreement: d_device 0.000128142 <= 1.5 * 0.000111607 + 0.001
+  PASS         accurate:total-fastest@s0802.voxel_label_agreement: d_device 0.00363461 <= 1.5 * 0.00223643 + 0.001
+  PASS         accurate:total-fastest@s0802.mean_dice_abs_delta: d_device 0.00071615 <= 1.5 * 0.00159023 + 0.002
+  PASS         accurate:total_mr-fastest@s1204.voxel_label_agreement: d_device 0.000648458 <= 1.5 * 0.000533751 + 0.001
+  PASS         accurate:total_mr-fastest@s1204.mean_dice_abs_delta: d_device 0.000394366 <= 1.5 * 0.000126705 + 0.002
+  PASS         accurate:total_v3-fastest@s0802.voxel_label_agreement: d_device 0.00240607 <= 1.5 * 0.0020436 + 0.001
+  PASS         accurate:total_v3-fastest@s0802.mean_dice_abs_delta: d_device 0.00215549 <= 1.5 * 0.00242931 + 0.002
+  PASS         accurate:total_mr-fast@s0293.voxel_label_agreement: d_device 0.00106816 <= 1.5 * 0.00115547 + 0.001
+  PASS         accurate:total_mr-fast@s0293.mean_dice_abs_delta: d_device 9.40708e-05 <= 1.5 * 0.00123187 + 0.002
+  PASS         accurate:total_v1-fast@s0802.voxel_label_agreement: d_device 0.000351865 <= 1.5 * 0.000516864 + 0.001
+  PASS         accurate:total_v1-fast@s0802.mean_dice_abs_delta: d_device 1.94592e-05 <= 1.5 * 5.31039e-05 + 0.002
+  PASS         accurate:total_v3-fast@s0802.voxel_label_agreement: d_device 0.00223245 <= 1.5 * 0.0019336 + 0.001
+  PASS         accurate:total_v3-fast@s0802.mean_dice_abs_delta: d_device 0.000495244 <= 1.5 * 0.000537679 + 0.002
+  NO-DATA      accurate:total_v3-fast-small@s0802.voxel_label_agreement: ref_bf16 not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+  NO-DATA      accurate:total_v3-fast-small@s0802.mean_dice_abs_delta: ref_bf16 not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition

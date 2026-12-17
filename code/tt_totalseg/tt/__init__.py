@@ -21,7 +21,7 @@ _REFS = 0
 DEVICE_PARAMS = {"l1_small_size": 32768, "trace_region_size": int(os.environ.get("TT_TOTALSEG_TRACE_REGION_MB", "256")) << 20}
 DISPATCH_ENV = "TT_DISPATCH_CORE_TYPE"
 DISPATCH_MODES = ("eth", "worker", "auto")
-_ETH_PATCH_MARKER = "single_chip_arch_1cq_no_dispatch_s"   # tt-metal's Blackhole ETH-dispatch patch (sam3 template)
+_ETH_PATCH_MARKER = "single_chip_arch_1cq_no_dispatch_s"   # a symbol tt-metal's Blackhole ETH-dispatch patch adds
 
 
 def _eth_dispatch_patched() -> bool:

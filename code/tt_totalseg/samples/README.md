@@ -1,7 +1,7 @@
 # Samples
 
-> **Release v0.1.** The `*.reference.json` files described here are not in this release; they ship with the
-> accuracy results in v0.2.
+> **Release v0.2.** The `*.reference.json` files described here are not in this release. Accuracy check v2
+> results are in `docs/ACCURACY.md`.
 
 
 Research use only. Not a medical device. Not for diagnosis.

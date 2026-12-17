@@ -1,0 +1,41 @@
+Loading weights: total/fast (https://github.com/wasserth/TotalSegmentator/releases)
+Opening device 0 (eth dispatch)
+Traceback (most recent call last):
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 249, in <module>
+    main()
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 245, in main
+    a.fn(a)
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 177, in device
+    with port.device(profile) as run:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2_port.py", line 149, in device
+    model = TotalSegmentator.from_pretrained(backend="tt", profile=profile, warmup=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/tt_totalseg/api.py", line 390, in from_pretrained
+    model._device = open_device(device_id)
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/tt_totalseg/tt/__init__.py", line 71, in open_device
+    _DEVICE = ttnn.open_device(device_id=device_id, l1_small_size=DEVICE_PARAMS["l1_small_size"],
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: No core coordinate found at location: (0, 12, ETH, LOGICAL)
+Location: ~/tt-metal/tt_metal/third_party/umd/tt-umd/src/coordinates/coordinate_manager.cpp:161
+ 1. tt::umd::SocDescriptor::translate_coord_to(tt::umd::CoreCoord, tt::CoordSystem) const
+ 2. tt::Cluster::get_virtual_coordinate_from_logical_coordinates(int, tt::xy_pair, tt::CoreType const&) const
+ 3. tt::tt_metal::L1BankingAllocator::generate_config(tt::tt_metal::dispatch_core_manager&, tt::tt_metal::MetalEnvImpl&, int, unsigned char, unsigned long, unsigned long, unsigned long, std::vector<unsigned int, std::allocator<unsigned int> >)
+ 4. tt::tt_metal::RiscFirmwareInitializer::generate_device_bank_to_noc_tables(int, std::vector<int, std::allocator<int> >&, std::vector<int, std::allocator<int> >&, std::vector<unsigned short, std::allocator<unsigned short> >&, std::vector<unsigned short, std::allocator<unsigned short> >&)
+ 5. ~/tt-metal/ttnn/ttnn/../../build/lib/libtt_metal.so(+0xc8860a) [0x73e6c748860a]
+ 6. ~/tt-metal/ttnn/ttnn/../../build/lib/libtt_metal.so(+0xc884b3) [0x73e6c74884b3]
+ 7. ~/tt-metal/ttnn/ttnn/../../build/lib/libtt_metal.so(+0x86ea6f) [0x73e6c706ea6f]
+ 8. /lib/x86_64-linux-gnu/libc.so.6(+0xa1ca3) [0x73e6fb4a1ca3]
+ 9. ~/tt-metal/ttnn/ttnn/../../build/lib/libtt_metal.so(+0x86e8c9) [0x73e6c706e8c9]
+10. ~/tt-metal/ttnn/ttnn/../../build/lib/libtt_metal.so(+0xc8830e) [0x73e6c748830e]
+11. ~/tt-metal/ttnn/ttnn/../../build/lib/libtt_metal.so(+0xa24505) [0x73e6c7224505]
+12. ~/tt-metal/ttnn/ttnn/../../build/lib/libtt_metal.so(+0xa23010) [0x73e6c7223010]
+13. ~/tt-metal/ttnn/ttnn/../../build/lib/libtt_metal.so(+0xa224f8) [0x73e6c72224f8]
+14. /lib/x86_64-linux-gnu/libstdc++.so.6(+0xf5c79) [0x73e6e36f5c79]
+15. /lib/x86_64-linux-gnu/libc.so.6(+0x9c874) [0x73e6fb49c874]
+16. /lib/x86_64-linux-gnu/libc.so.6(+0x129b0c) [0x73e6fb529b0c]
+

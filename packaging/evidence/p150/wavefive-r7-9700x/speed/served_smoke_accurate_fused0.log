@@ -1,1 +1,0 @@
-PASS totalsegmentator-p150 backend=tt profile=accurate variant=total/fast n_labels=74 voxel_label_agreement=0.9981220952800596 rtt_s=1.2
