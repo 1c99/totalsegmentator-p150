@@ -16,3 +16,4 @@ examples/output/
 .vm-site-server/
 # runner wrapper PIDs (jobs/run_queue.sh, tools/vm_detach.sh); only live while a job runs
 *.pid
+eval/cache/

@@ -1,132 +1,162 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Serve ONE serve profile of the BUILT container package, run the smoke test against it, keep the evidence, and
-# always stop it. Run it once per serve profile, on an amd64 host with Docker, the tt-model CLI and a p150:
 #
-#   tt-model package --container tt-model.yaml --out <build-dir>
-#   bash code/scripts/container_smoke.sh <build-dir>/totalsegmentator-p150 [port] [--profile fast|accurate] [--log-dir DIR]
+# container_smoke.sh: end-to-end check of the BUILT totalsegmentator-p150 container package on one p150.
 #
-# The smoke test (code/tt_totalseg/server/smoke_test.py) fails unless /health is ok, /info reports backend tt and
-# the served profile, POST /predict of the shipped sample CT returns every documented key and agrees with the stored
-# fp32 CPU reference within its gate, and a malformed request returns 400. Exit code: the smoke test's (0 = PASS);
-# 1 when serve fails, 2 on a usage error.
+#   tt-model package --container tt-model.yaml --out <dir>
+#   bash code/scripts/container_smoke.sh <dir>/totalsegmentator-p150 [port] [--profile fast|accurate] [--log-dir DIR]
 #
-# Evidence, kept whatever the outcome (--log-dir, default: logs/smoke/ next to code/), named
-# totalsegmentator-p150[-<profile>]-<UTC time>.*:
-#   .container.log  the container's whole log, followed while the container stops
-#   .info.json      GET /info once the server is ready
-#   .smoke.json     the smoke test's /predict output (SMOKE_OUT overrides this path)
-#   .result.json    profile, port, exit code, start and end times
+# One run covers one serve profile (run it for fast and for accurate; with no --profile the package default is used):
+#   1. `tt-model serve` starts the container and returns when the server is ready;
+#   2. GET /info is saved;
+#   3. code/tt_totalseg/server/smoke_test.py runs against it with --expect-backend tt: PASS needs /health ok, the tt
+#      backend and the served profile in /info, POST /predict of the shipped sample CT with every documented key and
+#      within its gate of the stored fp32 CPU reference, and 400 for a malformed request;
+#   4. whatever happened, the container log is saved and the container is stopped with `tt-model stop` (SIGTERM and
+#      a grace period, so the device is closed cleanly; never `docker kill`).
+# A container that already exists under the package's name is not ours: the script refuses to start and leaves it
+# alone.
 #
-# `tt-model serve` returns once the server is ready and leaves the container running, so the EXIT trap saves the
-# log and stops the container with `tt-model stop` (SIGTERM), never `docker kill`, which would leave the chip dirty.
+# Exit status: the smoke test's (0 = PASS, 1 = FAIL); 1 when serving fails or the container already exists;
+# 2 for a usage error or a missing manifest.
+#
+# Evidence goes to --log-dir (default: logs/smoke/ at the repo root; $TMPDIR when that is not writable), one set of
+# files per run named <package>-<profile>-<UTC stamp>:
+#   .info.json       /info right after the server came up
+#   .smoke.json      the smoke test's verdict and /predict body (path overridable with SMOKE_OUT)
+#   .container.log   the full container log, including the shutdown
+#   .result.json     package, profile, port, exit status, start and end time
 set -u
+
+say() { echo "container_smoke.sh: $*" >&2; }
 usage() { echo "usage: container_smoke.sh <staged package dir> [port] [--profile NAME] [--log-dir DIR]" >&2; }
-PROFILE=""
-LOG_DIR=""
-POSITIONAL=()
+
+# ---- arguments ---------------------------------------------------------------------------------------------------
+profile="" log_dir="" args=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --profile) [ $# -ge 2 ] || { usage; exit 2; }; PROFILE="$2"; shift 2 ;;
-    --profile=*) PROFILE="${1#--profile=}"; shift ;;
-    --log-dir) [ $# -ge 2 ] || { usage; exit 2; }; LOG_DIR="$2"; shift 2 ;;
-    --log-dir=*) LOG_DIR="${1#--log-dir=}"; shift ;;
     -h|--help) usage; exit 0 ;;
-    -*) echo "container_smoke.sh: unknown option $1" >&2; usage; exit 2 ;;
-    *) POSITIONAL+=("$1"); shift ;;
+    --profile|--log-dir)
+      [ $# -ge 2 ] || { usage; exit 2; }
+      if [ "$1" = --profile ]; then profile="$2"; else log_dir="$2"; fi
+      shift 2 ;;
+    --profile=*) profile="${1#*=}"; shift ;;
+    --log-dir=*) log_dir="${1#*=}"; shift ;;
+    -*) say "unknown option $1"; usage; exit 2 ;;
+    *) args+=("$1"); shift ;;
   esac
 done
-[ ${#POSITIONAL[@]} -ge 1 ] && [ ${#POSITIONAL[@]} -le 2 ] || { usage; exit 2; }
-STAGED="${POSITIONAL[0]}"
-PORT="${POSITIONAL[1]:-20000}"
-MANIFEST="$STAGED/tt_kernel_manifest.json"
-[ -f "$MANIFEST" ] || { echo "container_smoke.sh: $MANIFEST not found (run tt-model package first)" >&2; exit 2; }
-HERE="$(cd "$(dirname "$0")" && pwd)"
-PROFILE_ARGS=()
-[ -n "$PROFILE" ] && PROFILE_ARGS=(--profile "$PROFILE")
+case ${#args[@]} in 1|2) ;; *) usage; exit 2 ;; esac
+pkg_dir="${args[0]}"
+port="${args[1]:-20000}"
+manifest="$pkg_dir/tt_kernel_manifest.json"
+[ -f "$manifest" ] || { say "no $manifest (build the package with tt-model package first)"; exit 2; }
+scripts="$(cd "$(dirname "$0")" && pwd)"
+repo="$(cd "$scripts/../.." && pwd)"
+profile_opt=()
+[ -z "$profile" ] || profile_opt=(--profile "$profile")
 
-# tt-model's rule for the served profile: --profile, else default_profile, else the first serve profile; the
-# container is named tt-model-<name>-<profile>.
-read -r NAME PROFILE_NAME < <(python3 - "$MANIFEST" "$PROFILE" <<'EOF'
+# ---- which container this run owns ---------------------------------------------------------------------------------
+# tt-model names it tt-model-<package>-<profile>, the profile being --profile, else default_profile, else the first
+# serve profile.
+names="$(python3 - "$manifest" "$profile" <<'PY'
 import json, sys
-m = json.load(open(sys.argv[1]))
-c = m.get("container") or {}
-profiles = c.get("serve_profiles") or [{}]
-print(m.get("name") or "model", sys.argv[2] or c.get("default_profile") or profiles[0].get("name") or "default")
-EOF
-)
-[ -n "${NAME:-}" ] || { echo "container_smoke.sh: cannot read the package name from $MANIFEST" >&2; exit 2; }
-CONTAINER="tt-model-$NAME-$PROFILE_NAME"
+manifest, wanted = json.load(open(sys.argv[1])), sys.argv[2]
+box = manifest.get("container") or {}
+first = (box.get("serve_profiles") or [{}])[0].get("name")
+print(manifest.get("name") or "model", wanted or box.get("default_profile") or first or "default")
+PY
+)" || { say "cannot parse $manifest"; exit 2; }
+read -r package served_profile <<<"$names"
+[ -n "${package:-}" ] || { say "no package name in $manifest"; exit 2; }
+container="tt-model-$package-$served_profile"
 
-[ -n "$LOG_DIR" ] || LOG_DIR="$(cd "$HERE/../.." && pwd)/logs/smoke"
-if ! mkdir -p "$LOG_DIR" 2>/dev/null || [ ! -w "$LOG_DIR" ]; then
-  echo "container_smoke.sh: cannot write $LOG_DIR; keeping the evidence in ${TMPDIR:-/tmp}" >&2
-  LOG_DIR="${TMPDIR:-/tmp}"
+# ---- evidence files ------------------------------------------------------------------------------------------------
+[ -n "$log_dir" ] || log_dir="$repo/logs/smoke"
+if ! { mkdir -p "$log_dir" 2>/dev/null && [ -w "$log_dir" ]; }; then
+  say "$log_dir is not writable; writing the evidence to ${TMPDIR:-/tmp}"
+  log_dir="${TMPDIR:-/tmp}"
 fi
-LOG_DIR="$(cd "$LOG_DIR" && pwd)"
-STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-STEM="$LOG_DIR/$NAME-$PROFILE_NAME-$(date -u +%Y%m%dT%H%M%SZ)"
-SMOKE_JSON="${SMOKE_OUT:-$STEM.smoke.json}"
+log_dir="$(cd "$log_dir" && pwd)"
+t0="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+stem="$log_dir/$package-$served_profile-$(date -u +%Y%m%dT%H%M%SZ)"
+smoke_json="${SMOKE_OUT:-$stem.smoke.json}"
 
-fetch() {  # fetch URL FILE: one GET with a 30 s timeout
-  python3 - "$1" "$2" <<'EOF'
-import sys, urllib.request
-try:
-    with urllib.request.urlopen(sys.argv[1], timeout=30) as r:
-        body = r.read()
-except Exception as e:  # noqa: BLE001 -- best effort: the smoke test reports the server's state
-    sys.exit(f"container_smoke.sh: GET {sys.argv[1]} failed: {e}")
-open(sys.argv[2], "wb").write(body)
-EOF
-}
-
-CHILD=""
-STOPPED=0
-cleanup() {
-  local rc=$?
-  [ "$STOPPED" = 1 ] && return
-  STOPPED=1
-  if [ -n "$CHILD" ]; then kill -TERM "$CHILD" 2>/dev/null; wait "$CHILD" 2>/dev/null; fi
-  local logger=""
-  if docker inspect "$CONTAINER" >/dev/null 2>&1; then
-    docker logs --follow "$CONTAINER" > "$STEM.container.log" 2>&1 &
-    logger=$!
-  else
-    tt-model logs "${PROFILE_ARGS[@]}" "$MANIFEST" > "$STEM.container.log" 2>&1 || true
-  fi
-  tt-model stop "${PROFILE_ARGS[@]}" "$MANIFEST" || true
-  if [ -n "$logger" ]; then
-    for _ in $(seq 1 30); do kill -0 "$logger" 2>/dev/null || break; sleep 1; done
-    kill "$logger" 2>/dev/null
-    wait "$logger" 2>/dev/null
-  fi
-  python3 - "$STEM.result.json" "$NAME" "$PROFILE_NAME" "$PORT" "$rc" "$STARTED" "$CONTAINER" "$MANIFEST" <<'EOF'
+# ---- teardown, run exactly once on any exit --------------------------------------------------------------------
+served=0   # set once `tt-model serve` has been started by this run
+child=""   # the step running now, so a signal can end it
+finished=0
+write_result() {
+  python3 - "$stem.result.json" "$package" "$served_profile" "$port" "$1" "$t0" "$container" "$manifest" <<'PY'
 import datetime, json, sys
-out, name, profile, port, rc, started, container, manifest = sys.argv[1:]
-ended = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-json.dump({"bundle": name, "profile": profile, "port": int(port) if port.isdigit() else port, "rc": int(rc),
-           "result": "PASS" if rc == "0" else "FAIL",
-           "started": started, "ended": ended, "container": container, "manifest": manifest}, open(out, "w"), indent=1)
-EOF
-  echo "container_smoke.sh: rc=$rc; evidence in $STEM.*"
+path, package, profile, port, rc, t0, container, manifest = sys.argv[1:]
+json.dump({"bundle": package, "profile": profile, "port": int(port) if port.isdigit() else port, "rc": int(rc),
+           "result": "PASS" if rc == "0" else "FAIL", "started": t0,
+           "ended": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "container": container, "manifest": manifest}, open(path, "w"), indent=1)
+PY
 }
-trap cleanup EXIT
+teardown() {
+  local rc=$?
+  [ "$finished" = 0 ] || return
+  finished=1
+  if [ -n "$child" ]; then kill -TERM "$child" 2>/dev/null; wait "$child" 2>/dev/null; fi
+  if [ "$served" = 1 ]; then
+    # Follow the log while the container shuts down: it disappears with the container.
+    local follower=""
+    if docker inspect "$container" >/dev/null 2>&1; then
+      docker logs --follow "$container" >"$stem.container.log" 2>&1 &
+      follower=$!
+    else
+      tt-model logs ${profile_opt[@]+"${profile_opt[@]}"} "$manifest" >"$stem.container.log" 2>&1 || true
+    fi
+    tt-model stop ${profile_opt[@]+"${profile_opt[@]}"} "$manifest" || true
+    if [ -n "$follower" ]; then
+      local i
+      for i in $(seq 30); do kill -0 "$follower" 2>/dev/null || break; sleep 1; done
+      kill "$follower" 2>/dev/null
+      wait "$follower" 2>/dev/null
+    fi
+  fi
+  write_result "$rc"
+  say "exit $rc; evidence: $stem.*"
+}
+trap teardown EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
 
-# Each step runs in the background and is waited for, so a TERM sent to this script interrupts the step.
-step() {
+# Run one step in the background and wait for it: bash runs a trap only between commands, so a foreground step
+# would keep a TERM (e.g. from a timeout wrapper) waiting until that step ends.
+run() {
   "$@" &
-  CHILD=$!
-  wait "$CHILD"
+  child=$!
+  wait "$child"
   local rc=$?
-  CHILD=""
+  child=""
   return "$rc"
 }
 
-# --port and --profile go BEFORE the target: options after it are passed through to the container.
-step tt-model serve --port "$PORT" "${PROFILE_ARGS[@]}" "$MANIFEST" || exit 1
-step fetch "http://127.0.0.1:$PORT/info" "$STEM.info.json"
-# A whole CT on the device: allow the sample request up to the smoke test's own HTTP timeout.
-step python3 "$HERE/../tt_totalseg/server/smoke_test.py" --url "http://127.0.0.1:$PORT" --wait 1800 \
-    --manifest "$MANIFEST" "${PROFILE_ARGS[@]}" --expect-backend tt --out "$SMOKE_JSON"
+get_json() {  # get_json URL FILE: one GET, 30 s timeout, body to FILE
+  python3 - "$1" "$2" <<'PY'
+import sys, urllib.request
+url, out = sys.argv[1:]
+try:
+    body = urllib.request.urlopen(url, timeout=30).read()
+except Exception as exc:  # noqa: BLE001 -- the smoke test reports the server state in detail
+    sys.exit(f"container_smoke.sh: GET {url}: {exc}")
+open(out, "wb").write(body)
+PY
+}
+
+# ---- the run -------------------------------------------------------------------------------------------------------
+if docker inspect "$container" >/dev/null 2>&1; then
+  say "a container named $container already exists; not touching it (stop it first)"
+  exit 1
+fi
+served=1
+# Options go before the manifest: tt-model passes anything after it through to the container.
+run tt-model serve --port "$port" ${profile_opt[@]+"${profile_opt[@]}"} "$manifest" || exit 1
+run get_json "http://127.0.0.1:$port/info" "$stem.info.json"
+# One whole CT on the device: the wait matches the smoke test's own HTTP timeout.
+run python3 "$repo/code/tt_totalseg/server/smoke_test.py" --url "http://127.0.0.1:$port" --wait 1800 \
+  --manifest "$manifest" ${profile_opt[@]+"${profile_opt[@]}"} --expect-backend tt --out "$smoke_json"

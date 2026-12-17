@@ -1,8 +1,0 @@
-Loading weights: total/fast (local directory)
-Opening device 0 (worker dispatch)
-Device open: {'device_id': 0, 'dispatch': 'worker', 'grid': '11x10'}
-~/tt-metal/python_env/lib/python3.12/site-packages/nnunetv2/utilities/plans_handling/plans_handler.py:37: UserWarning: Detected old nnU-Net plans format. Attempting to reconstruct network architecture parameters. If this fails, rerun nnUNetv2_plan_experiment for your dataset. If you use a custom architecture, please downgrade nnU-Net to the version you implemented this or update your implementation + plans.
-  warnings.warn("Detected old nnU-Net plans format. Attempting to reconstruct network architecture "
-Warming up: 297:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres
-Warmup complete
-{"tile_call_ms": {"untraced": 578.161, "traced": 577.397}, "tile_device_ms": {"untraced": 129.758, "traced": 129.605}, "volume_call_ms": {"untraced": 958.756, "traced": 946.079}, "tile_logits": true, "label_map": true}

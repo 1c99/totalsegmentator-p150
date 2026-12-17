@@ -41,3 +41,5 @@ Data
   Akinci D'Antonoli T. et al.), CC BY 4.0. code/tt_totalseg/tests/goldens_families/ lists crops of the same
   subject (manifest and README only; the crops are not shipped).
   The repository holds no patient data beyond these public, de-identified dataset subjects.
+
+Thanks to the Tenstorrent community bundles on the Hugging Face Hub, which the early bring-up learned from.

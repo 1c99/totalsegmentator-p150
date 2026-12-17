@@ -1,0 +1,63 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-10 p150a runs
+# (device tests from code/, then tools/p150_warm_bench.py with the fused InstanceNorm kernel).
+schema: tt-med-ci/1
+port: totalsegmentator-p150
+env:
+  PYTHONPATH: "{repo}/code"
+  HF_HUB_OFFLINE: "1"
+  TOTALSEG_WEIGHTS_DIR: "{data}/weights"
+  TT_DISPATCH_CORE_TYPE: worker
+device_suite:
+  - step: ops
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_device_open.py", "tt_totalseg/tests/test_ops_device.py",
+             "tt_totalseg/tests/test_fused_norm_device.py"]
+    env: {FUSED_NORM_EVIDENCE: "{out}/fused_norm_op_tests.jsonl"}
+  - step: trace
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_trace_device.py"]
+    env: {TT_METAL_TRACE_ALLOC_TRACKING: "1"}
+  - step: network
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_network_device.py"]
+    env: {}
+  - step: pcc_reduced
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_pcc_device.py"]
+    env: {TT_PCC_TILE: reduced}
+  - step: pcc_full
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_pcc_device.py"]
+    env: {TT_PCC_TILE: full, TT_PCC_SAMPLES: "s0802,s0235,s0450"}
+  - step: family_reduced
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_family_pcc_device.py"]
+    env: {TT_PCC_TILE: reduced, TT_PCC_FAMILIES: "F1,F2,F3,F4,F5,F7,F11"}
+  - step: family_full
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_family_pcc_device.py"]
+    env: {TT_PCC_TILE: full, TT_PCC_FAMILIES: "F1,F2,F3,F4,F5,F7,F9,F11"}
+    timeout_min: 40
+  - step: e2e_accurate
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_e2e_device.py"]
+    env: {TT_E2E_PROFILE: accurate}
+    timeout_min: 40
+  - step: e2e_fast
+    cwd: "{repo}/code"
+    pytest: ["-q", "tt_totalseg/tests/test_e2e_device.py"]
+    env: {TT_E2E_PROFILE: fast}
+    timeout_min: 40
+bench:
+  - run: accurate
+    argv: ["python", "tools/p150_warm_bench.py", "--profile", "accurate", "--out", "{out}"]
+    env: {TT_TOTALSEG_FUSED_NORM: "1"}
+    metrics:
+      - {name: model_call_median, path: [volume, untraced, timing_ms, call, median_ms], unit: ms, better: lower, n: 10,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/warm_total_fast_accurate_fused1.json}
+  - run: fast
+    argv: ["python", "tools/p150_warm_bench.py", "--profile", "fast", "--out", "{out}"]
+    env: {TT_TOTALSEG_FUSED_NORM: "1"}
+    metrics:
+      - {name: model_call_median, path: [volume, untraced, timing_ms, call, median_ms], unit: ms, better: lower, n: 10,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/warm_total_fast_fast_fused1.json}

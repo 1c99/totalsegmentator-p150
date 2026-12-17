@@ -1,8 +1,8 @@
 # Python API: TotalSegmentator on Blackhole
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
+> with those files (the smoke test's reference check, the device accuracy tests) need them.
 
 
 Use this API from Python code (a pipeline, a notebook, a batch job over a dataset). You do not need the HTTP server:

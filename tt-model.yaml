@@ -105,6 +105,8 @@ card:
   intended_use: >-
     Research on whole-body CT and MR anatomy segmentation on Tenstorrent hardware: batch processing of research
     datasets, method comparison against the upstream CPU or GPU implementation, and prototyping. Not for clinical use.
+  prerequisites: |
+    - Network access to github.com on the first request for each variant: its weights download from the TotalSegmentator GitHub releases, not from the Hugging Face Hub
   quickstart: |
     Send the sample CT shipped in this repo (a 3 mm copy of a TotalSegmentator dataset CT, CC BY 4.0) to `/predict` on the server port (20000 by default):
 
@@ -128,9 +130,8 @@ card:
     | `return_segmentation` (optional) | `true` (default) returns the label map; `false` returns counts and checksums only |
 
     Response for the sample CT (`voxel_counts` and the checksums shortened), as the HTTP server returned it with the
-    `tt` backend on the ttsim simulator (`accurate` profile, warm-up on, one request). While
-    that request held the device, `/health` answered and requests over the input limits answered 400 at once. On a
-    p150a (2026-12-10, WAVEFIVE test PC, worker dispatch, fused InstanceNorm kernel) the same server served
+    `tt` backend on the p150a of the WAVEFIVE test PC (2026-12-10, worker dispatch, fused InstanceNorm kernel,
+    `accurate` profile, one request). The same server served
     both profiles, and a malformed request answered 400.
 
     ```json
@@ -159,12 +160,12 @@ card:
 
     ### Example output
 
-    ![Axial, coronal and sagittal slices of the sample CT with the total/fast label map computed on the simulated p150 overlaid](media/sample_total_fast.png)
+    ![Axial, coronal and sagittal slices of the sample CT with the total/fast label map of the fp32 CPU reference backend overlaid](media/sample_total_fast.png)
 
-    The sample CT with the label map of this package (`total/fast`, `accurate` profile, ttsim). Attributions for every
-    file in `media/`: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
+    The sample CT with the label map of this package's fp32 CPU reference backend (`total/fast`). Attributions for
+    every file in `media/`: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   performance: |
-    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-15: port verdict PASS; `accurate` 18 PASS, 2 NO-DATA; `fast` 18 PASS, 2 NO-DATA. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/totalsegmentator-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 

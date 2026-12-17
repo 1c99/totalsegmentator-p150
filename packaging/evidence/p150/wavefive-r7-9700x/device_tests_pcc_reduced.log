@@ -1,7 +1,0 @@
-...                                                                      [100%]
-==================================== PASSES ====================================
-=========================== short test summary info ============================
-PASSED tt_totalseg/tests/test_pcc_device.py::test_stage_pcc[s0802-reduced-fast]
-PASSED tt_totalseg/tests/test_pcc_device.py::test_stage_pcc[s0802-reduced-accurate]
-PASSED tt_totalseg/tests/test_pcc_device.py::test_negative_control_fails[s0802-reduced-fast]
-3 passed in 26.02s

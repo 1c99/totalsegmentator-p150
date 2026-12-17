@@ -1,0 +1,383 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "totalsegmentator-p150",
+ "port_commit": "fbe23efbf80083f202e548afe10d455db0319d44",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "sample",
+   "status": "ok",
+   "path": "eval/cache/v2/sample.fp32.safetensors",
+   "sha256": "b4aaa60b59701d2d93c8e0a78ae3fa563e07fe299c2a4ce937a140e8816cf588",
+   "bytes": 3050296,
+   "tensor_sha256": "ede834c215da88d4ff80471df10fac5bde8ebae38deab27b97e966c2c493fff1",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.fp32.safetensors",
+   "sha256": "6cd747d6b21fe338265c2093df509291bce9c8701666edf7a69bf9382417d5ae",
+   "bytes": 56413288,
+   "tensor_sha256": "938386ff4a5130325b4b365b91c5fb30ef97bce43dad0342f66c5e955c984290",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.fp32.safetensors",
+   "sha256": "59b48a79cb1199a2840228f59eef50edf34606d1826788e3924707835d80f481",
+   "bytes": 30192280,
+   "tensor_sha256": "8cb33ec0945419ac2e20aa9ba6a3ff682a08852c0f1eea2178639a641e74e909",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "body_mr-fast@s1204",
+   "status": "ok",
+   "path": "eval/cache/v2/body_mr-fast@s1204.fp32.safetensors",
+   "sha256": "1cc16472f90be609f2e695bc17089d582334826da9b7e2e98dac15b6cdfd418d",
+   "bytes": 23224408,
+   "tensor_sha256": "ffc5e44f98d66050b6279ee8e0fccad9e8e21cddeaa56746680d88c54b8d7d54",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "total-fastest@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total-fastest@s0802.fp32.safetensors",
+   "sha256": "0ed70d8cadb534b1e1057225c1ca125d4d3ca826885abefc8fdcb3b94338ec7f",
+   "bytes": 24145720,
+   "tensor_sha256": "5172359d1961f3c413511727865f47c3de4f25173e1a7aaa7bb11cf1ac3b3cb9",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "total_mr-fastest@s1204",
+   "status": "ok",
+   "path": "eval/cache/v2/total_mr-fastest@s1204.fp32.safetensors",
+   "sha256": "1a16f10ea41db718e35aea057b79646fbbb890e26708404a7e8bad302f42b193",
+   "bytes": 23224408,
+   "tensor_sha256": "f0b563509fc2492ec24b328cc1d629abcb905774ffe357ebe261396a31d65c3a",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "total_v3-fastest@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total_v3-fastest@s0802.fp32.safetensors",
+   "sha256": "dd2976350edb464c0e0fb875c9bdc68fa43332ce7d2e2ce716c00e80da4b8a46",
+   "bytes": 24145720,
+   "tensor_sha256": "d3cda7c019a5cfa6027c5b6e062dd442b0f9a43a031a5b41231f54bc16bd85e8",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "total_mr-fast@s0293",
+   "status": "ok",
+   "path": "eval/cache/v2/total_mr-fast@s0293.fp32.safetensors",
+   "sha256": "b9dc0063db76e0405a4566ff8fd1c10213c7c46e04e76723f49cbfedc26afdb9",
+   "bytes": 20480088,
+   "tensor_sha256": "7526376ce94cea783bfa534b89ab7c36549dabba434d08d8f10a864a7cce3b85",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "total_v1-fast@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total_v1-fast@s0802.fp32.safetensors",
+   "sha256": "738b6c6efd5cb47166167ab0c8c829ca02429c96223ec97b0e60d0d6c47e84fb",
+   "bytes": 24145720,
+   "tensor_sha256": "651148af221d998a1b8ba2ccae4d4cb0fa7b2bbafd85541a97bd3168c6439653",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "total_v3-fast@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total_v3-fast@s0802.fp32.safetensors",
+   "sha256": "a458b0484a944677ca50507d87652a3910bb343b59860b5f9ff82ca0d6e616cc",
+   "bytes": 24145720,
+   "tensor_sha256": "1d5f40190a421ad560a458b6a09051d2ea4876e7a045cd9622723c6a23a0135b",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "total_v3-fast-small@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total_v3-fast-small@s0802.fp32.safetensors",
+   "sha256": "3997c1f90cb3ebf270de04bbe62214692ba4577f5cfa088d32c0a62214beb4da",
+   "bytes": 24145720,
+   "tensor_sha256": "6366d24696d08cbbbd4f6d5d6a2a06e5e7b3d387b1f87aa804b81fe1eaf4f1d8",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "sample",
+   "status": "ok",
+   "path": "eval/cache/v2/sample.bf16.safetensors",
+   "sha256": "b7e084a6c75b0b1be5987daaa7fe7078846f2ff67725aa89af6100023cf1fca5",
+   "bytes": 3050296,
+   "tensor_sha256": "f389b13bd3c5d8e4546f3e9d286ce8dad1012f43e10f4e3559ec1ddf49d78243",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.bf16.safetensors",
+   "sha256": "8565c19852fff13c2eeb51f14b7898a69c4f9ede824211da55748ef71582a596",
+   "bytes": 56413288,
+   "tensor_sha256": "677972885f5007828c30b2a5283e4043a12327435c76c7b369e5bee27ed3ea77",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.bf16.safetensors",
+   "sha256": "f81c620e3dd23ad2c61c441502364afedc15744df486bc532b52bf0a215e54f0",
+   "bytes": 30192280,
+   "tensor_sha256": "397940a780468d9fa36a6147506d56c44aeeff7646c9d900a38061e1909e4361",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "body_mr-fast@s1204",
+   "status": "ok",
+   "path": "eval/cache/v2/body_mr-fast@s1204.bf16.safetensors",
+   "sha256": "cec656a457cf276e0fba850ffaa1928be1654035f6c251873a4e405f5be50d17",
+   "bytes": 23224408,
+   "tensor_sha256": "8e79c9e93edd0cef7dc406c0f83f0aba985c9749874a2c85d919b440e388a2e7",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "total-fastest@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total-fastest@s0802.bf16.safetensors",
+   "sha256": "c95f6fb3dd8c8b5331127ded2a45d12c4929f71cf5cdc923c82cc2fc89eda3bf",
+   "bytes": 24145720,
+   "tensor_sha256": "ff4f8fa87c54e196e11572df3b22c4ad0c67d751747ed665212387362e16fa3b",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "total_mr-fastest@s1204",
+   "status": "ok",
+   "path": "eval/cache/v2/total_mr-fastest@s1204.bf16.safetensors",
+   "sha256": "d76c3025e05b0f571521ae51f43dffa3eebe1eda1f9c199751012c318898baf0",
+   "bytes": 23224408,
+   "tensor_sha256": "74af6918656a2c52ff8c5ceaad3afea5e944f9637246efaa7d0aec419ec0ab13",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "total_v3-fastest@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total_v3-fastest@s0802.bf16.safetensors",
+   "sha256": "a141a4c457c028196fe80b442baa2d1228b34c12d7b0506e62c3f3e68c9f86c8",
+   "bytes": 24145720,
+   "tensor_sha256": "fa8db585f6cb749e58bb733166c7ff1e44e720f4499e42397423b9e891c1b139",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "total_mr-fast@s0293",
+   "status": "ok",
+   "path": "eval/cache/v2/total_mr-fast@s0293.bf16.safetensors",
+   "sha256": "4626779266892ea36f700936eedd8ad62542d8b31e941bccee240d08dae8cb75",
+   "bytes": 20480088,
+   "tensor_sha256": "a588de92178c5dfa80ddd0cd3827a5ffac282ab7bbdba93206331c413d24eff3",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "total_v1-fast@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total_v1-fast@s0802.bf16.safetensors",
+   "sha256": "941883a0d795750257317051cf98d21302d226adc3dffc3f39c8ecc0e829f218",
+   "bytes": 24145720,
+   "tensor_sha256": "f4d378e06e5653a2e9f84e56922ce866f43c888bf9667c2f47b8f03a6639c5a0",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "total_v3-fast@s0802",
+   "status": "ok",
+   "path": "eval/cache/v2/total_v3-fast@s0802.bf16.safetensors",
+   "sha256": "a85de8986158f7f70ef3844be30b3935badfa3b9a1d45bcc291296ba47331866",
+   "bytes": 24145720,
+   "tensor_sha256": "81285ecfbb6e90905cd76ce949a8aa147456c8b87824ddb98418be6060123d59",
+   "computed_at_commit": "5cdf02695d8cea785936a703475b4ac0f7c0359d"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "total_v3-fast-small@s0802",
+   "status": "not_computable",
+   "reason": "the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition"
+  }
+ ],
+ "inputs": {
+  "sample": {
+   "variant": "total/fast",
+   "n": 1,
+   "items": [
+    {
+     "id": "sample",
+     "image_sha256": "b80b74307dd2fe0da443d3dda3cd7fba83973a105f7db277117c9f5ac0781238"
+    }
+   ]
+  },
+  "gate": {
+   "variant": "total/fast",
+   "n": 2,
+   "items": [
+    {
+     "id": "s0802",
+     "image_sha256": "b44a92728b4278eca77093cbda0c358d55964c693f15fe006f6a6fc9e480fe6c"
+    },
+    {
+     "id": "s0235",
+     "image_sha256": "35e3506c6ecb4b499e2376daf0e4eec5d24839e267b6aeb0f7434b5235fdfca3"
+    }
+   ]
+  },
+  "heldout": {
+   "variant": "total/fast",
+   "n": 1,
+   "items": [
+    {
+     "id": "s0829",
+     "image_sha256": "b4068e51b840a805c78a1d3ea4fc1be8bcee0716b9698b07f8c2bb4e508885d4"
+    }
+   ]
+  },
+  "body_mr-fast@s1204": {
+   "variant": "body_mr/fast",
+   "n": 1,
+   "items": [
+    {
+     "id": "s1204",
+     "image_sha256": "0fe8d6fc6bf0cf0cdff34a088b964820043243af049e7f76e54b1f08ea9fa877"
+    }
+   ]
+  },
+  "total-fastest@s0802": {
+   "variant": "total/fastest",
+   "n": 1,
+   "items": [
+    {
+     "id": "s0802",
+     "image_sha256": "b44a92728b4278eca77093cbda0c358d55964c693f15fe006f6a6fc9e480fe6c"
+    }
+   ]
+  },
+  "total_mr-fastest@s1204": {
+   "variant": "total_mr/fastest",
+   "n": 1,
+   "items": [
+    {
+     "id": "s1204",
+     "image_sha256": "0fe8d6fc6bf0cf0cdff34a088b964820043243af049e7f76e54b1f08ea9fa877"
+    }
+   ]
+  },
+  "total_v3-fastest@s0802": {
+   "variant": "total_v3/fastest",
+   "n": 1,
+   "items": [
+    {
+     "id": "s0802",
+     "image_sha256": "b44a92728b4278eca77093cbda0c358d55964c693f15fe006f6a6fc9e480fe6c"
+    }
+   ]
+  },
+  "total_mr-fast@s0293": {
+   "variant": "total_mr/fast",
+   "n": 1,
+   "items": [
+    {
+     "id": "s0293",
+     "image_sha256": "6db48df0ea359e49567cc0996235905264026b3c160f980a5558e91d04fa1540"
+    }
+   ]
+  },
+  "total_v1-fast@s0802": {
+   "variant": "total_v1/fast",
+   "n": 1,
+   "items": [
+    {
+     "id": "s0802",
+     "image_sha256": "b44a92728b4278eca77093cbda0c358d55964c693f15fe006f6a6fc9e480fe6c"
+    }
+   ]
+  },
+  "total_v3-fast@s0802": {
+   "variant": "total_v3/fast",
+   "n": 1,
+   "items": [
+    {
+     "id": "s0802",
+     "image_sha256": "b44a92728b4278eca77093cbda0c358d55964c693f15fe006f6a6fc9e480fe6c"
+    }
+   ]
+  },
+  "total_v3-fast-small@s0802": {
+   "variant": "total_v3/fast:small",
+   "n": 1,
+   "items": [
+    {
+     "id": "s0802",
+     "image_sha256": "b44a92728b4278eca77093cbda0c358d55964c693f15fe006f6a6fc9e480fe6c"
+    }
+   ]
+  }
+ },
+ "created": "2026-12-15T17:10:40+09:00"
+}

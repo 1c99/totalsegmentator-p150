@@ -1,0 +1,94 @@
+# refs --jobs 4 (2026-12-15, under ~/.ram.lock); total_v3-fast-small bf16 raised, so the run stopped before the manifest
+[rc=0] fp32 body_mr-fast@s1204: n=1 2.7s tensor_sha256=ffc5e44f98d66050
+[rc=0] fp32 sample: n=1 7.7s tensor_sha256=ede834c215da88d4
+[rc=0] fp32 heldout: n=1 7.9s tensor_sha256=8cb33ec0945419ac
+[rc=0] fp32 total-fastest@s0802: n=1 5.2s tensor_sha256=5172359d1961f3c4
+[rc=0] fp32 total_mr-fastest@s1204: n=1 4.8s tensor_sha256=f0b563509fc2492e
+[rc=0] fp32 total_v3-fastest@s0802: n=1 4.7s tensor_sha256=d3cda7c019a5cfa6
+[rc=0] fp32 gate: n=2 14.4s tensor_sha256=938386ff4a513032
+[rc=0] fp32 total_mr-fast@s0293: n=1 4.7s tensor_sha256=7526376ce94cea78
+[rc=0] fp32 total_v3-fast-small@s0802: n=1 6.5s tensor_sha256=6366d24696d08cbb
+[rc=0] fp32 total_v3-fast@s0802: n=1 7.6s tensor_sha256=1d5f40190a421ad5
+[rc=0] fp32 total_v1-fast@s0802: n=1 8.1s tensor_sha256=651148af221d998a
+[rc=0] bf16 body_mr-fast@s1204: n=1 101.6s tensor_sha256=8e79c9e93edd0cef
+[rc=0] bf16 total-fastest@s0802: n=1 215.4s tensor_sha256=ff4f8fa87c54e196
+[rc=0] bf16 total_mr-fastest@s1204: n=1 359.7s tensor_sha256=74af6918656a2c52
+[rc=0] bf16 total_v3-fastest@s0802: n=1 209.7s tensor_sha256=fa8db585f6cb749e
+[rc=0] bf16 heldout: n=1 1065.2s tensor_sha256=397940a780468d9f
+[rc=0] bf16 sample: n=1 1083.2s tensor_sha256=f389b13bd3c5d8e4
+[rc=0] bf16 total_mr-fast@s0293: n=1 949.7s tensor_sha256=a588de92178c5dfa
+[rc=1] tt_totalseg.api.InputError: "avg_pool3d_out_frame" not implemented for 'BFloat16'
+[rc=0] bf16 total_v3-fast@s0802: n=1 1015.0s tensor_sha256=81285ecfbb6e9090
+[rc=0] bf16 total_v1-fast@s0802: n=1 1168.3s tensor_sha256=f4d378e06e5653a2
+[rc=0] bf16 gate: n=2 3049.4s tensor_sha256=677972885f500782
+Traceback (most recent call last):
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 230, in <module>
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ^^^^^^
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 226, in main
+    print(f"  {r['verdict']:12s} {r['key']}: {r['reason']}")
+^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 136, in refs
+    return dict(zip(todo, ex.map(one, todo)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 118, in _parallel
+    def one(rs):
+               ^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 114, in one
+    
+RuntimeError: bf16 total_v3-fast-small@s0802 failed (rc 1); see ~/ports/totalsegmentator-p150/eval/cache/v2/logs/total_v3-fast-small@s0802.bf16.log
+
+# refs --jobs 4 --resume: every computed output kept (sha256 checked), manifest assembled; nothing recomputed
+[kept] fp32 sample: computed at 5cdf02695d8c tensor_sha256=ede834c215da88d4
+[kept] fp32 body_mr-fast@s1204: computed at 5cdf02695d8c tensor_sha256=ffc5e44f98d66050
+[kept] fp32 total-fastest@s0802: computed at 5cdf02695d8c tensor_sha256=5172359d1961f3c4
+[kept] fp32 heldout: computed at 5cdf02695d8c tensor_sha256=8cb33ec0945419ac
+[kept] fp32 total_mr-fastest@s1204: computed at 5cdf02695d8c tensor_sha256=f0b563509fc2492e
+[kept] fp32 total_mr-fast@s0293: computed at 5cdf02695d8c tensor_sha256=7526376ce94cea78
+[kept] fp32 total_v3-fastest@s0802: computed at 5cdf02695d8c tensor_sha256=d3cda7c019a5cfa6
+[kept] fp32 gate: computed at 5cdf02695d8c tensor_sha256=938386ff4a513032
+[kept] bf16 sample: computed at 5cdf02695d8c tensor_sha256=f389b13bd3c5d8e4
+[kept] fp32 total_v1-fast@s0802: computed at 5cdf02695d8c tensor_sha256=651148af221d998a
+[kept] fp32 total_v3-fast@s0802: computed at 5cdf02695d8c tensor_sha256=1d5f40190a421ad5
+[kept] fp32 total_v3-fast-small@s0802: computed at 5cdf02695d8c tensor_sha256=6366d24696d08cbb
+[kept] bf16 heldout: computed at 5cdf02695d8c tensor_sha256=397940a780468d9f
+[kept] bf16 gate: computed at 5cdf02695d8c tensor_sha256=677972885f500782
+[kept] bf16 body_mr-fast@s1204: computed at 5cdf02695d8c tensor_sha256=8e79c9e93edd0cef
+[kept] bf16 total-fastest@s0802: computed at 5cdf02695d8c tensor_sha256=ff4f8fa87c54e196
+[kept] bf16 total_mr-fastest@s1204: computed at 5cdf02695d8c tensor_sha256=74af6918656a2c52
+[kept] bf16 total_v3-fastest@s0802: computed at 5cdf02695d8c tensor_sha256=fa8db585f6cb749e
+[kept] bf16 total_mr-fast@s0293: computed at 5cdf02695d8c tensor_sha256=a588de92178c5dfa
+[kept] bf16 total_v1-fast@s0802: computed at 5cdf02695d8c tensor_sha256=f4d378e06e5653a2
+[kept] bf16 total_v3-fast@s0802: computed at 5cdf02695d8c tensor_sha256=81285ecfbb6e9090
+bf16 total_v3-fast-small@s0802: not computable: the upstream network cannot run after .to(torch.bfloat16) on the CPU: its residual blocks' AvgPool3d skip raises NotImplementedError ('avg_pool3d_out_frame' not implemented for 'BFloat16') in torch 2.11.0+cpu; an emulated bf16 path would change the pre-registered ref_bf16 definition
+wrote eval/v2/reference_manifest.v2.json
+# eval/cache/v2/logs/total_v3-fast-small@s0802.bf16.log (the bf16 failure)
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 94, in ref_one
+    _entry_path(args.split, args.role).write_text(json.dumps(_ref_one(args.role, args.split)) + "\n")
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2.py", line 83, in _ref_one
+    outs = (run or port.reference(ROLES[role]))(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2_port.py", line 135, in <lambda>
+    return lambda s: _run_all(model, s)
+                     ^^^^^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/scripts/cleanroom_v2_port.py", line 121, in _run_all
+    seg = model(item.image, variant=s.variant)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/ports/totalsegmentator-p150/code/tt_totalseg/api.py", line 475, in __call__
+    raise InputError(str(e)) from None
+tt_totalseg.api.InputError: "avg_pool3d_out_frame" not implemented for 'BFloat16'

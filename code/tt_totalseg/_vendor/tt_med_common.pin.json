@@ -1,0 +1,24 @@
+{
+ "package": "tt_med_common",
+ "version": "0.2.0",
+ "source": "tt-med-common",
+ "source_commit": "6b8db3fe0ba3b2a09b17dbc6b26dc25a5310c527",
+ "files": {
+  "__init__.py": "f2130362bc6e9b3f3b5fe2796a93955037648e472a5f4b4734a4391993446e2b",
+  "bench.py": "7c529d8e5495fefce3235d74b707beee0c9e98557eec1a71d851853c006332f2",
+  "device.py": "5db9e7b6eab9684d9d753844d7d0e3ceb6e5c135a4a00bab8885ead5abcce128",
+  "fused_norm.py": "99ee1295a67bdcb345319d331733edf1b35e01ad0bedfda71a44a8c15392212d",
+  "gates.py": "c50ee9940377eeb7c1b7e8048a4cbb63baaa55c4b35180fef36dc0c50fac1887",
+  "gates_v2.py": "d24bfcb7492dcae05cf6509e0253b5e4154e28b76058a631e17f24635ff026cf",
+  "kernels/norm_compute.cpp": "f9ebfb8fb225f4d128c201ca837985e79ba2074584018b4d555d611e6e1d9f4e",
+  "kernels/norm_reader.cpp": "5be53e784786a28300352ba9301ded8c5fd4a52d130acb01aeac1962fae6eb4d",
+  "kernels/norm_writer.cpp": "c1245bfe2d18a2a361df0349a794547b829b485c5471313a103867ded30aad6b",
+  "metrics.py": "0c002a318adb2835feca158e4a9d6c8df8d9e4889ab9a0df55441c5ab18d5810",
+  "norm_split.py": "ac0a00043931720cc043717dd914314be0d8ababe14524f204d6bd5b19fe3a64",
+  "pin.py": "36c244716f327f53df6263a84d8d070df1f7da207c28b0103e99034ec94fc6b6",
+  "refmanifest.py": "4a6bde0f8ff2694866e2bdcca3354aebdd48cc46e823e7a51239a5df1092da7a",
+  "server.py": "53eff60142c84d846dddcb6a20f55e9f275e80c8108e52f4be510409d378c93c",
+  "trace.py": "6d21e553a2102ea489cc4ed0e499011235ecb2132eadc265c0883e148dc88819",
+  "vit.py": "31c66aaf334d147bbabce368482ec86cc7a6ba9d7be97f191a0649452a5f7c9c"
+ }
+}

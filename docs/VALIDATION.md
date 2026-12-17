@@ -1,7 +1,6 @@
 # TotalSegmentator on Tenstorrent p150a: validation
 
-**Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.**
+Accuracy check v2 results, every row with its numbers, and the method in plain words: [ACCURACY.md](ACCURACY.md).
 
-Release v0.1 ships the code, the fp32 CPU reference backend, the HTTP server and the speed measurements of the WAVEFIVE test PC.
-The accuracy gates, the reference outputs they are checked against and the results are not part of this release. They ship together in v0.2.
+Release v0.2 ships the accuracy check v2 evidence (`packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/`) and the reference manifest. The earlier v1 gates, their reference outputs and the goldens are not part of the public release.
 Host tests that need those files are reported as skipped, with the missing path in the reason.

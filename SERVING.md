@@ -1,8 +1,8 @@
 # Serving TotalSegmentator on Blackhole with tt-model-manager
 
-> **Release v0.1.** The frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; they ship with the accuracy results in v0.2. Commands below that compare with them (the smoke
-> test's reference check, the device accuracy tests) need those files.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
+> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
+> with those files (the smoke test's reference check, the device accuracy tests) need them.
 
 
 This repo is the authoring source of the tt-model container package `1c99/totalsegmentator-p150`
@@ -160,13 +160,9 @@ The input limits (`TOTALSEG_MAX_NIFTI_MB`, `TOTALSEG_MAX_INPUT_VOXELS`, `TOTALSE
 
 - On the p150a of the WAVEFIVE test PC (2026-12-10, worker dispatch, fused InstanceNorm kernel): the device tests, all
   20 served variants end to end in both profiles (one subject each), the server in both profiles, and the
-  speed tables (`docs/PERFORMANCE.md`, evidence under `packaging/evidence/p150/wavefive-r7-9700x/`). Their accuracy results ship in v0.2. Trace replay ran (opt-in,
+  speed tables (`docs/PERFORMANCE.md`, evidence under `packaging/evidence/p150/wavefive-r7-9700x/`). Their accuracy check v2 results are in `docs/ACCURACY.md`. Trace replay ran (opt-in,
   no measurable speedup); 2 command queues and Ethernet dispatch have not run on the card (the stock tree does not
   open a p150 with Ethernet dispatch).
-- On ttsim, in `fast`, 9 of the 20 served variants ran end to end on the simulated device, and every architecture
-  family a served variant uses ran at tile level; in `accurate`, the default profile, 6 of 20 ran end to end
-  (`total/fast`, `total_v3/fastest`, `total/fastest`, `total_mr/fast`, `total_mr/fastest`, `body_mr/fast`) and only
-  families F3 and F4 ran at tile level.
 - A variant that is not preloaded downloads its weights on its first request before that request waits for the
   device, so other requests keep running during the download; it then builds its networks on the device under the
   lock. The upstream release download (`brain_aneurysm`) times out after `TOTALSEG_DOWNLOAD_TIMEOUT_S` without data
