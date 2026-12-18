@@ -30,17 +30,14 @@ Third-party code used or followed
 Data
   code/tt_totalseg/samples/totalseg_s0802_ct_3mm.nii.gz is subject s0802 of the TotalSegmentator dataset v2.0.1
   (Zenodo 10047292, https://zenodo.org/records/10047292; Wasserthal et al.), resampled from 1.5 mm to 3 mm and cast
-  to int16, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The .reference.json and .reference.seg.nii.gz
-  next to it are this package's fp32 CPU output on it, and media/ holds renders of the same sample; both carry
-  CC BY 4.0 with the same attribution. Sources, changes and checksums: code/tt_totalseg/samples/README.md and
-  media/ATTRIBUTION.md.
-  eval/upstream/ holds the upstream TotalSegmentator CLI's label maps of subjects s0802 and s0235 of the same dataset
-  v2.0.1 (Zenodo 10047292), CC BY 4.0; the eval/ and packaging/evidence/ JSON files for s0235 and s0829
-  hold numbers measured on those subjects of that dataset, not image data.
-  eval/upstream/s1204_total_mr_default.nii.gz is the upstream CLI's label map of subject s1204 of the
-  TotalSegmentator MRI dataset v3.0.0 (Zenodo 22688334, https://zenodo.org/records/22688334; Wasserthal J.,
-  Akinci D'Antonoli T. et al.), CC BY 4.0. code/tt_totalseg/tests/goldens_families/ lists crops of the same
-  subject (manifest and README only; the crops are not shipped).
+  to int16, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). media/ holds renders of the same sample and of
+  this package's output on it, CC BY 4.0 with the same attribution. Sources, changes and checksums:
+  code/tt_totalseg/samples/README.md and media/ATTRIBUTION.md. The fp32 reference outputs of the sample
+  (.reference.json, .reference.seg.nii.gz) are not in this release.
+  eval/v2/ and packaging/evidence/ (in the GitHub repository only, not in the Hugging Face package) hold checksums
+  and numbers measured on subjects of the same dataset v2.0.1 and of the TotalSegmentator MRI dataset v3.0.0
+  (Zenodo 22688334, https://zenodo.org/records/22688334; Wasserthal J., Akinci D'Antonoli T. et al., CC BY 4.0),
+  not image data.
   The repository holds no patient data beyond these public, de-identified dataset subjects.
 
 Thanks to the Tenstorrent community bundles on the Hugging Face Hub, which the early bring-up learned from.

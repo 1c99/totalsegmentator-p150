@@ -37,6 +37,7 @@ def _random_net(name, cin, ncls, seed=0):
     ("resenc_small", (1, 1, 8, 16, 16), 5),
     ("836_resenc_small", (1, 1, 64, 64, 64), 7),   # 8-feature ResEnc, widths padded to 32 on device
 ])
+@pytest.mark.device
 def test_network_matches_torch(device, name, shape, ncls, profile):
     if profile not in GATES:
         pytest.fail(f"no frozen {profile} gate in test_network_device.gates.json; freeze one from a committed run")

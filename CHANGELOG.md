@@ -6,6 +6,28 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-18
+
+### Fixed
+
+- Container serve profiles: both `fast` and `accurate` (and the base serve env) set `TT_DISPATCH_CORE_TYPE=worker`, as
+  every WAVEFIVE p150a run did. Without it the served package failed to open the p150 (`No core coordinate found at
+  location: (0, 12, ETH, LOGICAL)`).
+- `tt-model.yaml` weights pointer: `1c99/totalsegmentator-weights` never existed. The pointer is now this package's own
+  `code/tt_totalseg/variants/registry.json`, which pins the authors' GitHub release URL and sha256 of every weight zip
+  and checkpoint; serve prefetches that file only. `card.base_model` is removed: no Hub repo holds the upstream model.
+  The weights are still downloaded at run time from the TotalSegmentator GitHub releases and are not redistributed;
+  `brain_aneurysm` (CC-BY-NC-4.0) stays opt-in with `TOTALSEG_ALLOW_NONCOMMERCIAL=1`.
+- Model card `related`: links only packages published on the Hub (rad-dino, nnunet-resenc, midnight).
+- NOTICE: the data section no longer describes the sample reference outputs, `eval/upstream/` or the family goldens,
+  which this release does not ship, and says which files are in the GitHub repository only.
+- Device tests that take the `device` fixture carry the `device` pytest marker, so `-m "not device"` deselects them.
+
+### Changed
+
+- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the WAVEFIVE
+  reference environment and tt-metal `18b718f8` do.
+
 ## [0.2.1] - 2026-12-17
 
 ### Removed

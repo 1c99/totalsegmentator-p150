@@ -87,7 +87,7 @@ Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cl
 - Research use only. `brain_aneurysm` weights are CC-BY-NC-4.0; the server refuses that variant unless the operator sets `TOTALSEG_ALLOW_NONCOMMERCIAL=1`.
 - Input is one 3D NIfTI per request: no DICOM, no 4D series. Images above 512 x 512 x 900 voxels after resampling to the network spacing return 400.
 - 20 of the 45 public variants are served. Organ-cropping specialists, `body/fast`, `body/default`, `vertebrae_pp` and `vertebrae_pp_refined` return 400. No `roi_subset`, test-time augmentation or statistics.
-- On the stock tt-metal tree a p150 does not open with Ethernet dispatch. Set `TT_DISPATCH_CORE_TYPE=worker`.
+- On the stock tt-metal tree a p150 does not open with Ethernet dispatch, so both serve profiles set `TT_DISPATCH_CORE_TYPE=worker`.
 - Batch 1, one chip. The first request for a variant that is not preloaded downloads its weights and builds its device program. 2 command queues have not run.
 
 ## Citation
