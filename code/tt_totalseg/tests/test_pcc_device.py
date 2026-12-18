@@ -108,6 +108,7 @@ def _cases():
 
 
 @pytest.mark.parametrize("sample,tile,profile", _cases())
+@pytest.mark.device
 def test_stage_pcc(device, sample, tile, profile):
     pytest.importorskip("ttnn")
     r = run_case(device, sample, tile, profile)
@@ -116,6 +117,7 @@ def test_stage_pcc(device, sample, tile, profile):
 
 
 @pytest.mark.parametrize("sample,tile,profile", _cases()[:1])
+@pytest.mark.device
 def test_negative_control_fails(device, sample, tile, profile):
     pytest.importorskip("ttnn")
     r = run_case(device, sample, tile, profile, neg_control=True)

@@ -13,14 +13,15 @@ schema: "5.1"
 repo: "1c99/totalsegmentator-p150"
 name: "totalsegmentator-p150"
 
-# TotalSegmentator publishes its weights as zips on its GitHub releases (v1 also on Zenodo), not on the Hub. The app
-# never reads this pointer: it downloads every zip from the upstream release URL that
+# TotalSegmentator publishes its weights as zips on its GitHub releases (v1 also on Zenodo), not on the Hub, and no
+# Hub repo holds them. The app downloads every zip from the authors' GitHub release URL that
 # code/tt_totalseg/variants/registry.json pins, and checks each zip and checkpoint sha256 there. Nothing is re-hosted.
-# Schema 5.1 still requires a Hub weights repo here; no Hub repo holds these weights, so this names the slot only.
-# It must point at a real repo before the package is pushed to the Hub.
+# Schema 5.1 requires a Hub repo here, so the pointer is this package's own copy of that registry: serve prefetches
+# registry.json only (the pinned release URLs and sha256 values, a few KB), never a weight file. No card.base_model:
+# no Hub repo is the upstream model.
 weights:
-  repo: "1c99/totalsegmentator-weights"
-  allow_patterns: ["v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip"]
+  repo: "1c99/totalsegmentator-p150"
+  allow_patterns: ["code/tt_totalseg/variants/registry.json"]
 
 kind: tt-dit-server
 arch: blackhole
@@ -42,7 +43,10 @@ runtime:
   app: "tt_totalseg.server.app:app"
   mesh_shape_env: TT_MESH_SHAPE
   # On top of the kind defaults (fastapi, uvicorn, pydantic>=2, pillow) and the pinned torch. numpy stays < 2 (ttnn).
+  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
+    - "torch==2.11.0"
     - "numpy>=1.24.4,<2"
     - huggingface_hub
     - "nibabel>=5"
@@ -61,14 +65,16 @@ serve:
     TOTALSEG_VARIANT: "total/fast"
     TOTALSEG_PRELOAD: "total/fast"
     TOTALSEG_WARMUP: "1"
+    # The stock tt-metal tree does not open a p150 with Ethernet dispatch; every WAVEFIVE run used worker dispatch.
+    TT_DISPATCH_CORE_TYPE: "worker"
 
 serve_profiles:
   - name: fast
     description: "bf16 activations and conv3d weights, HiFi2 matmuls, bf16 InstanceNorm statistics, fp32 accumulation"
-    env: {TOTALSEG_PROFILE: fast}
+    env: {TOTALSEG_PROFILE: fast, TT_DISPATCH_CORE_TYPE: worker}
   - name: accurate
     description: "bf16 activations and conv3d weights, HiFi4 matmuls, fp32 InstanceNorm statistics, fp32 accumulation"
-    env: {TOTALSEG_PROFILE: accurate}
+    env: {TOTALSEG_PROFILE: accurate, TT_DISPATCH_CORE_TYPE: worker}
 default_profile: accurate
 
 # Run inside the finished image as uid 1000: no device, no weights.
@@ -81,6 +87,7 @@ verify:
   - "from tt_totalseg.tt.profiles import PROFILES, DEFAULT_PROFILE; assert set(PROFILES) == {'fast', 'accurate'} and DEFAULT_PROFILE == 'accurate'"
   - "from tt_totalseg.api import TotalSegmentator; assert TotalSegmentator.DEFAULT_VARIANT == 'total/fast'"
   - "import ttnn; assert hasattr(ttnn, 'DispatchCoreConfig') and hasattr(ttnn.experimental, 'conv3d')"
+  - "import torch; assert torch.__version__ == '2.11.0+cpu', torch.__version__"
 
 card:
   attribution: >-
@@ -179,7 +186,7 @@ card:
     - Research use only. `brain_aneurysm` weights are CC-BY-NC-4.0; the server refuses that variant unless the operator sets `TOTALSEG_ALLOW_NONCOMMERCIAL=1`.
     - Input is one 3D NIfTI per request: no DICOM, no 4D series. Images above 512 x 512 x 900 voxels after resampling to the network spacing return 400.
     - 20 of the 45 public variants are served. Organ-cropping specialists, `body/fast`, `body/default`, `vertebrae_pp` and `vertebrae_pp_refined` return 400. No `roi_subset`, test-time augmentation or statistics.
-    - On the stock tt-metal tree a p150 does not open with Ethernet dispatch. Set `TT_DISPATCH_CORE_TYPE=worker`.
+    - On the stock tt-metal tree a p150 does not open with Ethernet dispatch, so both serve profiles set `TT_DISPATCH_CORE_TYPE=worker`.
     - Batch 1, one chip. The first request for a variant that is not preloaded downloads its weights and builds its device program. 2 command queues have not run.
   licensing: |
     - Weights: TotalSegmentator weights, unmodified, licensed per variant as upstream states them: Apache-2.0 for every served variant except the two below ("openly available for any usage", [TotalSegmentator README](https://github.com/wasserth/TotalSegmentator)), CC-BY-4.0 for the v1 `total_v1` tasks (Zenodo records [6802052](https://zenodo.org/records/6802052), [6802342](https://zenodo.org/records/6802342), [6802358](https://zenodo.org/records/6802358), [6802360](https://zenodo.org/records/6802360), [6802366](https://zenodo.org/records/6802366), [6802452](https://zenodo.org/records/6802452)), CC-BY-NC-4.0 for `brain_aneurysm`. Downloaded at serve time from the authors' [GitHub weight releases](https://github.com/wasserth/TotalSegmentator/releases), not redistributed in this repo, the image or anywhere else; every zip and checkpoint is sha256-checked against `code/tt_totalseg/variants/registry.json`.
@@ -190,14 +197,10 @@ card:
     - Media: renders of the sample CT and this package's output, CC BY 4.0 like the sample; see [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   related: |
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
-    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
-    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
-    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
-    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 histology tile embeddings on the p150.
+    - [1c99/nnunet-resenc-p150](https://huggingface.co/1c99/nnunet-resenc-p150): nnU-Net ResEnc 3D CT and MR segmentation on the p150.
+    - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
   license:
     id: other
     name: "TotalSegmentator weights (per variant)"
     link: "https://github.com/wasserth/TotalSegmentator"
   pipeline_tag: "image-segmentation"
-  base_model:
-    - "1c99/totalsegmentator-weights"

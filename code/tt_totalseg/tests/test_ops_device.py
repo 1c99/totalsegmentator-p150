@@ -31,6 +31,7 @@ def _check(got, ref, pcc_min=PCC_MIN, nrmse_max=NRMSE_MAX):
     (32, 64, (4, 8, 8), (1, 3, 3), (1, 2, 2)),       # anisotropic stride
     (32, 118, (4, 4, 8), (1, 1, 1), (1, 1, 1)),      # seg head
 ])
+@pytest.mark.device
 def test_conv(device, profile, cin, cout, dhw, k, s):
     torch.manual_seed(0)
     x = torch.randn(1, cin, *dhw)
@@ -45,6 +46,7 @@ def test_conv(device, profile, cin, cout, dhw, k, s):
 
 @pytest.mark.parametrize("cin,cout,dhw,s", [(64, 32, (4, 4, 8), (2, 2, 2)), (320, 256, (2, 2, 2), (2, 2, 2)),
                                            (64, 32, (2, 4, 4), (1, 2, 2))])
+@pytest.mark.device
 def test_upsample(device, cin, cout, dhw, s):
     torch.manual_seed(1)
     x = torch.randn(1, cin, *dhw)
@@ -54,6 +56,7 @@ def test_upsample(device, cin, cout, dhw, s):
     _check(ops.to_host(up(ops.to_device(x, device)), cout), ref)
 
 
+@pytest.mark.device
 def test_upsample_layout_is_exact(device):
     """Integer-valued input and one-hot weights: the pixel shuffle must place every value exactly."""
     cin, cout, s = 32, 32, (2, 2, 2)
@@ -72,6 +75,7 @@ def test_upsample_layout_is_exact(device):
 @pytest.mark.parametrize("profile", ["fast", "accurate"])
 @pytest.mark.parametrize("c,dhw,residual,act", [(32, (8, 16, 16), False, True), (320, (7, 7, 8), False, True),
                                                 (64, (4, 8, 8), True, True), (32, (1, 16, 16), False, False)])
+@pytest.mark.device
 def test_instance_norm_act(device, profile, c, dhw, residual, act):
     torch.manual_seed(2)
     x = (torch.randn(1, c, *dhw) * 3 + torch.linspace(-4, 6, c).view(1, c, 1, 1, 1)).bfloat16().float()
@@ -87,12 +91,14 @@ def test_instance_norm_act(device, profile, c, dhw, residual, act):
     _check(ops.to_host(got, c), ref)
 
 
+@pytest.mark.device
 def test_concat(device):
     a, b = torch.randn(1, 32, 4, 4, 8), torch.randn(1, 32, 4, 4, 8)
     got = ops.to_host(ops.concat_channels(ops.to_device(a, device), ops.to_device(b, device)), 64)
     assert torch.equal(got, torch.cat([a, b], 1).bfloat16().float())
 
 
+@pytest.mark.device
 def test_avgpool_projection_as_conv(device):
     """ResEnc skip: AvgPool(s) then 1x1 conv == one conv3d with kernel = stride = s and weight W/prod(s)."""
     torch.manual_seed(3)

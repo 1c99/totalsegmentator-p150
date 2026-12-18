@@ -194,6 +194,7 @@ def test_padding_check_sees_a_layout_bug():
 
 @pytest.mark.skipif(not MANIFEST.exists(), reason="variants worktree not checked out")
 @pytest.mark.parametrize("family,tile,profile", _cases())
+@pytest.mark.device
 def test_family_stage_pcc(device, family, tile, profile):
     r = run_case(device, family, tile, profile)
     assert r["all_pass"], ({k: round(v["pcc"], 6) for k, v in r["stages"].items() if not v["pass"]}, r["tile_argmax_agreement"])
@@ -201,6 +202,7 @@ def test_family_stage_pcc(device, family, tile, profile):
 
 @pytest.mark.skipif(not MANIFEST.exists(), reason="variants worktree not checked out")
 @pytest.mark.parametrize("family,tile,profile", _cases()[:1])
+@pytest.mark.device
 def test_family_negative_control_fails(device, family, tile, profile):
     r = run_case(device, family, tile, profile, neg_control=True)
     assert not r["all_pass"], "a misplaced concat padding layout passed the gates"
