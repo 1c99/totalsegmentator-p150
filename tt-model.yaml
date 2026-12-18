@@ -13,14 +13,20 @@ schema: "5.1"
 repo: "1c99/totalsegmentator-p150"
 name: "totalsegmentator-p150"
 
-# TotalSegmentator publishes its weights as zips on its GitHub releases (v1 also on Zenodo), not on the Hub, and no
-# Hub repo holds them. The app downloads every zip from the authors' GitHub release URL that
+# TotalSegmentator publishes its weights as zips on its GitHub releases (v1 also on Zenodo), not on the Hub, and the
+# authors keep no Hub repo of them. The app downloads every zip from the authors' GitHub release URL that
 # code/tt_totalseg/variants/registry.json pins, and checks each zip and checkpoint sha256 there. Nothing is re-hosted.
 # Schema 5.1 requires a Hub repo here, so the pointer is this package's own copy of that registry: serve prefetches
-# registry.json only (the pinned release URLs and sha256 values, a few KB), never a weight file. No card.base_model:
-# no Hub repo is the upstream model.
+# registry.json only (the pinned release URLs and sha256 values, a few KB), never a weight file. The revision is the
+# Hub commit of the v0.2.2 container push, whose registry.json is byte-identical to code/tt_totalseg/variants/
+# registry.json (sha256 9e63a787...); move it when registry.json changes. No card.base_model: it must name a Hub
+# model, and no Hub repo holds the weights this package serves. A Hub search on 2026-12-18 found only third-party
+# uploads and other model versions (MIC-DKFZ/nnUNet_totalsegmentator-ct is the TotalSegmentator v3 `total` model,
+# not the v2 weights served here), and naming this package would be a self-loop. By this decision the package
+# checker fails its required-field rule on card.base_model, and only on that field.
 weights:
   repo: "1c99/totalsegmentator-p150"
+  revision: "4e4615c813d6aebc1a620a6d26092bb6dae13a3e"
   allow_patterns: ["code/tt_totalseg/variants/registry.json"]
 
 kind: tt-dit-server
@@ -59,6 +65,7 @@ serve:
   hardware: p150
   mesh_device: P150
   env:
+    TT_WEIGHTS_REVISION: "4e4615c813d6aebc1a620a6d26092bb6dae13a3e"
     TT_METAL_VISIBLE_DEVICES: "0"
     HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
     TOTALSEG_BACKEND: "tt"
@@ -176,7 +183,7 @@ card:
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/totalsegmentator-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
     - Network forward on the device, one tile (p50, N=10): 129.8 ms (`fast`), 131.5 ms (`accurate`)
     - Python `model(sample CT)` call (p50, N=10): 958.8 ms (`fast`), 947.9 ms (`accurate`)
@@ -193,9 +200,11 @@ card:
     - Upstream code: none vendored. TotalSegmentator 2.18.0, nnU-Net v2 2.8.1 and dynamic-network-architectures 0.4.4 (all Apache-2.0) are installed from PyPI and called for pre- and post-processing and to build the reference networks. `code/tt_totalseg/variants/v1_convert.py` maps nnU-Net v1 (Apache-2.0) checkpoint keys to nnU-Net v2 names.
     - Port and serving code (`code/`): Apache-2.0.
     - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified.
-    - Samples: `code/tt_totalseg/samples/totalseg_s0802_ct_3mm.nii.gz` is subject s0802 of the TotalSegmentator dataset v2.0.1 ([Zenodo 10047292](https://zenodo.org/records/10047292), CC BY 4.0, Wasserthal et al.), resampled from 1.5 mm to 3 mm and cast to int16; the `.reference.json` and `.reference.seg.nii.gz` next to it are this package's fp32 CPU output for it. Sources and checksums: `code/tt_totalseg/samples/README.md`. The test golden crops `eval/golden_crops/s*.small.npz` (CTs s0802, s0235, s0450) and `eval/golden_crops/F*.small.npz` (CT s0802; MR s1204 of the TotalSegmentator MRI dataset v3.0.0, [Zenodo 22688334](https://zenodo.org/records/22688334), CC BY 4.0, Wasserthal and Akinci D'Antonoli) hold 8 x 8 x 8 crops of preprocessed tiles of those images and of the network's fp32 CPU stage tensors on them. They are derived tensors, so they are not in the image or the public repository, and the host test that reads them skips without them; sources, licences and changes: `README.md` in `code/tt_totalseg/tests/goldens/` and `code/tt_totalseg/tests/goldens_families/`.
+    - Samples: `code/tt_totalseg/samples/totalseg_s0802_ct_3mm.nii.gz` is subject s0802 of the TotalSegmentator dataset v2.0.1 ([Zenodo 10047292](https://zenodo.org/records/10047292), CC BY 4.0, Wasserthal et al.), resampled from 1.5 mm to 3 mm and cast to int16. Sources and checksums: `code/tt_totalseg/samples/README.md`. This package's fp32 CPU output for it (`.reference.json`, `.reference.seg.nii.gz`) and the test golden crops (8 x 8 x 8 crops of preprocessed tiles of CTs s0802, s0235 and s0450 of that dataset and of MR s1204 of the TotalSegmentator MRI dataset v3.0.0, [Zenodo 22688334](https://zenodo.org/records/22688334), CC BY 4.0, Wasserthal and Akinci D'Antonoli, with the network's fp32 CPU stage tensors on them) are derived data kept in the development repository only, not in the image or the public repository; the host tests that read them skip without them.
     - Media: renders of the sample CT and this package's output, CC BY 4.0 like the sample; see [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   related: |
+    - [1c99/gr00t-h-p150](https://huggingface.co/1c99/gr00t-h-p150): GR00T-H-N1.7 surgical vision-language-action policy on the p150.
+    - [1c99/cosmos-h-dreams-p150](https://huggingface.co/1c99/cosmos-h-dreams-p150): Cosmos-H-Dreams surgical world model on the p150.
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
     - [1c99/nnunet-resenc-p150](https://huggingface.co/1c99/nnunet-resenc-p150): nnU-Net ResEnc 3D CT and MR segmentation on the p150.
     - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
