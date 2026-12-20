@@ -60,7 +60,7 @@ def test_device_results_are_named_by_backend_profile_subjects_and_control(ev):
 
 def test_negative_control_mirrors_only_the_last_upsample(ev):
     from tt_totalseg.tests.test_arch import registry_block
-    from tt_totalseg.tt.arch import build_torch
+    from tt_totalseg._vendor.tt_med_common.unet.arch import build_torch
     from tt_totalseg.variants.registry import load_registry
     part = load_registry().models["298:nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres"]
     torch.manual_seed(0)

@@ -8,7 +8,7 @@ import torch.nn.functional as F
 import ttnn
 
 from tt_totalseg.tt import open_device
-from tt_totalseg.tt.compare import metrics
+from tt_totalseg._vendor.tt_med_common.unet.compare import metrics
 
 
 def case(device, cin: int, align: int):

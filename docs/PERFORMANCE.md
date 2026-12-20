@@ -7,7 +7,38 @@ Variant `total/fast` on the shipped sample CT (CT s0802 resampled to 3 mm) unles
 loaded, the device programs are built and one call has run. Untraced unless stated. The evidence records the
 median, min and max of each row; it does not record a p90.
 
-## One tile, fused InstanceNorm kernel (the default)
+## conv3d output blocks from a p150a sweep (tt-med-common 0.4.1, 2026-12-19)
+
+The engine picks each conv3d's output block (T x H x W voxels per matmul) from a sweep of every conv of task 297 on the p150a (`tools/conv3d_sweep.py` in tt-med-common) instead of a fixed 64-voxel block. Channel blocks, and so the reduction order, are unchanged; the sha256 of every device output of both profiles is unchanged on the p150a (recorded on the change before its commit; the records are not in this release). Device tile I/O. CPU jobs of other sessions ran beside these runs (`speed/conv3d_blocks/card_run.log`), so the host-bound times move by more than the device saving between runs; the device rows are the comparison.
+
+| measurement | fast | accurate | unit |
+| --- | --- | --- | --- |
+| Network forward on the device, 64-voxel blocks, A/B run (p50, N=10) | 129.8 | 131.5 | ms |
+| Network forward on the device, swept blocks, same A/B run (p50, N=10) | 100.2 | 102.4 | ms |
+| Network forward on the device, committed tree (p50, N=10) | 100.3 | 102.6 | ms |
+| Python `model(sample CT)`, committed tree (p50, N=10) | 869.1 | 840.2 | ms |
+| Served `POST /predict`, client wall, committed tree (p50, N=10) | 916.2 | 855.6 | ms |
+
+Source: [`speed/conv3d_blocks/ab/ts.new.accurate.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/ab/ts.new.accurate.json), [`speed/conv3d_blocks/ab/ts.new.fast.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/ab/ts.new.fast.json), [`speed/conv3d_blocks/ab/ts.old.accurate.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/ab/ts.old.accurate.json), [`speed/conv3d_blocks/ab/ts.old.fast.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/ab/ts.old.fast.json), [`speed/conv3d_blocks/served_accurate_fused1_tileio_device.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/served_accurate_fused1_tileio_device.json), [`speed/conv3d_blocks/served_fast_fused1_tileio_device.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/served_fast_fused1_tileio_device.json), [`speed/conv3d_blocks/warm_total_fast_accurate_fused1_tileio_device.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/warm_total_fast_accurate_fused1_tileio_device.json), [`speed/conv3d_blocks/warm_total_fast_fast_fused1_tileio_device.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/warm_total_fast_fast_fused1_tileio_device.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
+
+## Tile I/O on the device (the default since 2026-12-19)
+
+Each tile is uploaded at its real channel count and padded and permuted to the engine layout on the device, and the logits are permuted back on the device and only the real channels are read (`TT_TOTALSEG_TILE_IO=device`, the engine's `tile_io`; `host` keeps the old path). The logits and label maps equal the host path's bit for bit. Host path and device path ran back to back in one session, with 64-voxel conv3d blocks; CPU jobs of other sessions ran beside them (`speed/tile_io/card_run.log`), so the host-side times of both paths are above the 2026-12-10 ones below.
+
+| measurement | fast | accurate | unit |
+| --- | --- | --- | --- |
+| Network forward on the device, host tile I/O (p50, N=10) | 129.8 | 131.6 | ms |
+| Network forward on the device, device tile I/O (p50, N=10) | 130.0 | 131.7 | ms |
+| Tile call with upload and fp32 logits read-back, host tile I/O (p50, N=10) | 673.6 | 701.6 | ms |
+| Tile call with upload and fp32 logits read-back, device tile I/O (p50, N=10) | 420.5 | 370.8 | ms |
+| Python `model(sample CT)`, host tile I/O (p50, N=10) | 1121.7 | 1212.8 | ms |
+| Python `model(sample CT)`, device tile I/O (p50, N=10) | 845.0 | 874.8 | ms |
+| Served `POST /predict`, client wall, host tile I/O (p50, N=10) | 1236.1 | 1191.2 | ms |
+| Served `POST /predict`, client wall, device tile I/O (p50, N=10) | 897.4 | 922.8 | ms |
+
+Source: [`speed/tile_io/served_accurate_fused1_tileio_device.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/tile_io/served_accurate_fused1_tileio_device.json), [`speed/tile_io/served_accurate_fused1_tileio_host.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/tile_io/served_accurate_fused1_tileio_host.json), [`speed/tile_io/served_fast_fused1_tileio_device.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/tile_io/served_fast_fused1_tileio_device.json), [`speed/tile_io/served_fast_fused1_tileio_host.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/tile_io/served_fast_fused1_tileio_host.json), [`speed/tile_io/warm_total_fast_accurate_fused1_tileio_device.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/tile_io/warm_total_fast_accurate_fused1_tileio_device.json), [`speed/tile_io/warm_total_fast_accurate_fused1_tileio_host.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/tile_io/warm_total_fast_accurate_fused1_tileio_host.json), [`speed/tile_io/warm_total_fast_fast_fused1_tileio_device.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/tile_io/warm_total_fast_fast_fused1_tileio_device.json), [`speed/tile_io/warm_total_fast_fast_fused1_tileio_host.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/tile_io/warm_total_fast_fast_fused1_tileio_host.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
+
+## One tile, fused InstanceNorm kernel, host tile I/O, 64-voxel blocks (2026-12-10)
 
 | measurement | fast | accurate | unit |
 | --- | --- | --- | --- |
@@ -18,7 +49,7 @@ median, min and max of each row; it does not record a p90.
 
 Source: [`speed/warm_total_fast_accurate_fused1.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/warm_total_fast_accurate_fused1.json), [`speed/warm_total_fast_fast_fused1.json`](../packaging/evidence/p150/wavefive-r7-9700x/speed/warm_total_fast_fast_fused1.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-## Whole call on the sample CT
+## Whole call on the sample CT, host tile I/O, 64-voxel blocks (2026-12-10)
 
 | measurement | fast | accurate | unit |
 | --- | --- | --- | --- |

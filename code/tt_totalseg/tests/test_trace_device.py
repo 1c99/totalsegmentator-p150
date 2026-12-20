@@ -1,4 +1,4 @@
-"""Traced tile forward (tt/trace.py) == untraced, bit for bit, on the device: random-weight nets of each architecture
+"""Traced tile forward (tt_med_common.unet.trace, vendored) == untraced, bit for bit, on the device: random-weight nets of each architecture
 family at reduced shapes in both profiles and both norm paths, one live trace switching between two networks, and a
 replay whose input copy is skipped (must differ: the check can fail). Run with TT_METAL_TRACE_ALLOC_TRACKING=1 so
 tt-metal also fails any buffer allocated while a trace is live that survives to a replay."""
@@ -11,7 +11,7 @@ ttnn = pytest.importorskip("ttnn")
 pytestmark = pytest.mark.device
 
 from tt_totalseg.tests.test_network_device import _random_net
-from tt_totalseg.tt import trace
+from tt_totalseg._vendor.tt_med_common.unet import trace
 from tt_totalseg.tt.network import TtUNet
 from tt_totalseg.tt.profiles import PROFILES
 

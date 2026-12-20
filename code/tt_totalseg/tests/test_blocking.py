@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from tt_totalseg.tt.arch import UnsupportedArchitecture
-from tt_totalseg.tt.blocking import ALIGN, MAX_WEIGHT_TILES, conv3d_blocking
+from tt_totalseg._vendor.tt_med_common.unet.arch import UnsupportedArchitecture
+from tt_totalseg._vendor.tt_med_common.unet.blocking import ALIGN, MAX_WEIGHT_TILES, conv3d_blocking
 
 
 def _weight_tiles(cin_b, cout_b, kernel):

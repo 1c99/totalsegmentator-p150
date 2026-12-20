@@ -23,7 +23,7 @@ name: "totalsegmentator-p150"
 # model, and no Hub repo holds the weights this package serves. A Hub search on 2026-12-18 found only third-party
 # uploads and other model versions (MIC-DKFZ/nnUNet_totalsegmentator-ct is the TotalSegmentator v3 `total` model,
 # not the v2 weights served here), and naming this package would be a self-loop. By this decision the package
-# checker fails its required-field rule on card.base_model, and only on that field.
+# checker fails its required-field rule on card.base_model, and only on that field (docs/MODEL_CARD.md).
 weights:
   repo: "1c99/totalsegmentator-p150"
   revision: "4e4615c813d6aebc1a620a6d26092bb6dae13a3e"
@@ -185,9 +185,9 @@ card:
 
     Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/totalsegmentator-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
-    - Network forward on the device, one tile (p50, N=10): 129.8 ms (`fast`), 131.5 ms (`accurate`)
-    - Python `model(sample CT)` call (p50, N=10): 958.8 ms (`fast`), 947.9 ms (`accurate`)
-    - Served `POST /predict`, sample CT, client wall (p50, N=10): 977.7 ms (`fast`), 983.1 ms (`accurate`)
+    - Network forward on the device, one tile (p50, N=10): 100.3 ms (`fast`), 102.6 ms (`accurate`)
+    - Python `model(sample CT)` call (p50, N=10): 869.1 ms (`fast`), 840.2 ms (`accurate`)
+    - Served `POST /predict`, sample CT, client wall (p50, N=10): 916.2 ms (`fast`), 855.6 ms (`accurate`)
   limitations: |
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - Research use only. `brain_aneurysm` weights are CC-BY-NC-4.0; the server refuses that variant unless the operator sets `TOTALSEG_ALLOW_NONCOMMERCIAL=1`.
@@ -208,6 +208,7 @@ card:
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
     - [1c99/nnunet-resenc-p150](https://huggingface.co/1c99/nnunet-resenc-p150): nnU-Net ResEnc 3D CT and MR segmentation on the p150.
     - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
+    - [1c99/fast-foundationstereo-p150](https://huggingface.co/1c99/fast-foundationstereo-p150): C-Fast-FoundationStereo stereo disparity network on the p150.
   license:
     id: other
     name: "TotalSegmentator weights (per variant)"

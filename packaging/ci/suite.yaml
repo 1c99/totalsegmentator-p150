@@ -53,11 +53,11 @@ bench:
     argv: ["python", "tools/p150_warm_bench.py", "--profile", "accurate", "--out", "{out}"]
     env: {TT_TOTALSEG_FUSED_NORM: "1"}
     metrics:
-      - {name: model_call_median, path: [volume, untraced, timing_ms, call, median_ms], unit: ms, better: lower, n: 10,
-         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/warm_total_fast_accurate_fused1.json}
+      - {name: model_call_median, path: [volume, device_io, timing_ms, call, median_ms], unit: ms, better: lower, n: 10,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/warm_total_fast_accurate_fused1_tileio_device.json}
   - run: fast
     argv: ["python", "tools/p150_warm_bench.py", "--profile", "fast", "--out", "{out}"]
     env: {TT_TOTALSEG_FUSED_NORM: "1"}
     metrics:
-      - {name: model_call_median, path: [volume, untraced, timing_ms, call, median_ms], unit: ms, better: lower, n: 10,
-         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/warm_total_fast_fast_fused1.json}
+      - {name: model_call_median, path: [volume, device_io, timing_ms, call, median_ms], unit: ms, better: lower, n: 10,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/warm_total_fast_fast_fused1_tileio_device.json}

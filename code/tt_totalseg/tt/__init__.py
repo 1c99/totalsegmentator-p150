@@ -93,8 +93,8 @@ def close_device(force: bool = False) -> None:
         return
     import sys
     import ttnn
-    if "tt_totalseg.tt.trace" in sys.modules:
-        sys.modules["tt_totalseg.tt.trace"].release()
+    if "tt_totalseg._vendor.tt_med_common.unet.trace" in sys.modules:
+        sys.modules["tt_totalseg._vendor.tt_med_common.unet.trace"].release()
     dev, _DEVICE, _REFS = _DEVICE, None, 0
     ttnn.close_device(dev)
 

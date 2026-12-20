@@ -21,11 +21,11 @@ TotalSegmentator CT and MR anatomy segmentation running on one Tenstorrent Black
 
 | measurement | fast | accurate | unit |
 | --- | --- | --- | --- |
-| Network forward on the device, one tile (p50, N=10) | 129.8 | 131.5 | ms |
-| Python `model(sample CT)` call (p50, N=10) | 958.8 | 947.9 | ms |
-| Served `POST /predict`, sample CT, client wall (p50, N=10) | 977.7 | 983.1 | ms |
+| Network forward on the device, one tile (p50, N=10) | 100.3 | 102.6 | ms |
+| Python `model(sample CT)` call (p50, N=10) | 869.1 | 840.2 | ms |
+| Served `POST /predict`, sample CT, client wall (p50, N=10) | 916.2 | 855.6 | ms |
 
-Source: [`speed/served_accurate_fused1.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/served_accurate_fused1.json), [`speed/served_fast_fused1.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/served_fast_fused1.json), [`speed/warm_total_fast_accurate_fused1.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/warm_total_fast_accurate_fused1.json), [`speed/warm_total_fast_fast_fused1.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/warm_total_fast_fast_fused1.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
+Source: [`speed/conv3d_blocks/served_accurate_fused1_tileio_device.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/served_accurate_fused1_tileio_device.json), [`speed/conv3d_blocks/served_fast_fused1_tileio_device.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/served_fast_fused1_tileio_device.json), [`speed/conv3d_blocks/warm_total_fast_accurate_fused1_tileio_device.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/warm_total_fast_accurate_fused1_tileio_device.json), [`speed/conv3d_blocks/warm_total_fast_fast_fused1_tileio_device.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/warm_total_fast_fast_fused1_tileio_device.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
 Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
@@ -122,6 +122,8 @@ Radiology: Artificial Intelligence (2023).
   `python code/scripts/fetch_variant_weights.py --ids 297` downloads, checks and unpacks the zips into
   `$TT_TOTALSEG_DATA/weights` (default `~/.cache/tt_totalseg/weights`); point `TOTALSEG_WEIGHTS_DIR` there to run
   without downloading.
+- **Model card.** The Hugging Face card leaves `base_model` unset: no Hugging Face repo holds the weights this
+  package serves, and naming this package would be a self-loop. See [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
 - **Code licence.** The code in this repository is Apache-2.0 ([LICENSE](LICENSE)); third-party attributions are
   in [NOTICE](NOTICE).
 - **Data.** The sample CT, its reference output and the renders in `media/` are from the TotalSegmentator dataset

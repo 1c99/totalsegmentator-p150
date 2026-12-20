@@ -1,10 +1,10 @@
-"""Row split of the fused InstanceNorm (tt/norm_split.py): pure Python, host only.
+"""Row split of the fused InstanceNorm (tt_med_common/norm_split.py, vendored): pure Python, host only.
 
 Pins how many cores each case uses and the per-part valid-row counts behind the root core's merge weights
 w_k = n_k / R, which the device tests only check through the output."""
 import pytest
 
-from tt_totalseg.tt.norm_split import MAX_PARTS, part_rows, split_rows
+from tt_totalseg._vendor.tt_med_common.norm_split import MAX_PARTS, part_rows, split_rows
 
 GRID = 120  # 12 x 10: compute_with_storage_grid_size() on ttsim (eval/logs/sim/fused_norm/grid_probe.log)
 

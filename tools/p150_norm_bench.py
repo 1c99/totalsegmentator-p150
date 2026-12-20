@@ -50,8 +50,8 @@ def main():
     import torch.nn.functional as F
     import ttnn
     from tt_totalseg.tt import build, device_info, load_297_block_and_weights, open_device
-    from tt_totalseg.tt import ops
-    from tt_totalseg.tt.compare import metrics
+    from tt_totalseg._vendor.tt_med_common.unet import ops
+    from tt_totalseg._vendor.tt_med_common.unet.compare import metrics
 
     block, sd = load_297_block_and_weights()
     net = build(block, sd, a.profile)

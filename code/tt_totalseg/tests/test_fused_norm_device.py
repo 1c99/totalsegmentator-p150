@@ -1,4 +1,4 @@
-"""The fused InstanceNorm generic_op (tt/fused_norm.py + tt/kernels/norm_*.cpp) against torch fp32 on ttsim.
+"""The fused InstanceNorm generic_op (tt_med_common/fused_norm.py + kernels/norm_*.cpp, vendored) against torch fp32 on ttsim.
 
 Gate (frozen at first green): finite, PCC >= 0.9999, NRMSE <= 0.005, max abs error <= max|ref| / 128 (two bf16
 half-ulps of the largest output). Negative controls run the same gate on a wrong eps and on a kernel built with the
@@ -13,9 +13,9 @@ import torch.nn.functional as F
 
 ttnn = pytest.importorskip("ttnn")
 
-from tt_totalseg.tt import ops
-from tt_totalseg.tt.compare import metrics
-from tt_totalseg.tt.fused_norm import fused_instance_norm, split_rows
+from tt_totalseg._vendor.tt_med_common.unet import ops
+from tt_totalseg._vendor.tt_med_common.unet.compare import metrics
+from tt_totalseg._vendor.tt_med_common.fused_norm import fused_instance_norm, split_rows
 from tt_totalseg.tt.profiles import PROFILES
 
 pytestmark = pytest.mark.device

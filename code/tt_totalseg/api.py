@@ -409,16 +409,17 @@ class TotalSegmentator:
     def _forward_factory(self, part):
         if self.backend == "cpu_fp32":
             return None
-        from tt_totalseg.tt.network import TtUNet
+        from tt_totalseg.tt.network import TtUNet, tile_io
         block = {"network_class_name": part.network_class_name, "arch_kwargs": part.arch_kwargs,
                  "_kw_requires_import": list(part.arch_kwargs_req_import)}
+        io = tile_io()
 
         def factory(net):
             tt_net = TtUNet.from_block(block, net.state_dict(), self._device, self.profile)
 
             def forward(x):
-                return tt_net(x.float())
-            forward.net = tt_net
+                return tt_net.tile_forward(x.float(), io)
+            forward.net, forward.tile_io = tt_net, io
             return forward
         return factory
 

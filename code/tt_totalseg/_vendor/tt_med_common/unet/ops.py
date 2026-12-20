@@ -1,7 +1,7 @@
 """TTNN building blocks for nnU-Net, channels-last [N, D, H, W, C] bf16 row-major in DRAM between ops.
 
 Each class prepares its weights once at construction and runs one network op when called. The numeric
-contract for the ops TTNN lacks is code/tt_totalseg/reference/decompositions.py:
+contract for the ops TTNN lacks is the ports' reference/decompositions.py:
 - Conv: ttnn.experimental.conv3d. 2D nets run as 3D with D=1 and kernel 1 along D.
 - Upsample (ConvTranspose with kernel == stride): 1x1x1 conv3d to prod(stride)*Cout, then a 3D pixel
   shuffle as one rank-6 permute (spec: convtranspose3d_k2s2_via_conv1x1 / pixel_shuffle3d_ndhwc;
@@ -12,7 +12,7 @@ contract for the ops TTNN lacks is code/tt_totalseg/reference/decompositions.py:
   values, each a column reduction over the D*H*W rows. Statistics and the affine run in the profile's norm_dtype
   (fp32 on accurate, bf16 on fast). Optional residual add before the LeakyReLU (ResidualEncoderUNet BasicBlockD).
   With profile.fused_norm the whole norm -> affine -> residual -> LeakyReLU tail is one generic_op
-  (tt/fused_norm.py); norm_dtype is then only the L1 format of gamma, beta and the per-channel scale and shift.
+  (tt_med_common/fused_norm.py); norm_dtype is then only the L1 format of gamma, beta and the per-channel scale and shift.
   The kernel always runs HiFi4 with fp32 DEST, so the profile's norm_fidelity and fp32_dest_acc do not apply.
 - AvgPool(stride) + 1x1 projection (ResEnc skip) folds into one conv3d with kernel = stride = s and
   weight W / prod(s) at every tap.
@@ -23,10 +23,10 @@ import torch
 import torch.nn.functional as F
 import ttnn
 
-from tt_totalseg.tt.blocking import ALIGN, conv3d_blocking
-from tt_totalseg.tt.fused_norm import fused_instance_norm
-from tt_totalseg.tt.layout import ncdhw_to_ndhwc_bf16, ndhwc_to_ncdhw_fp32
-from tt_totalseg.tt.profiles import Profile
+from .blocking import ALIGN, conv3d_blocking
+from ..fused_norm import fused_instance_norm
+from .layout import ncdhw_to_ndhwc_bf16, ndhwc_to_ncdhw_fp32
+from .profiles import Profile
 
 Vec3 = Tuple[int, int, int]
 DTYPES = {"bfloat16": ttnn.bfloat16, "float32": ttnn.float32}

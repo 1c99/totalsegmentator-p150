@@ -33,7 +33,7 @@ import torch
 from tt_totalseg import config
 from tt_totalseg.tests.test_arch import registry_block
 from tt_totalseg.tests.test_pcc_device import GATES_PATH, _crop
-from tt_totalseg.tt.compare import metrics
+from tt_totalseg._vendor.tt_med_common.unet.compare import metrics
 
 VARIANTS = Path(os.environ.get("TT_VARIANTS_ROOT", config.PORT_ROOT))
 REGISTRY = VARIANTS / "code" / "tt_totalseg" / "variants" / "registry.json"
@@ -89,7 +89,7 @@ def negative_control(family: str, state_dict: dict) -> dict:
 
 @contextmanager
 def concat_packed_as_one_segment():
-    from tt_totalseg.tt import arch
+    from tt_totalseg._vendor.tt_med_common.unet import arch
     orig = arch._front_packed
     arch._front_packed = lambda real, padded, segments: orig(real, padded, 1)
     try:
@@ -112,7 +112,7 @@ def reference_and_input(fam: dict, tile: str, torch_net):
 
 
 def run_case(device, family: str, tile: str, profile: str, neg_control: bool = False) -> dict:
-    from tt_totalseg.tt.arch import load_torch
+    from tt_totalseg._vendor.tt_med_common.unet.arch import load_torch
     from tt_totalseg.tt.network import TtUNet
     fam, block, sd = load_family(family)
     x, ref = reference_and_input(fam, tile, load_torch(block, sd))
@@ -162,7 +162,7 @@ def _cases():
 
 def check_padding_on_real_weights():
     from tt_totalseg.reference.model import forward_with_stages
-    from tt_totalseg.tt.arch import load_torch, pad_channels
+    from tt_totalseg._vendor.tt_med_common.unet.arch import load_torch, pad_channels
     fam = json.loads(MANIFEST.read_text())["families"]["F4"]
     ckpt = json.loads(REGISTRY.read_text())["models"][fam["model"]]["weights"]["checkpoints"][str(fam["fold"])]
     if not (config.WEIGHTS_DIR / ckpt["path"]).is_file():

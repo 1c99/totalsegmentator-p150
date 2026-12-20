@@ -10,8 +10,8 @@ import torch
 ttnn = pytest.importorskip("ttnn")
 
 from tt_totalseg.reference.model import forward_with_stages
-from tt_totalseg.tt.arch import build_torch
-from tt_totalseg.tt.compare import metrics
+from tt_totalseg._vendor.tt_med_common.unet.arch import build_torch
+from tt_totalseg._vendor.tt_med_common.unet.compare import metrics
 from tt_totalseg.tt.network import TtUNet
 
 BLOCKS = Path(__file__).parent / "arch_blocks"

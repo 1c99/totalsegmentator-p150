@@ -23,7 +23,7 @@ import ttnn
 
 from tt_totalseg import config
 from tt_totalseg.tt import build, load_297_block_and_weights, open_device
-from tt_totalseg.tt import ops
+from tt_totalseg._vendor.tt_med_common.unet import ops
 from tt_totalseg.tt.profiles import PROFILES
 
 

@@ -1,10 +1,10 @@
 {
  "schema": "tt-medical-build-info/1",
  "bundle": "totalsegmentator-p150",
- "recorded_at": "2026-12-18T11:25:01Z",
+ "recorded_at": "2026-12-19T06:42:39Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
- "code_sha256": "3cf23243f5f6f063241219c0caeeec73cc6149d019bfb818c06ed535ae1ebb29",
+ "code_sha256": "551b57fe10497d9142ec48ef730022dca48d041352e3c2d2f5598279d99da0d9",
  "tt_metal": {
   "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
   "describe": "v0.81.0-rc1",

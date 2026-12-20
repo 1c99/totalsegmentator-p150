@@ -1,4 +1,4 @@
-"""Op-level checks of tt/ops.py against torch on ttsim (or hardware). Random weights and inputs at small
+"""Op-level checks of the engine's ops (tt_med_common.unet.ops, vendored) against torch on ttsim (or hardware). Random weights and inputs at small
 shapes that hit every code path the 3D/2D nnU-Net engine uses."""
 import pytest
 import torch
@@ -6,8 +6,8 @@ import torch.nn.functional as F
 
 ttnn = pytest.importorskip("ttnn")
 
-from tt_totalseg.tt import ops
-from tt_totalseg.tt.compare import metrics
+from tt_totalseg._vendor.tt_med_common.unet import ops
+from tt_totalseg._vendor.tt_med_common.unet.compare import metrics
 from tt_totalseg.tt.profiles import PROFILES
 
 PCC_MIN = 0.999

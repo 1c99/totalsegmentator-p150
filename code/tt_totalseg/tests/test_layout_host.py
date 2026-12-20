@@ -1,11 +1,11 @@
-"""tt/layout.py: tile in (fp32 NCDHW -> bf16 NDHWC, channels zero-padded) and logits out (bf16 NDHWC -> fp32 NCDHW),
+"""tt_med_common.unet.layout (vendored): tile in (fp32 NCDHW -> bf16 NDHWC, channels zero-padded) and logits out (bf16 NDHWC -> fp32 NCDHW),
 each one converting copy, equal to the permute-pad and float-slice-permute chains they replace."""
 import pytest
 import torch
 
 import torch.nn.functional as F
 
-from tt_totalseg.tt.layout import ncdhw_to_ndhwc_bf16, ndhwc_to_ncdhw_fp32
+from tt_totalseg._vendor.tt_med_common.unet.layout import ncdhw_to_ndhwc_bf16, ndhwc_to_ncdhw_fp32
 
 
 @pytest.mark.parametrize("ndim, shape", [(3, (1, 5, 6, 7, 64)), (2, (1, 1, 6, 7, 32))])

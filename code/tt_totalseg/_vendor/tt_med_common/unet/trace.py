@@ -21,18 +21,16 @@ from typing import Optional
 import torch
 import ttnn
 
-from tt_totalseg.tt import ops
+from . import ops
 
-TRACE_ENV = "TT_TOTALSEG_TRACE"
-
-
-def enabled() -> bool:
-    """$TT_TOTALSEG_TRACE: 1 traces the tile forward, 0 (default) runs every tile op by op. Off by default: on the p150a
-    the op-by-op host dispatch already overlaps the device forward, so replay saved no measurable time
-    (packaging/evidence/p150/wavefive-r7-9700x/speed/warm_*.json), and the end-to-end gates ran op by op."""
-    v = os.environ.get(TRACE_ENV, "0").strip().lower()
+def enabled(env: Optional[str]) -> bool:
+    """$<env>: 1 traces the tile forward, 0 (default, and always when env is None) runs every tile op by op. Off by
+    default: on the p150a the op-by-op host dispatch already overlaps the device forward, so replay saved no
+    measurable time (totalsegmentator-p150 packaging/evidence/p150/wavefive-r7-9700x/speed/warm_*.json), and the
+    end-to-end gates ran op by op."""
+    v = os.environ.get(env, "0").strip().lower() if env else "0"
     if v not in ("0", "1"):
-        raise ValueError(f"{TRACE_ENV}={v!r}; expected 1 or 0")
+        raise ValueError(f"{env}={v!r}; expected 1 or 0")
     return v == "1"
 
 

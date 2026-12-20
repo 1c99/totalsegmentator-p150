@@ -1,4 +1,4 @@
-"""tt/trace.py capture against a fake ttnn module: a forward that raises inside the capture still ends the capture,
+"""The engine's trace capture (tt_med_common.unet.trace, vendored) against a fake ttnn module: a forward that raises inside the capture still ends the capture,
 releases the trace and the captured input, and the tile and every later tile run untraced. No device."""
 import importlib
 import sys
@@ -7,6 +7,8 @@ import warnings
 
 import pytest
 import torch
+
+ENGINE = "tt_totalseg._vendor.tt_med_common."
 
 
 class FakeTtnn(types.ModuleType):
@@ -70,14 +72,19 @@ class FakeNet:
 def trace(monkeypatch):
     fake = FakeTtnn()
     monkeypatch.setitem(sys.modules, "ttnn", fake)
-    before = {k for k in sys.modules if k.startswith("tt_totalseg.tt.")}
-    mod = importlib.import_module("tt_totalseg.tt.trace")
+    unet = importlib.import_module(f"{ENGINE}unet")
+    for m in ("trace", "ops"):   # fresh modules bound to the fake ttnn; trace's state is module-global
+        monkeypatch.delitem(sys.modules, f"{ENGINE}unet.{m}", raising=False)
+        monkeypatch.delattr(unet, m, raising=False)
+    before = {k for k in sys.modules if k.startswith(ENGINE)}
+    mod = importlib.import_module(f"{ENGINE}unet.trace")
     mod.ttnn = fake
     yield mod, fake
-    for k in [k for k in sys.modules if k.startswith("tt_totalseg.tt.") and k not in before]:
+    for k in [k for k in sys.modules if k.startswith(ENGINE) and k not in before]:
         sys.modules.pop(k)
-        if hasattr(sys.modules["tt_totalseg.tt"], k.rsplit(".", 1)[1]):
-            delattr(sys.modules["tt_totalseg.tt"], k.rsplit(".", 1)[1])
+        parent, name = k.rsplit(".", 1)
+        if parent in sys.modules and hasattr(sys.modules[parent], name):
+            delattr(sys.modules[parent], name)
 
 
 X = torch.zeros(1, 1, 1, 2, 2)

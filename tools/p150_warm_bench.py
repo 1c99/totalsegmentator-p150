@@ -2,15 +2,19 @@
 """Warm per-tile and per-volume times of one variant in one process, untraced and traced, with a host breakdown.
 
     TT_TOTALSEG_FUSED_NORM=1 python tools/p150_warm_bench.py --profile accurate --out warm.json [--variant V] [--input X]
+        [--tile-io host|device]
 
-The norm path follows $TT_TOTALSEG_FUSED_NORM (tt/profiles.py), so one process measures one (profile, norm path);
-inside it every network runs untraced, then traced (tt/trace.py). All times are warm: the model is loaded, the device
-programs are compiled and, for the traced rows, the trace is captured before the first timed call.
+The norm path follows $TT_TOTALSEG_FUSED_NORM (tt/profiles.py), so one process measures one (profile, norm path).
+With --tile-io host (sets $TT_TOTALSEG_TILE_IO) every network runs untraced, then traced (tt_med_common.unet.trace);
+with --tile-io device (the default) it runs through the engine's tile_io (`device_io`), and the tile row also records
+whether its logits equal the host path's untraced logits bit for bit. All times are warm: the model is loaded, the
+device programs are compiled and, for the traced rows, the trace is captured before the first timed call.
 
 tile: `call` is TtUNet(x) on a random tile of the patch size, host fp32 in and out. `device` is the device time of one
 forward alone (untraced: the ops dispatched on a tile already in DRAM, then a device sync; traced: execute_trace and
 a sync). `to_host` reads the logits back and converts them to fp32 NCDHW; `to_host_read` is the device-to-host read
-alone (ttnn.from_device) and `to_host_to_torch` the ttnn-to-torch step of that host tensor.
+alone (ttnn.from_device) and `to_host_to_torch` the ttnn-to-torch step of that host tensor. For `device_io`,
+`to_host` is tile_io.download (device permute, channel slice, read, fp32).
 
 volume: `model(input)` stage times (api timing_ms) plus a split of the part stage: `preprocess` (nnU-Net
 preprocessing), `tile_in` (host tile to bf16 NDHWC), `device_wait` (sync before the read-back), `tile_out` (read-back
@@ -22,6 +26,7 @@ sliding window minus the network calls: tiling, Gaussian weighting, fp16 accumul
 import argparse
 import hashlib
 import json
+import os
 import statistics
 import sys
 import time
@@ -64,7 +69,7 @@ class Timers:
 
 def tile_bench(net, x, iters, traced):
     import ttnn
-    from tt_totalseg.tt import ops, trace
+    from tt_totalseg._vendor.tt_med_common.unet import ops, trace
     net.traced = traced
     for _ in range(2):
         net(x)
@@ -107,6 +112,37 @@ def tile_bench(net, x, iters, traced):
             "logits_sha256": hashlib.sha256(out.numpy().tobytes()).hexdigest()}
 
 
+def tile_bench_device_io(net, x, iters):
+    import torch
+    import ttnn
+    from tt_totalseg._vendor.tt_med_common.unet import tile_io
+    for _ in range(2):
+        net.tile_forward(x, "device")
+    call = []
+    for _ in range(iters):
+        t0 = time.perf_counter()
+        out = net.tile_forward(x, "device")
+        call.append((time.perf_counter() - t0) * 1e3)
+    dev, back = [], []
+    for _ in range(iters):
+        x_dev = tile_io.upload(x, net.device)
+        ttnn.synchronize_device(net.device)
+        t0 = time.perf_counter()
+        logits = net.forward_device(x_dev)["logits"]
+        ttnn.synchronize_device(net.device)
+        dev.append((time.perf_counter() - t0) * 1e3)
+        ttnn.deallocate(x_dev)
+        t0 = time.perf_counter()
+        tile_io.download(logits, net.num_classes)
+        back.append((time.perf_counter() - t0) * 1e3)
+        ttnn.deallocate(logits)
+    host = net.untraced(x)
+    return {"call": stats(call), "device": stats(dev), "to_host": stats(back),
+            "logits_sha256": hashlib.sha256(out.numpy().tobytes()).hexdigest(),
+            "host_untraced_logits_sha256": hashlib.sha256(host.numpy().tobytes()).hexdigest(),
+            "equals_host_untraced": bool(torch.equal(out, host))}
+
+
 def volume_bench(model, image, iters, traced, timers):
     for rt in model._runtime(model.default_variant):
         for f in rt.forwards:
@@ -139,14 +175,16 @@ def main():
     ap.add_argument("--input", type=Path, default=SAMPLE)
     ap.add_argument("--iters", type=int, default=10)
     ap.add_argument("--tile-iters", type=int, default=10)
+    ap.add_argument("--tile-io", choices=["host", "device"], default="device")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
+    os.environ["TT_TOTALSEG_TILE_IO"] = a.tile_io
     import torch
     import ttnn
     from nnunetv2.utilities.label_handling.label_handling import LabelManager
     from tt_totalseg.api import TotalSegmentator
     from tt_totalseg.host import variant_pipeline as vp
-    from tt_totalseg.tt import ops
+    from tt_totalseg._vendor.tt_med_common.unet import ops, tile_io
     from tt_totalseg.tt.profiles import get_profile
 
     model = TotalSegmentator.from_pretrained(backend="tt", profile=a.profile, variant=a.variant)
@@ -154,7 +192,11 @@ def main():
     net = rts[0].forwards[0].net
     torch.manual_seed(0)
     x = torch.randn(1, rts[0].part.num_input_channels, *rts[0].part.patch_size)
-    tiles = {mode: tile_bench(net, x, a.tile_iters, mode == "traced") for mode in ("untraced", "traced")}
+    modes = ("untraced", "traced") if a.tile_io == "host" else ("device_io",)
+    if a.tile_io == "host":
+        tiles = {mode: tile_bench(net, x, a.tile_iters, mode == "traced") for mode in modes}
+    else:
+        tiles = {"device_io": tile_bench_device_io(net, x, a.tile_iters)}
 
     timers = Timers()
     timers.wrap(vp, "preprocess_part", "preprocess")
@@ -164,6 +206,16 @@ def main():
     timers.wrap(LabelManager, "convert_logits_to_segmentation", "argmax")
     timers.wrap(ops, "to_host_tensor", "tile_in")
     timers.wrap(ops, "to_host", "tile_out")
+    timers.wrap(tile_io, "upload", "tile_in")
+    tile_io_download = timers.wrap(tile_io, "download", "tile_out")
+    timed_download = tile_io.download
+
+    def synced_download(t, *args, **kw):
+        t0 = time.perf_counter()
+        ttnn.synchronize_device(model._device)
+        timers.ms["device_wait"] += (time.perf_counter() - t0) * 1e3
+        return timed_download(t, *args, **kw)
+    tile_io.download = synced_download
     for rt in rts:
         for i, f in enumerate(rt.forwards):
             rt.forwards[i] = _timed_forward(f, timers)
@@ -175,23 +227,26 @@ def main():
         timers.ms["device_wait"] += (time.perf_counter() - t0) * 1e3
         return ops_to_host(t, *args, **kw)
     ops.to_host = synced_to_host
-    volumes = {mode: volume_bench(model, str(a.input), a.iters, mode == "traced", timers)
-               for mode in ("untraced", "traced")}
+    volumes = {mode: volume_bench(model, str(a.input), a.iters, mode == "traced", timers) for mode in modes}
     model.close()
+    tile_io.download = tile_io_download
     p = get_profile(a.profile)
     report = {"variant": a.variant, "input": a.input.name, "profile": a.profile, "fused_norm": p.fused_norm,
               "patch_size": list(rts[0].part.patch_size), "num_classes": rts[0].num_classes,
               "networks": sum(len(rt.forwards) for rt in rts), "tile_iters": a.tile_iters, "iters": a.iters,
-              "tile": tiles, "volume": volumes,
-              "traced_equals_untraced": {
-                  "tile_logits": tiles["traced"]["logits_sha256"] == tiles["untraced"]["logits_sha256"],
-                  "label_map": volumes["traced"]["label_image_sha256"] == volumes["untraced"]["label_image_sha256"]}}
+              "tile_io": a.tile_io, "tile": tiles, "volume": volumes}
+    if a.tile_io == "host":
+        report["traced_equals_untraced"] = {
+            "tile_logits": tiles["traced"]["logits_sha256"] == tiles["untraced"]["logits_sha256"],
+            "label_map": volumes["traced"]["label_image_sha256"] == volumes["untraced"]["label_image_sha256"]}
+    else:
+        report["device_io_equals_host_untraced"] = {"tile_logits": tiles["device_io"]["equals_host_untraced"]}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps({"tile_call_ms": {m: tiles[m]["call"]["median_ms"] for m in tiles},
                       "tile_device_ms": {m: tiles[m]["device"]["median_ms"] for m in tiles},
                       "volume_call_ms": {m: volumes[m]["timing_ms"]["call"]["median_ms"] for m in volumes},
-                      **report["traced_equals_untraced"]}))
+                      **report.get("traced_equals_untraced", report.get("device_io_equals_host_untraced"))}))
 
 
 def _timed_forward(f, timers):

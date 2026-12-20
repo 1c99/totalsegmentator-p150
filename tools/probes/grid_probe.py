@@ -2,7 +2,7 @@
 import json
 
 from tt_totalseg.tt import close_device, open_device
-from tt_totalseg.tt.norm_split import split_rows
+from tt_totalseg._vendor.tt_med_common.norm_split import split_rows
 
 dev = open_device(0)
 g = dev.compute_with_storage_grid_size()

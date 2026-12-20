@@ -1,0 +1,33 @@
+2026-12-19T06:12:52Z wait ts_warm_fast_host
+2026-12-19T06:13:46Z start ts_warm_fast_host load 11.13 9.53 7.76
+2026-12-19T06:14:56Z end ts_warm_fast_host rc=0 load 10.44 9.67 7.94
+2026-12-19T06:14:56Z wait ts_served_fast_host
+2026-12-19T06:15:37Z start ts_served_fast_host load 9.62 9.59 7.99
+smoke rc=0
+bench rc=0
+2026-12-19T06:15:59Z end ts_served_fast_host rc=0 load 11.06 9.91 8.13
+2026-12-19T06:15:59Z wait ts_warm_fast_device
+2026-12-19T06:16:04Z start ts_warm_fast_device load 10.42 9.80 8.10
+2026-12-19T06:16:30Z end ts_warm_fast_device rc=0 load 9.53 9.62 8.09
+2026-12-19T06:16:30Z wait ts_served_fast_device
+2026-12-19T06:16:55Z start ts_served_fast_device load 9.75 9.68 8.15
+smoke rc=0
+bench rc=0
+2026-12-19T06:17:12Z end ts_served_fast_device rc=0 load 11.08 10.00 8.30
+2026-12-19T06:17:12Z wait ts_warm_accurate_host
+2026-12-19T06:17:15Z start ts_warm_accurate_host load 11.08 10.00 8.30
+2026-12-19T06:18:26Z end ts_warm_accurate_host rc=0 load 11.22 10.27 8.52
+2026-12-19T06:18:26Z wait ts_served_accurate_host
+2026-12-19T06:18:29Z start ts_served_accurate_host load 11.22 10.27 8.52
+smoke rc=0
+bench rc=0
+2026-12-19T06:18:48Z end ts_served_accurate_host rc=0 load 11.15 10.31 8.58
+2026-12-19T06:18:48Z wait ts_warm_accurate_device
+2026-12-19T06:19:21Z start ts_warm_accurate_device load 10.63 10.28 8.63
+2026-12-19T06:19:47Z end ts_warm_accurate_device rc=0 load 10.07 10.17 8.64
+2026-12-19T06:19:47Z wait ts_served_accurate_device
+2026-12-19T06:19:51Z start ts_served_accurate_device load 10.31 10.22 8.67
+smoke rc=0
+bench rc=0
+2026-12-19T06:20:07Z end ts_served_accurate_device rc=0 load 9.95 10.15 8.67
+smoke rc=0

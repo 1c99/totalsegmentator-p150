@@ -1,0 +1,19 @@
+2026-12-19T06:24:45Z wait bitcheck_totalsegmentator-p150
+2026-12-19T06:25:17Z start bitcheck_totalsegmentator-p150 load 10.58 10.34 9.17
+2026-12-19T06:25:46Z end bitcheck_totalsegmentator-p150 rc=0 load 12.64 10.86 9.38
+2026-12-19T06:29:05Z wait ts_warm_fast
+2026-12-19T06:29:51Z start ts_warm_fast load 10.43 10.75 9.69
+2026-12-19T06:30:18Z end ts_warm_fast rc=0 load 10.65 10.75 9.71
+2026-12-19T06:30:18Z wait ts_served_fast
+2026-12-19T06:32:41Z start ts_served_fast load 9.93 10.64 9.83
+smoke rc=0
+bench rc=0
+2026-12-19T06:32:57Z end ts_served_fast rc=0 load 9.73 10.56 9.82
+2026-12-19T06:35:03Z wait ts_warm_accurate
+2026-12-19T06:35:15Z start ts_warm_accurate load 9.22 9.75 9.59
+2026-12-19T06:35:40Z end ts_warm_accurate rc=0 load 9.30 9.71 9.58
+2026-12-19T06:35:40Z wait ts_served_accurate
+2026-12-19T06:35:40Z start ts_served_accurate load 9.30 9.71 9.58
+smoke rc=0
+bench rc=0
+2026-12-19T06:35:56Z end ts_served_accurate rc=0 load 8.67 9.54 9.53

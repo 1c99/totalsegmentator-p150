@@ -22,7 +22,7 @@ import pytest
 import torch
 
 from tt_totalseg import config
-from tt_totalseg.tt.compare import metrics
+from tt_totalseg._vendor.tt_med_common.unet.compare import metrics
 
 GATES_PATH = Path(__file__).with_suffix(".gates.json")
 REDUCED = (48, 48, 64)
@@ -64,7 +64,7 @@ def run_case(device, sample: str, tile: str, profile: str, neg_control: bool = F
     from dataclasses import replace
     from tt_totalseg.tt.profiles import PROFILES
     from tt_totalseg.tt import load_297_block_and_weights
-    from tt_totalseg.tt.arch import load_torch
+    from tt_totalseg._vendor.tt_med_common.unet.arch import load_torch
     from tt_totalseg.tt.network import TtUNet
     block, sd = load_297_block_and_weights()
     x, ref = reference_and_input(sample, tile, load_torch(block, sd))

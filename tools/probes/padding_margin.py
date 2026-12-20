@@ -2,7 +2,7 @@
 import torch
 from tt_totalseg.reference.model import forward_with_stages
 from tt_totalseg.tests.test_family_pcc_device import concat_packed_as_one_segment, load_family, reference_and_input
-from tt_totalseg.tt.arch import load_torch, pad_channels
+from tt_totalseg._vendor.tt_med_common.unet.arch import load_torch, pad_channels
 
 print("torch", torch.__version__)
 fam, block, sd = load_family("F4")

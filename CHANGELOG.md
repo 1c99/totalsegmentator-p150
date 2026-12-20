@@ -6,6 +6,41 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-20
+
+### Added
+
+- `docs/MODEL_CARD.md`: why the model card leaves `base_model` unset (no Hugging Face repo holds the TotalSegmentator
+  v2 weights this package serves, and naming this package would be a self-loop), and how the one package-checker
+  exception this causes is bounded.
+- `tools/p150_warm_bench.py --tile-io host|device` measures either tile I/O path.
+
+### Changed
+
+- `packaging/ci/suite.yaml` and `packaging/ci/bench_baseline.json`: the regression baseline of the Python call is the
+  2026-12-19 record of this code (`speed/conv3d_blocks/`).
+- The UNet engine, the fused InstanceNorm and its kernels now come from tt-med-common 0.4.1 (vendored under
+  `code/tt_totalseg/_vendor/`); `tt/network.py` and `tt/profiles.py` keep this port's `TT_TOTALSEG_*` switches. The
+  sha256 of every device output of both profiles is the same before and after on the p150a (`tools/bitcheck.py` of
+  tt-med-common, recorded on the change before its commit; the records are in the development repository).
+- Tile I/O on the device is the default (`TT_TOTALSEG_TILE_IO=device`; `host` keeps the old path): each tile goes up
+  at its real channel count and is padded and permuted on the device, and only the real logit channels are read back.
+  Logits and label maps are bit-identical to the host path. On the p150a (2026-12-19, both paths back to back) a warm
+  `model(sample CT)` call went from 1212.8 to 874.8 ms (`accurate`) and 1121.7 to 845.0 ms (`fast`).
+- conv3d output blocks from a p150a sweep (tt-med-common 0.4.1): 256 or 512 voxels a block instead of 64, channel
+  blocks unchanged. The sha256 of every device output is unchanged (recorded the same way); the device forward of one
+  tile falls from 129.8 to 100.2 ms (`fast`) and 131.5 to 102.4 ms (`accurate`).
+- The README speed table, the model card and `docs/PERFORMANCE.md` read the 2026-12-19 measurements of this code
+  (`speed/conv3d_blocks/`, `speed/tile_io/`); the earlier tables stay, labelled with their date.
+- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the WAVEFIVE reference
+  environment and tt-metal `18b718f8`, instead of the newest wheels.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub (`gr00t-h-p150`,
+  `cosmos-h-dreams-p150`, `nnunet-resenc-p150`, `rad-dino-p150`, `midnight-p150` and `fast-foundationstereo-p150`) and
+  no unpublished one.
+
 ## [0.2.3] - 2026-12-18
 
 ### Changed

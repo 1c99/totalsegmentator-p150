@@ -23,7 +23,7 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install --extra-index-url https://download.pytorch.org/whl/cpu -e ".[server,test]" ruff==0.17.7
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.11.0 torchvision==0.26.0 -e ".[server,test]" ruff==0.17.7
       - name: Ruff
         run: ruff check .
       - name: Host tests

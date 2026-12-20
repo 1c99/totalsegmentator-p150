@@ -1,4 +1,4 @@
-"""Host-only checks of the engine contract (tt/arch.py). No ttnn needed."""
+"""Host-only checks of the engine contract (tt_med_common.unet.arch, vendored). No ttnn needed."""
 import copy
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import pytest
 import torch
 
 from tt_totalseg.reference.model import forward_with_stages
-from tt_totalseg.tt.arch import UnsupportedArchitecture, build_torch, io_channels, pad_channels, parse_block
+from tt_totalseg._vendor.tt_med_common.unet.arch import UnsupportedArchitecture, build_torch, io_channels, pad_channels, parse_block
 
 BLOCKS = Path(__file__).parent / "arch_blocks"
 REGISTRY = Path(__file__).resolve().parents[1] / "variants" / "registry.json"
@@ -103,7 +103,7 @@ def test_pad_channels_is_a_copy_when_aligned():
 def test_concat_layout_matters():
     """Negative control for the padding: front-packing the decoder concat as one segment puts the skip's
     real channels on zero weights. The padded net must then disagree with the original."""
-    from tt_totalseg.tt import arch
+    from tt_totalseg._vendor.tt_med_common.unet import arch
     block = _block("836_resenc_small")
     torch.manual_seed(0)
     net = _random_norm_affine(build_torch(block, 1, 7).eval())

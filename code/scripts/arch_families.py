@@ -137,7 +137,7 @@ def render(fams, reg) -> str:
         unaligned = [c for c in f["features_per_stage"] if c % 32]
         if unaligned:
             feats.append(f"hidden widths {unaligned} not multiples of 32: the engine's conv3d needs 32-aligned channels, "
-                         "so the engine zero-pads them (`tt/arch.py` `pad_channels`)")
+                         "so the engine zero-pads them (`tt_med_common.unet.arch` `pad_channels`)")
         if f["max_channels"] > 320:
             feats.append(f"max {f['max_channels']} ch")
         uniq = lambda xs: " ".join(str(x[0]) if len(set(x)) == 1 else "x".join(map(str, x)) for x in xs)  # noqa: E731

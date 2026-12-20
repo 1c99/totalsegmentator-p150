@@ -1,0 +1,139 @@
+{
+ "variant": "total/fast",
+ "input": "totalseg_s0802_ct_3mm.nii.gz",
+ "profile": "fast",
+ "fused_norm": true,
+ "patch_size": [
+  112,
+  112,
+  128
+ ],
+ "num_classes": 118,
+ "networks": 1,
+ "tile_iters": 10,
+ "iters": 10,
+ "tile_io": "device",
+ "tile": {
+  "device_io": {
+   "call": {
+    "n": 10,
+    "median_ms": 420.478,
+    "min_ms": 369.827,
+    "max_ms": 445.488
+   },
+   "device": {
+    "n": 10,
+    "median_ms": 129.97,
+    "min_ms": 129.749,
+    "max_ms": 130.07
+   },
+   "to_host": {
+    "n": 10,
+    "median_ms": 337.172,
+    "min_ms": 315.106,
+    "max_ms": 376.444
+   },
+   "logits_sha256": "9545a69ee58faedd6b6a32c79cfcb1c3fd9e31b3e8fbc674989a08f21495abe6",
+   "host_untraced_logits_sha256": "9545a69ee58faedd6b6a32c79cfcb1c3fd9e31b3e8fbc674989a08f21495abe6",
+   "equals_host_untraced": true
+  }
+ },
+ "volume": {
+  "device_io": {
+   "timing_ms": {
+    "call": {
+     "n": 10,
+     "median_ms": 844.952,
+     "min_ms": 811.483,
+     "max_ms": 875.994
+    },
+    "load": {
+     "n": 10,
+     "median_ms": 7.518,
+     "min_ms": 5.812,
+     "max_ms": 9.614
+    },
+    "part_297": {
+     "n": 10,
+     "median_ms": 810.974,
+     "min_ms": 788.528,
+     "max_ms": 851.667
+    },
+    "resample_in": {
+     "n": 10,
+     "median_ms": 2.671,
+     "min_ms": 1.869,
+     "max_ms": 3.95
+    },
+    "resample_out": {
+     "n": 10,
+     "median_ms": 1.076,
+     "min_ms": 0.657,
+     "max_ms": 1.251
+    }
+   },
+   "breakdown_ms": {
+    "device_wait": {
+     "n": 10,
+     "median_ms": 125.56,
+     "min_ms": 121.885,
+     "max_ms": 128.248
+    },
+    "dispatch": {
+     "n": 10,
+     "median_ms": 10.268,
+     "min_ms": 7.71,
+     "max_ms": 14.26
+    },
+    "encode": {
+     "n": 10,
+     "median_ms": 93.712,
+     "min_ms": 73.331,
+     "max_ms": 116.36
+    },
+    "export": {
+     "n": 10,
+     "median_ms": 81.106,
+     "min_ms": 65.602,
+     "max_ms": 82.814
+    },
+    "preprocess": {
+     "n": 10,
+     "median_ms": 6.268,
+     "min_ms": 4.82,
+     "max_ms": 10.311
+    },
+    "tile_in": {
+     "n": 10,
+     "median_ms": 0.98,
+     "min_ms": 0.704,
+     "max_ms": 1.146
+    },
+    "tile_out": {
+     "n": 10,
+     "median_ms": 261.649,
+     "min_ms": 221.046,
+     "max_ms": 308.456
+    },
+    "window_host": {
+     "n": 10,
+     "median_ms": 323.111,
+     "min_ms": 285.052,
+     "max_ms": 365.422
+    },
+    "write_seg": {
+     "n": 10,
+     "median_ms": 1.301,
+     "min_ms": 0.965,
+     "max_ms": 1.462
+    }
+   },
+   "label_image_sha256": [
+    "1917a7820ebe4d8773f35ca6e8056daf504b1a65f0261f95620f40f325384db8"
+   ]
+  }
+ },
+ "device_io_equals_host_untraced": {
+  "tile_logits": true
+ }
+}
