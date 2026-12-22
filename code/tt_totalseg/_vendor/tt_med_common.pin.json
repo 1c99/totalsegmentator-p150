@@ -1,10 +1,10 @@
 {
  "package": "tt_med_common",
- "version": "0.4.1",
+ "version": "0.4.2",
  "source": "tt-med-common",
- "source_commit": "d47724fe675bbcc9a9dd12576f36f0c632abea51",
+ "source_commit": "200ae281642941b78c6fe47d99cb91c3e534d1f1",
  "files": {
-  "__init__.py": "dd089c9cc10aa62e1c0ba0c3c25005080167fec5bbd17f0ce31c3c93ce14c1ee",
+  "__init__.py": "d06f975c0b0a4adc7d94cf335a654d21b3e18f5842a1d30aac3609eead9a18e1",
   "bench.py": "7c529d8e5495fefce3235d74b707beee0c9e98557eec1a71d851853c006332f2",
   "device.py": "5db9e7b6eab9684d9d753844d7d0e3ceb6e5c135a4a00bab8885ead5abcce128",
   "fused_norm.py": "99ee1295a67bdcb345319d331733edf1b35e01ad0bedfda71a44a8c15392212d",
@@ -21,7 +21,7 @@
   "trace.py": "6d21e553a2102ea489cc4ed0e499011235ecb2132eadc265c0883e148dc88819",
   "unet/__init__.py": "7cba9ce4e89bfd056b58840a22c09b72325c032a4c8ad9bb2fefa3e8a4aabec4",
   "unet/arch.py": "78556bc63bbe0d5bd3db92440fb30437a4a903f9f6e8f12672729486f776857e",
-  "unet/blocking.py": "1a79ec74b02f34617cee988b4beccdb0184673d397609bc57e96df9f3bfc72d4",
+  "unet/blocking.py": "15c3610abca9502a159d294dff08527169219abbbea4558b894aa0782b3ccf8e",
   "unet/compare.py": "95c8f5cf9b84a6e1dd3a3d539f823e53aed4d7fa366418d0fa678b1a852154cd",
   "unet/layout.py": "fb0b8d2c6c259148e3af2fef99fa76ce74008e2756c5faa738ee802279f3553c",
   "unet/network.py": "bda68eda362e9776c7c38816f6d62c4818f9dca48b93726f27a93e9958494af4",

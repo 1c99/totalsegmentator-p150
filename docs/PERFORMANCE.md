@@ -9,7 +9,9 @@ median, min and max of each row; it does not record a p90.
 
 ## conv3d output blocks from a p150a sweep (tt-med-common 0.4.1, 2026-12-19)
 
-The engine picks each conv3d's output block (T x H x W voxels per matmul) from a sweep of every conv of task 297 on the p150a (`tools/conv3d_sweep.py` in tt-med-common) instead of a fixed 64-voxel block. Channel blocks, and so the reduction order, are unchanged; the sha256 of every device output of both profiles is unchanged on the p150a (recorded on the change before its commit; the records are not in this release). Device tile I/O. CPU jobs of other sessions ran beside these runs (`speed/conv3d_blocks/card_run.log`), so the host-bound times move by more than the device saving between runs; the device rows are the comparison.
+These blocks gave wrong output for `total_v1/fast` (task 256) in release 0.2.4; 0.2.5 fixes it (see `CHANGELOG.md`). Task 297, measured here, keeps the same blocks.
+
+The engine picks each conv3d's output block (T x H x W voxels per matmul) from a sweep of every conv of task 297 on the p150a (`tools/conv3d_sweep.py` in tt-med-common) instead of a fixed 64-voxel block. Channel blocks, and so the reduction order, are unchanged; the sha256 of every device output of both profiles of task 297 is unchanged on the p150a (recorded on the change before its commit; the records are not in this release). Device tile I/O. CPU jobs of other sessions ran beside these runs (`speed/conv3d_blocks/card_run.log`), so the host-bound times move by more than the device saving between runs; the device rows are the comparison.
 
 | measurement | fast | accurate | unit |
 | --- | --- | --- | --- |

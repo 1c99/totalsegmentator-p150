@@ -6,6 +6,26 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-22
+
+### Fixed
+
+- **Wrong output of `total_v1/fast` (task 256) in 0.2.4.** Its conv3d output blocks (tt-med-common 0.4.1) could hold more
+  than 64 voxels without being a multiple of 32. The op then overruns its patch buffer once a core runs a second block. On
+  the p150a one tile of task 256 gave logits PCC 0.650 against fp32 and 72.6% of its labels; it now gives 0.99999 and
+  99.95%. Blocks hold at most 64 voxels or a multiple of 32 (tt-med-common 0.4.2). If you ran `total_v1/fast` with 0.2.4,
+  run it again. The op bug is known upstream: tenstorrent/tt-metal#62483 is an open fix for it.
+- The other served variants were not affected. The rule also hits tasks 913 (`lung_nodules`) and 552 (`ventricle_parts`),
+  which this package does not serve.
+- Checked on the p150a (2026-12-22): one tile of each of the 26 network shapes behind the 62 registry models is
+  bit-identical to the 64-voxel blocks of 0.2.3, and the accuracy check v2 gives the same value in every row of
+  `docs/ACCURACY.md`. `total` (task 297) keeps its blocks and its speed. Rows:
+  `packaging/evidence/p150/wavefive-r7-9700x/conv3d_blocks_0.4.2/summary.json`.
+
+### Added
+
+- `test_blocking.py`: every conv of every registry network gets a block the op can run.
+
 ## [0.2.4] - 2026-12-20
 
 ### Added

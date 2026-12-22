@@ -2,7 +2,7 @@
 
 from tt_totalseg._vendor.tt_med_common import pin
 
-PINNED_VERSION = "0.4.1"
+PINNED_VERSION = "0.4.2"
 
 
 def test_vendored_tt_med_common_matches_its_pin():

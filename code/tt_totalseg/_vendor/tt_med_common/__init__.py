@@ -4,4 +4,4 @@ never-loosen rule, server hardening, bench timing, one ViT / DINOv2 block and it
 Ports carry a pinned copy under `<package>/_vendor/tt_med_common/` (see `tools/vendor.py`); this package uses only
 relative imports so that copy works under any parent package."""
 
-__version__ = "0.4.1"
+__version__ = "0.4.2"
