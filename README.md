@@ -27,7 +27,7 @@ TotalSegmentator CT and MR anatomy segmentation running on one Tenstorrent Black
 
 Source: [`speed/conv3d_blocks/served_accurate_fused1_tileio_device.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/served_accurate_fused1_tileio_device.json), [`speed/conv3d_blocks/served_fast_fused1_tileio_device.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/served_fast_fused1_tileio_device.json), [`speed/conv3d_blocks/warm_total_fast_accurate_fused1_tileio_device.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/warm_total_fast_accurate_fused1_tileio_device.json), [`speed/conv3d_blocks/warm_total_fast_fast_fused1_tileio_device.json`](packaging/evidence/p150/wavefive-r7-9700x/speed/conv3d_blocks/warm_total_fast_fast_fused1_tileio_device.json) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
+Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
 Every speed row and how it was measured: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
@@ -72,7 +72,7 @@ The p150a computes in lower precision than an fp32 CPU, so its answer differs a 
 | `accurate` | 20 | 18 | 0 | 2 | 0 | 0 |
 | `fast` | 20 | 18 | 0 | 2 | 0 | 0 |
 
-Port verdict: **PASS** (no row failed, and at least one passed). Scored on 2026-12-15 on the WAVEFIVE p150a, code at `391c5d7`.
+Port verdict: **PASS** (no row failed, and at least one passed). Scored on 2026-12-15 on the test PC's p150a, code at `391c5d7`.
 
 Rows that did not pass:
 

@@ -55,7 +55,7 @@ are not hardware latency.
 
 ### p150
 
-Run on the p150a of the WAVEFIVE test PC on 2026-12-10. The stock tt-metal tree does not open a p150 with Ethernet
+Run on the p150a of the test PC on 2026-12-10. The stock tt-metal tree does not open a p150 with Ethernet
 dispatch, so set `TT_DISPATCH_CORE_TYPE=worker` (11 x 10 grid), and point `TOTALSEG_WEIGHTS_DIR` at the unpacked
 weights:
 
@@ -158,7 +158,7 @@ The input limits (`TOTALSEG_MAX_NIFTI_MB`, `TOTALSEG_MAX_INPUT_VOXELS`, `TOTALSE
 
 ## 4. Caveats
 
-- On the p150a of the WAVEFIVE test PC (2026-12-10, worker dispatch, fused InstanceNorm kernel): the device tests, all
+- On the p150a of the test PC (2026-12-10, worker dispatch, fused InstanceNorm kernel): the device tests, all
   20 served variants end to end in both profiles (one subject each), the server in both profiles, and the
   speed tables (`docs/PERFORMANCE.md`, evidence under `packaging/evidence/p150/wavefive-r7-9700x/`). Their accuracy check v2 results are in `docs/ACCURACY.md`. Trace replay ran (opt-in,
   no measurable speedup); 2 command queues and Ethernet dispatch have not run on the card (the stock tree does not

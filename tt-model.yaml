@@ -49,7 +49,7 @@ runtime:
   app: "tt_totalseg.server.app:app"
   mesh_shape_env: TT_MESH_SHAPE
   # On top of the kind defaults (fastapi, uvicorn, pydantic>=2, pillow) and the pinned torch. numpy stays < 2 (ttnn).
-  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # torch==2.11.0 (CPU wheel) is the test PC's reference environment and tt-metal 18b718f8's own pin. tt-model reads
   # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
     - "torch==2.11.0"
@@ -72,7 +72,7 @@ serve:
     TOTALSEG_VARIANT: "total/fast"
     TOTALSEG_PRELOAD: "total/fast"
     TOTALSEG_WARMUP: "1"
-    # The stock tt-metal tree does not open a p150 with Ethernet dispatch; every WAVEFIVE run used worker dispatch.
+    # The stock tt-metal tree does not open a p150 with Ethernet dispatch; every test PC run used worker dispatch.
     TT_DISPATCH_CORE_TYPE: "worker"
 
 serve_profiles:
@@ -144,7 +144,7 @@ card:
     | `return_segmentation` (optional) | `true` (default) returns the label map; `false` returns counts and checksums only |
 
     Response for the sample CT (`voxel_counts` and the checksums shortened), as the HTTP server returned it with the
-    `tt` backend on the p150a of the WAVEFIVE test PC (2026-12-10, worker dispatch, fused InstanceNorm kernel,
+    `tt` backend on the p150a of the test PC (2026-12-10, worker dispatch, fused InstanceNorm kernel,
     `accurate` profile, one request). The same server served
     both profiles, and a malformed request answered 400.
 
@@ -179,11 +179,11 @@ card:
     The sample CT with the label map of this package's fp32 CPU reference backend (`total/fast`). Attributions for
     every file in `media/`: [`media/ATTRIBUTION.md`](media/ATTRIBUTION.md).
   performance: |
-    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-15: port verdict PASS; `accurate` 18 PASS, 2 NO-DATA; `fast` 18 PASS, 2 NO-DATA. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/totalsegmentator-p150/blob/main/docs/ACCURACY.md
+    Accuracy check v2 on the test PC's p150a, scored 2026-12-15: port verdict PASS; `accurate` 18 PASS, 2 NO-DATA; `fast` 18 PASS, 2 NO-DATA. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/totalsegmentator-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/totalsegmentator-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
+    Measured on one p150a in the test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/totalsegmentator-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/totalsegmentator-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
     - Network forward on the device, one tile (p50, N=10): 100.3 ms (`fast`), 102.6 ms (`accurate`)
     - Python `model(sample CT)` call (p50, N=10): 869.1 ms (`fast`), 840.2 ms (`accurate`)

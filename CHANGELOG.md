@@ -6,6 +6,8 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+- Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
+
 ## [0.2.5] - 2026-12-22
 
 ### Fixed
@@ -52,7 +54,7 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
   tile falls from 129.8 to 100.2 ms (`fast`) and 131.5 to 102.4 ms (`accurate`).
 - The README speed table, the model card and `docs/PERFORMANCE.md` read the 2026-12-19 measurements of this code
   (`speed/conv3d_blocks/`, `speed/tile_io/`); the earlier tables stay, labelled with their date.
-- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the WAVEFIVE reference
+- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the test PC's reference
   environment and tt-metal `18b718f8`, instead of the newest wheels.
 
 ### Fixed
@@ -85,7 +87,7 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
 ### Fixed
 
 - Container serve profiles: both `fast` and `accurate` (and the base serve env) set `TT_DISPATCH_CORE_TYPE=worker`, as
-  every WAVEFIVE p150a run did. Without it the served package failed to open the p150 (`No core coordinate found at
+  every p150a run on the test PC did. Without it the served package failed to open the p150 (`No core coordinate found at
   location: (0, 12, ETH, LOGICAL)`).
 - `tt-model.yaml` weights pointer: `1c99/totalsegmentator-weights` never existed. The pointer is now this package's own
   `code/tt_totalseg/variants/registry.json`, which pins the authors' GitHub release URL and sha256 of every weight zip
@@ -99,7 +101,7 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
 
 ### Changed
 
-- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the WAVEFIVE
+- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the test PC's
   reference environment and tt-metal `18b718f8` do.
 
 ## [0.2.1] - 2026-12-17
@@ -123,9 +125,9 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
 ### Added
 
 - `packaging/ci/suite.yaml`: the device suite, the device-test failures the card lists, and the card speed rows, for
-  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the WAVEFIVE
+  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the test PC
   evidence, the baseline for the 15% regression check.
-- Accuracy check v2 results from the WAVEFIVE p150a: every row with its numbers in
+- Accuracy check v2 results from the test PC's p150a: every row with its numbers in
   [docs/ACCURACY.md](docs/ACCURACY.md), the evidence in `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/` and
   the reference manifest `eval/v2/reference_manifest.v2.json`.
 
