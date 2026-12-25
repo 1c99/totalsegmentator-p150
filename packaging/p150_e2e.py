@@ -6,7 +6,7 @@
     python packaging/p150_e2e.py harvest    # finished runs -> packaging/evidence/p150/e2e/results_tt_*.json
     python packaging/p150_e2e.py summary    # packaging/evidence/p150/e2e/summary.json, one row per run
     python packaging/p150_e2e.py --run fused jobs   # the same suite with the fused InstanceNorm kernel (RUNS below)
-    python packaging/p150_e2e.py --run wavefive jobs   # the fused suite again on the WAVEFIVE test PC (the default run)
+    python packaging/p150_e2e.py --run test-pc jobs    # the fused suite again on the test PC (the default run)
 
 Jobs, units and the combine are the ttsim queue's (jobs/make_jobs.py, packaging/harvest_e2e.py). The summary applies
 the frozen end-to-end thresholds (test_e2e_variants.gates.json) to each p150 run and says whether its label map is
@@ -72,8 +72,8 @@ class Run:
 
 
 RUNS = {"composite": Run("composite", False, "", "e2e"), "fused": Run("fused", True, "_fused", "e2e_fused"),
-        "wavefive": Run("wavefive", True, "_fused_wavefive", "wavefive-r7-9700x/e2e_fused")}
-CARD_RUN = RUNS["wavefive"]   # the shipped norm path on the WAVEFIVE PC
+        "test-pc": Run("test-pc", True, "_fused_wavefive", "wavefive-r7-9700x/e2e_fused")}
+CARD_RUN = RUNS["test-pc"]   # the shipped norm path on the test PC
 OUT_DIR = CARD_RUN.out_dir
 REF_DIR = ROOT / "eval" / "variants"
 TTSIM_DIR = ROOT / "eval" / "sim" / "variants"

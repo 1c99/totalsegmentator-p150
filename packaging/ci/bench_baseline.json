@@ -1,7 +1,7 @@
 {
  "schema": "tt-med-bench-baseline/1",
  "port": "totalsegmentator-p150",
- "host": "wavefive-r7-9700x",
+ "host": "test-pc",
  "threshold": 0.15,
  "source": "committed p150a evidence; AICLK was not recorded in those runs",
  "metrics": {
