@@ -51,20 +51,21 @@ Files here that are adapted from another project, each with the original's own c
   code/tt_totalseg/host/pipeline.py: from TotalSegmentator v2.18.0 totalsegmentator/nnunet.py: the original carries no copyright line; nnU-Net v2.8.1 nnunetv2/inference/predict_from_raw_data.py: the original carries no copyright line; nnU-Net's LICENSE reads "Copyright [2019] [Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg, Germany]"
   code/tt_totalseg/host/variant_pipeline.py: from TotalSegmentator v2.18.0 totalsegmentator/nnunet.py: the original carries no copyright line
 
-tt-metal's NOTICE (18b718f8):
+----- begin tt-metal NOTICE (18b718f8) -----
+tt-metal
+Copyright 2026 Tenstorrent USA, Inc.
 
-  Copyright 2026 Tenstorrent USA, Inc.
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
+    http://www.apache.org/licenses/LICENSE-2.0
 
-      http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+----- end tt-metal NOTICE -----
 
 The rest of tt-metal's NOTICE covers LLVM-derived files and third-party build dependencies that this repository does not include.
