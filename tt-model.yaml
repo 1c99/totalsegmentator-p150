@@ -77,7 +77,7 @@ serve:
 
 serve_profiles:
   - name: fast
-    description: "bf16 activations and conv3d weights, HiFi2 matmuls, bf16 InstanceNorm statistics, fp32 accumulation"
+    description: "bf16 activations and conv3d weights, HiFi2 matmuls, fp32 InstanceNorm statistics with bf16 scale and shift, fp32 accumulation"
     env: {TOTALSEG_PROFILE: fast, TT_DISPATCH_CORE_TYPE: worker}
   - name: accurate
     description: "bf16 activations and conv3d weights, HiFi4 matmuls, fp32 InstanceNorm statistics, fp32 accumulation"

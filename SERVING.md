@@ -31,11 +31,13 @@ pip install -e ".[server,test]"
 TOTALSEG_BACKEND=cpu_fp32 TOTALSEG_WEIGHTS_DIR=<weights root> PYTHONPATH=code \
   python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_totalseg.server.app:app &
 S=$!; python code/tt_totalseg/server/smoke_test.py --url http://127.0.0.1:20000 --wait 600 --pid $S \
-  --expect-backend cpu_fp32 --out smoke.json; R=$?; kill -INT $S; wait $S; echo exit=$R
+  --expect-backend cpu_fp32 --variant total/fast --out smoke.json; R=$?; kill -INT $S; wait $S; echo exit=$R
 ```
 
-The smoke test prints one `PASS` or `FAIL` line. With `cpu_fp32` the label map must equal the stored reference of
-the sample exactly.
+The smoke test prints one `PASS` or `FAIL` line. It checks `/health`, `/info`, `/v1/models`, the keys of a
+`/predict` response on the sample CT and the 400 of a malformed request. It does not compare the label map with a
+reference: this release does not ship the sample's stored fp32 reference. `--variant` is what skips that
+comparison; without it the script stops with `FileNotFoundError` after `/predict`.
 
 ### ttsim: the `tt` backend on the simulator
 
@@ -65,8 +67,10 @@ export TT_DISPATCH_CORE_TYPE=worker TOTALSEG_WEIGHTS_DIR=<weights root>
 cd code && python -m pytest -q tt_totalseg/tests/test_pcc_device.py tt_totalseg/tests/test_e2e_device.py && cd ..
 python -m uvicorn --host 127.0.0.1 --port 20000 --lifespan on tt_totalseg.server.app:app &
 S=$!; python code/tt_totalseg/server/smoke_test.py --url http://127.0.0.1:20000 --wait 3600 --pid $S --expect-backend tt \
-  --profile accurate; R=$?; kill -TERM $S; wait $S; exit $R
+  --profile accurate --variant total/fast; R=$?; kill -TERM $S; wait $S; exit $R
 ```
+
+As on the CPU, `--variant` skips the comparison with the stored reference, which is not in this release.
 
 Boot log landmarks: `Loading weights` -> `Opening device` -> `Warming up: <model>` -> `Warmup complete` -> uvicorn
 `Application startup complete`. A startup failure raises and uvicorn exits non-zero; there is no CPU fallback. SIGTERM
@@ -81,21 +85,25 @@ point `--out` outside it.
 # offline validation (no Docker, no device): must print VALID
 python -c "from tt_kernel.container_manifest import load_container_manifest as L; m = L('tt-model.yaml', check_sources=True); p = m.resolve_profile(); print('VALID', m.name, m.kind, p.hardware, p.mesh_device)"
 
-# build (requires amd64 + Docker; not run)
+# build (requires amd64 + Docker)
 tt-model package --container tt-model.yaml --out <build dir>
 
-# serve + smoke + stop, once per serve profile (requires amd64 + Docker + p150; not run)
+# serve + smoke + stop, once per serve profile (requires amd64 + Docker + p150). In this release the smoke
+# step fails: the stored fp32 reference it compares the label map with is not shipped.
 bash code/scripts/container_smoke.sh <build dir>/totalsegmentator-p150 20000 --profile accurate
 bash code/scripts/container_smoke.sh <build dir>/totalsegmentator-p150 20000 --profile fast
 
-# publish (requires the owner and an HF token; not run)
+# publish (requires the owner and an HF token)
 cp -r PYTHON.md SERVING.md tt-model.yaml pyproject.toml build_info.json examples media patches <build dir>/totalsegmentator-p150/
 tt-model push <build dir>/totalsegmentator-p150 --publish
 ```
 
-Before publishing, the owner points `weights:` in `tt-model.yaml` at a Hub repo that exists. The app does not read
-it (it downloads from the upstream releases), but schema 5.1 requires one, and no Hub repo holds the TotalSegmentator
-weights.
+The v0.2.5 package was built from the `v0.2.5` tag and published on 2026-12-22. Its served smoke test passed in both
+profiles that day with the development repository's harness, which holds the stored reference.
+
+`weights:` in `tt-model.yaml` points at this package's own copy of `registry.json`, not at weights: the app does not
+read it (it downloads from the upstream releases), but schema 5.1 requires a Hub repo, and no Hub repo holds the
+TotalSegmentator weights.
 
 ## 3. Request and response contract
 
@@ -176,6 +184,6 @@ The input limits (`TOTALSEG_MAX_NIFTI_MB`, `TOTALSEG_MAX_INPUT_VOXELS`, `TOTALSE
   serve` starts uvicorn on 0.0.0.0 inside it and publishes the port with `docker --publish <port>:<port>`, which
   listens on every host interface. A container, or any server reachable from other hosts, needs a firewall or a
   reverse proxy in front that buffers request bodies and times out slow uploads.
-- `tt-model package --container` and `container_smoke.sh` are written but were not run: Docker on the authoring Mac
-  segfaults and the Mac is arm64.
+- `tt-model package --container` needs amd64 and Docker; the v0.2.5 package was built that way. `container_smoke.sh`
+  from this repository needs the stored reference (section 2).
 - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.

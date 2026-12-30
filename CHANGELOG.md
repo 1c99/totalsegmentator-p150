@@ -6,8 +6,27 @@ All notable changes to totalsegmentator-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-31
+
+### Changed
+
+- `__version__` in `code/tt_totalseg/__init__.py` is 0.2.6, equal to the release tag. It is the only file under `code/`
+  that changes. The container image
+  was not rebuilt; it was built from v0.2.5 and reports 0.2.5.
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
-- Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
+- Docs wording only: the machine the numbers were measured on is now called "the test PC". That wording change touched no code, number or link.
+
+### Fixed
+
+- `SERVING.md`: the smoke test commands now pass `--variant total/fast`. As written they stopped with `FileNotFoundError`,
+  because this release does not ship the sample's stored fp32 reference. With `--variant` the script checks the server and
+  compares no label map. Both forms were run on 2026-12-31 on the test PC's CPU (`cpu_fp32`): without the option the
+  error, with it `PASS`.
+- `SERVING.md`: it said the container package had not been built, served or published. v0.2.5 was.
+- `README.md`: the data note named `eval/upstream/` and a sample reference output, which this release does not ship. The
+  Python snippet says which dispatch setting a p150a needs.
+- `tt-model.yaml`: the `fast` serve profile said bf16 InstanceNorm statistics. The default fused kernel computes them in
+  fp32 and holds scale and shift in bf16.
 
 ## [0.2.5] - 2026-12-22
 

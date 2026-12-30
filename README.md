@@ -46,7 +46,7 @@ pip install -e ".[server]"
 ```python
 from tt_totalseg import TotalSegmentator
 
-with TotalSegmentator.from_pretrained(backend="cpu_fp32") as model:   # backend="tt" on a p150a
+with TotalSegmentator.from_pretrained(backend="cpu_fp32") as model:   # on a p150a: backend="tt", with TT_DISPATCH_CORE_TYPE=worker set
     out = model("code/tt_totalseg/samples/totalseg_s0802_ct_3mm.nii.gz")
 print(out.to_dict(include_segmentation=False))
 out.save("seg.nii.gz")
@@ -126,7 +126,7 @@ Radiology: Artificial Intelligence (2023).
   package serves, and naming this package would be a self-loop. See [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
 - **Code licence.** The code in this repository is Apache-2.0 ([LICENSE](LICENSE)); third-party attributions are
   in [NOTICE](NOTICE).
-- **Data.** The sample CT, its reference output and the renders in `media/` are from the TotalSegmentator dataset
-  v2.0.1 (Wasserthal et al.), CC BY 4.0. The upstream label maps in `eval/upstream/` come from the same dataset and
-  from the TotalSegmentator MRI dataset v3.0.0, also CC BY 4.0. See [NOTICE](NOTICE) and
-  `code/tt_totalseg/samples/README.md`.
+- **Data.** The sample CT and the renders in `media/` are from the TotalSegmentator dataset v2.0.1 (Wasserthal et
+  al.), CC BY 4.0. `eval/v2/` and `packaging/evidence/` hold checksums and numbers measured on subjects of that
+  dataset and of the TotalSegmentator MRI dataset v3.0.0, also CC BY 4.0, not image data. The sample's stored fp32
+  reference output is not in this release. See [NOTICE](NOTICE) and `code/tt_totalseg/samples/README.md`.
